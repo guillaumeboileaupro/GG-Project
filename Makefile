@@ -5,7 +5,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up down restart logs doctor clean reset recover
+.PHONY: up down restart logs doctor clean reset recover git-sync
 
 up:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d --build
@@ -29,3 +29,6 @@ recover:
 
 reset:
 	bash scripts/docker/recover.sh --reset-all --yes
+
+git-sync:
+	bash scripts/git-sync.sh "$(msg)" 
