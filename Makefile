@@ -88,3 +88,13 @@ git-push-all:
 	done; \
 	git status --porcelain | grep -q . && { echo "DIRTY: GG-Project"; exit 1; } || true; \
 	git push origin main
+
+.PHONY: git-push-gg
+
+git-push-gg:
+	@set -e; \
+	git status --porcelain | grep -q . || { echo "clean"; exit 0; }; \
+	git add Makefile scripts/docker/select_dozzle_port.sh $(SUBMODULES); \
+	git commit -m "Update tooling + submodule pointers"; \
+	git push origin main; \
+	git status
