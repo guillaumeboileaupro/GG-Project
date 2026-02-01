@@ -1,37 +1,50 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Makefile sets COMPOSE_FILE already; fallback if not.
 COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
-COMPOSE="docker compose -f ${COMPOSE_FILE}"
+COMPOSE=(docker compose -f "$COMPOSE_FILE")
 
-: "${MONGO_INITDB_ROOT_USERNAME:?MONGO_INITDB_ROOT_USERNAME is required}"
-: "${MONGO_INITDB_ROOT_PASSWORD:?MONGO_INITDB_ROOT_PASSWORD is required}"
+: "${MONGO_INITDB_ROOT_USERNAME:?MONGO_INITDB_ROOT_USERNAME missing}"
+: "${MONGO_INITDB_ROOT_PASSWORD:?MONGO_INITDB_ROOT_PASSWORD missing}"
 
-project="${COMPOSE_PROJECT_NAME:-personalcloud-local}"
-volume="${project}_mongo_data"
-user="${MONGO_INITDB_ROOT_USERNAME}"
-pass="${MONGO_INITDB_ROOT_PASSWORD}"
+USER="$MONGO_INITDB_ROOT_USERNAME"
+PASS="$MONGO_INITDB_ROOT_PASSWORD"
+
+# derive compose project name like docker compose does
+PROJECT="${COMPOSE_PROJECT_NAME:-personalcloud-local}"
+VOLUME="${PROJECT}_mongo_data"
 
 echo "==> mongo-fix-auth (NO DATA LOSS)"
-echo "Volume: $volume"
-echo "User:   $user"
+echo "    volume=$VOLUME"
+echo "    user=$USER"
 
-# Start temp mongo without auth on same volume
-cid="$(docker run -d --rm --name "${project}_mongo_tmp_noauth" \
-  -v "${volume}:/data/db" \
-  -p 0:27017 \
+# start temporary mongo without auth on SAME volume
+CID="$(docker run -d --rm --name "${PROJECT}_mongo_tmp_noauth" \
+  -v "${VOLUME}:/data/db" \
   mongo:7 --noauth --bind_ip_all)"
 
-# wait mongo
-for i in {1..40}; do
-  if docker exec "$cid" mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok' >/dev/null 2>&1; then
+# wait mongo ready
+for _ in $(seq 1 60); do
+  if docker exec "$CID" mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok' >/dev/null 2>&1; then
     break
   fi
   sleep 0.25
 done
 
-# update password in admin db (root user exists already)
-docker exec "$cid" mongosh admin --quiet --eval "db.changeUserPassword('${user}', '${pass}')"
+# Ensure user exists: if exists -> change password, else -> create root user
+docker exec "$CID" mongosh admin --quiet --eval "
+try {
+  const u = db.getUser('$USER');
+  if (u) {
+    db.changeUserPassword('$USER', '$PASS');
+    print('OK: password updated');
+  } else {
+    db.createUser({user: '$USER', pwd: '$PASS', roles: [{role:'root', db:'admin'}]});
+    print('OK: user created');
+  }
+} catch (e) { print(e); quit(1); }
+"
 
-docker stop "$cid" >/dev/null
+docker stop "$CID" >/dev/null
 echo "==> Done."

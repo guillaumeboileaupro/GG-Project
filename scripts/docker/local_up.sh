@@ -35,3 +35,12 @@ fi
 
 echo ""
 docker compose -f "$COMPOSE_FILE" ps
+
+# --- auto-fix mongo auth if needed (no data loss) ---
+sleep 2
+if docker compose -f "$COMPOSE_FILE" logs --no-color --tail=200 api 2>/dev/null | grep -q "Authentication failed"; then
+  echo "==> Mongo auth failed detected. Running: make mongo-fix-auth"
+  make mongo-fix-auth
+  echo "==> Restarting stack..."
+  docker compose -f "$COMPOSE_FILE" up -d --force-recreate mongo api worker
+fi
