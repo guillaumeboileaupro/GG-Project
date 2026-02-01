@@ -39,6 +39,7 @@ Request:
 
 POST `/me/avatar`
 - Set avatar via an existing Drive asset.
+  - 403 if asset does not belong to the user.
 
 Request:
 ```json
@@ -140,6 +141,7 @@ Response:
 
 DELETE `/account`
 - Requires confirmation.
+  - 400 if confirm is not `DELETE`.
 
 Request:
 ```json
