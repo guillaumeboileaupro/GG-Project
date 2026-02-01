@@ -37,9 +37,7 @@ mongo-fix:
 	bash scripts/docker/mongo_fix_auth.sh
 
 mongo-fix-auth:
-	@if [ -z "$$NEW_MONGO_PASSWORD" ]; then echo "ERROR: set NEW_MONGO_PASSWORD=..."; exit 1; fi
-	@bash scripts/docker/pc-fix-mongo-auth.sh
-
+	bash scripts/docker/mongo_fix_auth.sh
 
 # ---- Git helpers ----
 
@@ -104,6 +102,6 @@ git-push-stashes:
 
 git-restash-infra:
 	@bash scripts/git/restash-infra.sh
-	
+
 git-commit-push-all:
 	@bash scripts/git/commit-push-all.sh "$(msg)"
