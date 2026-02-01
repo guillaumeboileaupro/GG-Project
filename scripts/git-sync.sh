@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-msg="${1:-Update services}"
+msg="${1:-}"
 
 services=(
   personal-cloud-api
@@ -11,24 +11,33 @@ services=(
 )
 
 for d in "${services[@]}"; do
-  if [ -d "$d/.git" ]; then
-    echo "=== $d ==="
-    if [ -n "$(cd "$d" && git status --porcelain)" ]; then
-      echo "-> changes detected, committing + pushing"
-      (cd "$d" && git add -A)
-      (cd "$d" && git commit -m "$msg" || true)
-      (cd "$d" && git push)
-    else
-      echo "-> clean"
-    fi
+  [ -d "$d/.git" ] || continue
+
+  echo "=== $d ==="
+
+  origin_url="$(cd "$d" && git remote get-url origin)"
+  if [[ "$origin_url" == git@github.com:* ]]; then
+    (cd "$d" && git remote set-url origin "${origin_url/git@github.com:/git@github-ggproject:}")
   fi
+
+  if [ -n "$(cd "$d" && git status --porcelain)" ]; then
+    echo "SKIP (dirty)"
+    continue
+  fi
+
+  (cd "$d" && git fetch origin --prune)
+
+  if (cd "$d" && git show-ref --verify --quiet refs/remotes/origin/main); then
+    (cd "$d" && git switch -C main origin/main)
+  elif (cd "$d" && git show-ref --verify --quiet refs/remotes/origin/master); then
+    (cd "$d" && git switch -C master origin/master)
+  else
+    echo "ERROR: no origin/main or origin/master"
+    exit 1
+  fi
+
+  echo "OK"
 done
 
-echo "=== parent (GG-Projet) ==="
-if [ -n "$(git status --porcelain)" ]; then
-  git add .gitmodules "${services[@]}" || true
-  git commit -m "Update submodule pointers" || true
-  git push
-else
-  echo "-> parent clean"
-fi
+git status --porcelain
+git submodule status

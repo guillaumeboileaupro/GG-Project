@@ -9,9 +9,7 @@ endif
 .PHONY: up down restart logs doctor clean reset recover git-sync
 
 up:
-	@DOZZLE_PORT=$$(bash $(DOZZLE_PORT_SCRIPT) 8080); \
-	echo "Using DOZZLE_PORT=$$DOZZLE_PORT"; \
-	DOZZLE_PORT=$$DOZZLE_PORT $(COMPOSE) -f $(COMPOSE_FILE) up -d --build
+	bash scripts/docker/local_up.sh
 
 down:
 	$(COMPOSE) -f $(COMPOSE_FILE) down
@@ -33,68 +31,79 @@ recover:
 reset:
 	bash scripts/docker/recover.sh --reset-all --yes
 
+.PHONY: mongo-fix-auth mongo-fix
+
+mongo-fix:
+	bash scripts/docker/mongo_fix_auth.sh
+
+mongo-fix-auth:
+	@if [ -z "$$NEW_MONGO_PASSWORD" ]; then echo "ERROR: set NEW_MONGO_PASSWORD=..."; exit 1; fi
+	@bash scripts/docker/pc-fix-mongo-auth.sh
+
+
 # ---- Git helpers ----
 
 SUBMODULES := personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
 
-.PHONY: git-status git-sync git-pull git-commit-all git-push-all
+.PHONY: git-status git-pull git-sync git-commit-all git-push-all git-push-gg git-dirty git-dirty-infra git-dirty-shared git-sync-all git-stash-list
+
+git-dirty:
+	@bash scripts/git/dirty.sh
+
+git-sync-all:
+	@bash scripts/git/stash-dirty.sh
+	@bash scripts/git/sync.sh
 
 git-status:
-	@git status
-	@git submodule status
+	@bash scripts/git/status.sh
 
 git-pull:
-	@git pull --ff-only
-	@git submodule sync -- $(SUBMODULES)
-	@git submodule update --init $(SUBMODULES)
-	@set -e; for sm in $(SUBMODULES); do \
-		cd $$sm; \
-		git fetch --all --prune; \
-		cd - >/dev/null; \
-	done
+	@bash scripts/git/pull.sh
 
 git-sync:
-	@set -e; for sm in $(SUBMODULES); do \
-		cd $$sm; \
-		git diff --quiet && git diff --cached --quiet || { echo "$$sm dirty"; exit 1; }; \
-		git fetch origin --prune; \
-		(git show-ref --verify --quiet refs/remotes/origin/main && git switch -C main origin/main) || \
-		(git show-ref --verify --quiet refs/remotes/origin/master && git switch -C master origin/master) || \
-		{ echo "$$sm: no origin/main or origin/master"; exit 1; }; \
-		cd - >/dev/null; \
-	done
-	@$(MAKE) git-status
+	@bash scripts/git/sync.sh
 
 git-commit-all:
-	@set -e; \
-	read -r -p "commit message: " msg; \
-	[ -n "$$msg" ] || { echo "empty message"; exit 1; }; \
-	for sm in $(SUBMODULES); do \
-		echo "===== $$sm ====="; \
-		cd $$sm; \
-		git status --porcelain | grep -q . || { echo "clean"; cd - >/dev/null; continue; }; \
-		git add -A; \
-		git commit -m "$$msg"; \
-		cd - >/dev/null; \
-	done
+	@bash scripts/git/commit-all.sh
 
 git-push-all:
-	@set -e; for sm in $(SUBMODULES); do \
-		echo "===== $$sm ====="; \
-		cd $$sm; \
-		git status --porcelain | grep -q . && { echo "DIRTY: $$sm"; exit 1; } || true; \
-		git push; \
-		cd - >/dev/null; \
-	done; \
-	git status --porcelain | grep -q . && { echo "DIRTY: GG-Project"; exit 1; } || true; \
-	git push origin main
-
-.PHONY: git-push-gg
+	@bash scripts/git/push-all.sh
 
 git-push-gg:
-	@set -e; \
-	git status --porcelain | grep -q . || { echo "clean"; exit 0; }; \
-	git add Makefile scripts/docker/select_dozzle_port.sh $(SUBMODULES); \
-	git commit -m "Update tooling + submodule pointers"; \
-	git push origin main; \
-	git status
+	@bash scripts/git/push-gg.sh
+
+git-dirty-infra:
+	@bash -lc 'cd personal-cloud-infra && git status --porcelain'
+
+git-dirty-shared:
+	@bash -lc 'cd personal-cloud-shared && git status --porcelain'
+
+git-stash-list:
+	@bash scripts/git/stash-list.sh
+
+git-stash-apply-infra:
+	@bash scripts/git/stash-apply-infra.sh
+
+git-stash-apply-shared:
+	@bash scripts/git/stash-apply-shared.sh
+
+git-unstage-infra:
+	@bash scripts/git/unstage-infra.sh
+	
+git-stash-infra:
+	@bash scripts/git/stash-infra.sh
+	
+git-stash-shared:
+	@bash scripts/git/stash-shared.sh
+
+git-push-shared:
+	@bash scripts/git/push-shared-from-stash.sh "$(msg)"
+
+git-push-stashes:
+	@bash scripts/git/push-stashes.sh
+
+git-restash-infra:
+	@bash scripts/git/restash-infra.sh
+	
+git-commit-push-all:
+	@bash scripts/git/commit-push-all.sh "$(msg)"
