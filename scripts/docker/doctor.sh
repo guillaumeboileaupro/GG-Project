@@ -235,7 +235,10 @@ summary() {
   fi
 
   say "\nActions recommandees:"
-  if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
+  if [[ ${#PROBLEMS[@]} -gt 0 ]]; then 
+
+
+
     echo "- Lancer: make doctor puis make recover"
   else
     echo "- Lancer: make up ou make restart si besoin"
@@ -260,3 +263,4 @@ main() {
 }
 
 main "$@"
+reb

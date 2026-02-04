@@ -1,8 +1,27 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Volume mongo du compose local (d'après ton docker-compose.local.yml)
-MONGO_VOLUME="${MONGO_VOLUME:-personalcloud_local_mongo_data}"
+# Load .env if present (so users don't have to export vars manually)
+ENV_FILE="personal-cloud-infra/.env"
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$ENV_FILE"
+  set +a
+fi
+
+PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
+# Volume mongo du compose local
+MONGO_VOLUME="${MONGO_VOLUME:-${PROJECT}_mongo_data}"
+VOLUME_FROM_COMPOSE="$(docker compose -f "${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}" config 2>/dev/null | awk '
+  $0 ~ /^volumes:/ {invol=1; next}
+  invol && $0 ~ /^[^ ]/ {invol=0}
+  invol && $0 ~ /^  mongo_data:/ {found=1; next}
+  found && $0 ~ /^    name:/ {print $2; exit}
+' )"
+if [[ -n "$VOLUME_FROM_COMPOSE" ]]; then
+  MONGO_VOLUME="$VOLUME_FROM_COMPOSE"
+fi
 
 # Identifiants que tu veux imposer (et que l'API utilisera ensuite)
 export MONGO_INITDB_ROOT_USERNAME="${MONGO_INITDB_ROOT_USERNAME:-admin}"
@@ -15,7 +34,7 @@ echo "User:   $MONGO_INITDB_ROOT_USERNAME"
 echo
 
 # Stop existing containers using this volume (safe)
-docker ps --format '{{.Names}}' | grep -E 'personalcloud-local_mongo|personalcloud_local_mongo|mongo' >/dev/null 2>&1 || true
+docker ps --format '{{.Names}}' | grep -E "${PROJECT}[_-]mongo|mongo" >/dev/null 2>&1 || true
 
 echo "==> Starting temporary mongo (no auth) ..."
 TMP_NAME="mongo-noauth-fix"
