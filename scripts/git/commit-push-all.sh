@@ -69,3 +69,16 @@ for r in "${repos[@]}"; do
   branch="${r##*:}"
   commit_push_everything "$repo" "$branch"
 done
+
+# Commit/push root repo if dirty
+if [ -n "$(git status --porcelain)" ]; then
+  echo "${YELLOW}===== root (main) =====${NC}"
+  fix_origin "."
+  git fetch origin --prune
+  git switch main
+  git pull --ff-only origin main
+  git add -A
+  git commit -m "${MSG} (root)"
+  git push origin main
+  echo "${GREEN}OK${NC}"
+fi

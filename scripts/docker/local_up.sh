@@ -27,7 +27,18 @@ DOZZLE_PORT="$(bash scripts/docker/select_dozzle_port.sh 8082)"
 export DOZZLE_PORT
 echo "Using DOZZLE_PORT=$DOZZLE_PORT"
 
-export API_HOST_PORT="${API_HOST_PORT:-6000}"
+if [[ -z "${TRAEFIK_HTTP_PORT:-}" ]]; then
+  TRAEFIK_HTTP_PORT="$(bash scripts/docker/select_http_port.sh 80)"
+  export TRAEFIK_HTTP_PORT
+  echo "Using TRAEFIK_HTTP_PORT=$TRAEFIK_HTTP_PORT"
+fi
+
+if [[ -z "${API_HOST_PORT:-}" ]]; then
+  API_HOST_PORT="$(bash scripts/docker/select_http_port.sh 6000)"
+  export API_HOST_PORT
+  echo "Using API_HOST_PORT=$API_HOST_PORT"
+fi
+
 export MONGO_HOST_PORT="${MONGO_HOST_PORT:-27021}"
 export REDIS_HOST_PORT="${REDIS_HOST_PORT:-6383}"
 
