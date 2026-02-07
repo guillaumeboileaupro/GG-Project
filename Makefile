@@ -1,23 +1,43 @@
 COMPOSE ?= docker compose
 COMPOSE_FILE ?= $(firstword $(wildcard personal-cloud-infra/docker-compose.local.yml personal-cloud-infra/docker-compose.yml docker-compose.yml))
+INFRA_ENV_FILE ?= $(if $(wildcard personal-cloud-infra/.env.local),personal-cloud-infra/.env.local,personal-cloud-infra/.env)
+INFRA_ENV_FILE_PROD ?= personal-cloud-infra/.env.prod
+COMPOSE_FILE_PROD ?= personal-cloud-infra/docker-compose.prod.yml
 DOZZLE_PORT_SCRIPT ?= scripts/docker/select_dozzle_port.sh
 
 ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up down restart logs doctor clean reset recover git-sync
+.PHONY: up down restart logs doctor clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
 
 up:
 	bash scripts/docker/local_up.sh
 
+up-prod:
+	INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/prod_up.sh
+
 down:
-	$(COMPOSE) -f $(COMPOSE_FILE) down
+	$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) down
+
+down-prod:
+	$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down
 
 restart: down up
 
+restart-prod: down-prod up-prod
+
+print-api-env:
+	bash scripts/docker/print_effective_env.sh
+
+print-api-env-prod:
+	INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/print_effective_env.sh
+
 logs:
-	$(COMPOSE) -f $(COMPOSE_FILE) logs -f --tail=200 $(s)
+	$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 $(s)
+
+logs-prod:
+	$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s)
 
 doctor:
 	bash scripts/docker/doctor.sh
