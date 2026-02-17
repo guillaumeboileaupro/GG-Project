@@ -9,10 +9,15 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up down restart logs doctor clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
+.PHONY: up up-front front-up down restart restart-front logs doctor clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
 
 up:
 	bash scripts/docker/local_up.sh
+
+up-front:
+	COMPOSE_PROFILES=front bash scripts/docker/local_up.sh
+
+front-up: up-front
 
 up-prod:
 	INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/prod_up.sh
@@ -24,6 +29,8 @@ down-prod:
 	$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down
 
 restart: down up
+
+restart-front: down up-front
 
 restart-prod: down-prod up-prod
 

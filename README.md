@@ -33,6 +33,12 @@ File feature variables:
 - `STORAGE_VOLUMES` (JSON mapping of disks mounted in the API container)
 - `FILES_MAX_UPLOAD_BYTES` (default `104857600`, i.e. 100 MB)
 
+Photo AI variables (optional):
+- `PHOTO_AI_SERVICE_URL` (example: `http://photo-ai:8100` or `http://localhost:8100`)
+- `PHOTO_AI_TIMEOUT_MS` (default `5000`)
+- `PHOTO_AI_AUTO_ANALYZE_ON_SEARCH` (default `false`)
+- `PHOTO_AI_SEARCH_ANALYZE_LIMIT` (default `8`)
+
 Google OAuth variables:
 - `GOOGLE_CLIENT_ID`
 - `GOOGLE_CLIENT_SECRET`
