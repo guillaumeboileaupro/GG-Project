@@ -9,7 +9,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up up-front front-up down restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
+.PHONY: up up-front front-up down restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
 
 up:
 	bash scripts/docker/local_up.sh
@@ -63,6 +63,12 @@ os-auto-updates:
 
 host-hardening:
 	bash scripts/security/setup_host_hardening.sh
+
+npm-fix-perms-front:
+	bash scripts/dev/fix_npm_permissions_front.sh
+
+npm-fix-perms-workspace:
+	bash scripts/dev/fix_npm_permissions_front.sh /workspace/personal-cloud-front
 
 clean:
 	bash scripts/docker/clean.sh --project-only

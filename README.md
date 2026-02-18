@@ -282,3 +282,23 @@ This section complements the existing docs and details what each `make` target d
 - `make git-push-shared msg="..."`: apply stash, commit and push shared.
 - `make git-push-stashes`: apply/commit/push/drop all stashes for infra and shared.
 - `make git-commit-push-all msg="..."`: full commit/push flow across all repos + stashes + root.
+
+### Recommended workflows (with git helpers)
+
+- Daily dev start:
+  - `make doctor`
+  - `make up`
+  - `make logs s=api`
+- Before commit/push:
+  - `make doctor`
+  - `make security-audit`
+  - `make git-dirty`
+  - `make git-status`
+- If local infra/shared changes block sync:
+  - `make git-sync-all` (auto-stash infra/shared then sync tracked branches)
+  - `make git-stash-list` (inspect saved stashes)
+- Safe multi-repo push strategy:
+  - `make git-commit-all msg=\"<message>\"`
+  - `make git-push-all`
+- One-shot automation (all repos + stashes):
+  - `make git-commit-push-all msg=\"<message>\"`

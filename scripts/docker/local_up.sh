@@ -54,6 +54,19 @@ DOZZLE_PORT="$(bash scripts/docker/select_dozzle_port.sh 8082)"
 export DOZZLE_PORT
 echo "Using DOZZLE_PORT=$DOZZLE_PORT"
 
+# Ensure front container runs with host user to avoid root-owned npm artifacts.
+export FRONT_UID="${FRONT_UID:-$(id -u)}"
+export FRONT_GID="${FRONT_GID:-$(id -g)}"
+mkdir -p "$ROOT_DIR/personal-cloud-front/node_modules" "$ROOT_DIR/personal-cloud-front/stubs/personal-cloud-shared/node_modules"
+echo "Using FRONT_UID=${FRONT_UID} FRONT_GID=${FRONT_GID}"
+
+# When front profile is requested, self-heal npm permissions/deps automatically
+# so "make down && make up-front" works without extra manual commands.
+if [[ "${COMPOSE_PROFILES:-}" == *front* ]]; then
+  echo "Front profile detected: running npm permission/dependency self-heal..."
+  FULL_CLEAN="${NPM_FIX_FULL_CLEAN:-0}" bash scripts/dev/fix_npm_permissions_front.sh "$ROOT_DIR/personal-cloud-front"
+fi
+
 if [[ -z "${TRAEFIK_HTTP_PORT:-}" ]]; then
   TRAEFIK_HTTP_PORT="$(read_env_value TRAEFIK_HTTP_PORT)"
   if [[ -z "$TRAEFIK_HTTP_PORT" ]]; then

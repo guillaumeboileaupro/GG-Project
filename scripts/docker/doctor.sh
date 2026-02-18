@@ -17,6 +17,63 @@ say() { printf "%b\n" "$*"; }
 add_problem() { PROBLEMS+=("$1"); }
 add_warning() { WARNINGS+=("$1"); }
 
+check_security_baseline() {
+  say "\n== Securite (baseline) =="
+
+  # User-level cron checks (no sudo required)
+  local user_cron
+  user_cron="$(crontab -l 2>/dev/null || true)"
+  if echo "$user_cron" | grep -q 'make security-audit'; then
+    say "cron security-audit: OK"
+  else
+    add_warning "cron security-audit absent (run: make security-audit-cron)"
+  fi
+
+  if echo "$user_cron" | grep -q 'docker-compose.prod.yml pull'; then
+    say "cron docker auto-update: OK"
+  else
+    add_warning "cron docker auto-update absent (run: make docker-autoupdate-cron)"
+  fi
+
+  # Host hardening checks require sudo. Keep non-blocking if not available.
+  if sudo -n true >/dev/null 2>&1; then
+    local enabled active
+    enabled="$(sudo -n systemctl is-enabled unattended-upgrades 2>/dev/null || true)"
+    active="$(sudo -n systemctl is-active unattended-upgrades 2>/dev/null || true)"
+    if [[ "$enabled" == "enabled" && "$active" == "active" ]]; then
+      say "unattended-upgrades: OK"
+    else
+      add_warning "unattended-upgrades non actif (run: make os-auto-updates)"
+    fi
+
+    local ufw_out
+    ufw_out="$(sudo -n ufw status verbose 2>/dev/null || true)"
+    if echo "$ufw_out" | grep -q "Status: active"; then
+      say "ufw: active"
+      if ! echo "$ufw_out" | grep -q "Default: deny (incoming)"; then
+        add_warning "ufw actif mais policy incoming n'est pas deny"
+      fi
+    else
+      add_warning "ufw inactif (run: make host-hardening)"
+    fi
+
+    enabled="$(sudo -n systemctl is-enabled fail2ban 2>/dev/null || true)"
+    active="$(sudo -n systemctl is-active fail2ban 2>/dev/null || true)"
+    if [[ "$enabled" == "enabled" && "$active" == "active" ]]; then
+      say "fail2ban: active"
+      local f2b
+      f2b="$(sudo -n fail2ban-client status 2>/dev/null || true)"
+      if ! echo "$f2b" | grep -q "sshd"; then
+        add_warning "fail2ban actif mais jail sshd absente"
+      fi
+    else
+      add_warning "fail2ban non actif (run: make host-hardening)"
+    fi
+  else
+    add_warning "sudo -n indisponible: checks OS hardening limites"
+  fi
+}
+
 confirm_compose() {
   if docker compose version >/dev/null 2>&1; then
     echo "docker compose"
@@ -217,6 +274,48 @@ check_logs() {
   done
 }
 
+check_git_state() {
+  say "\n== Git =="
+  if ! command -v git >/dev/null 2>&1; then
+    add_warning "git non installe"
+    return
+  fi
+
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    add_warning "dossier courant hors depot git"
+    return
+  fi
+
+  local root_dirty
+  root_dirty="$(git status --porcelain 2>/dev/null || true)"
+  if [[ -n "$root_dirty" ]]; then
+    say "root repo: DIRTY"
+    add_warning "root repo contient des changements non commit"
+  else
+    say "root repo: clean"
+  fi
+
+  local submodules=(personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared)
+  local dirty_count=0
+  local sm
+  for sm in "${submodules[@]}"; do
+    if [[ ! -d "$sm/.git" && ! -f "$sm/.git" ]]; then
+      continue
+    fi
+    local sm_dirty
+    sm_dirty="$(git -C "$sm" status --porcelain 2>/dev/null || true)"
+    if [[ -n "$sm_dirty" ]]; then
+      say "- $sm: DIRTY"
+      dirty_count=$((dirty_count + 1))
+    else
+      say "- $sm: clean"
+    fi
+  done
+  if [[ "$dirty_count" -gt 0 ]]; then
+    add_warning "${dirty_count} submodule(s) avec changements non commit"
+  fi
+}
+
 summary() {
   say "\n== Resume =="
   if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
@@ -236,12 +335,15 @@ summary() {
 
   say "\nActions recommandees:"
   if [[ ${#PROBLEMS[@]} -gt 0 ]]; then 
-
-
-
-    echo "- Lancer: make doctor puis make recover"
+    echo "- Corriger d'abord l'infra: make recover"
+    echo "- Revalider: make doctor"
+    echo "- Avant push: make security-audit"
+    echo "- Verifier l'etat git: make git-dirty && make git-status"
   else
-    echo "- Lancer: make up ou make restart si besoin"
+    echo "- Stack: make up (ou make restart si besoin)"
+    echo "- Hygiene securite: make security-audit"
+    echo "- Hygiene git: make git-dirty && make git-status"
+    echo "- Sync propre si necessaire: make git-sync-all"
   fi
 }
 
@@ -254,6 +356,8 @@ main() {
   check_networks
   inspect_services
   check_logs
+  check_security_baseline
+  check_git_state
   summary
 
   if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
@@ -263,4 +367,3 @@ main() {
 }
 
 main "$@"
-reb
