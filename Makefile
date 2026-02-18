@@ -9,7 +9,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up up-front front-up down restart restart-front logs doctor clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
+.PHONY: up up-front front-up down restart restart-front logs doctor security-audit clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
 
 up:
 	bash scripts/docker/local_up.sh
@@ -48,6 +48,9 @@ logs-prod:
 
 doctor:
 	bash scripts/docker/doctor.sh
+
+security-audit:
+	bash scripts/docker/security_audit.sh
 
 clean:
 	bash scripts/docker/clean.sh --project-only

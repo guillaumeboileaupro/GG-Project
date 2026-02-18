@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-02-18T14:58:13.342Z",
+  "baseUrl": "http://localhost:3000",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "tests": [
+    {
+      "name": "NoSQLi login payload rejected",
+      "ok": true,
+      "status": 400,
+      "expectedStatuses": [
+        400
+      ],
+      "path": "/auth/login",
+      "method": "POST",
+      "responseSnippet": "{\"message\":[\"email must be an email\",\"password must be a string\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+    },
+    {
+      "name": "Weak password rejected",
+      "ok": true,
+      "status": 400,
+      "expectedStatuses": [
+        400
+      ],
+      "path": "/auth/register",
+      "method": "POST",
+      "responseSnippet": "{\"message\":[\"password must contain upper, lower, number and special character\",\"password must be longer than or equal to 10 characters\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+    },
+    {
+      "name": "Registration requires admin approval",
+      "ok": true,
+      "status": 401,
+      "expectedStatuses": [
+        401
+      ],
+      "path": "/auth/register",
+      "method": "POST",
+      "responseSnippet": "{\"message\":\"Account pending admin approval\",\"error\":\"Unauthorized\",\"statusCode\":401}"
+    },
+    {
+      "name": "Protected /auth/me blocked when unauthenticated",
+      "ok": true,
+      "status": 401,
+      "expectedStatuses": [
+        401
+      ],
+      "path": "/auth/me",
+      "method": "GET",
+      "responseSnippet": "{\"message\":\"Unauthorized\",\"statusCode\":401}"
+    },
+    {
+      "name": "Admin endpoint blocked when unauthenticated",
+      "ok": true,
+      "status": 401,
+      "expectedStatuses": [
+        401,
+        403
+      ],
+      "path": "/admin/stats",
+      "method": "GET",
+      "responseSnippet": "{\"message\":\"Unauthorized\",\"statusCode\":401}"
+    },
+    {
+      "name": "Storage endpoint blocked when unauthenticated",
+      "ok": true,
+      "status": 401,
+      "expectedStatuses": [
+        401,
+        403
+      ],
+      "path": "/storage/volumes",
+      "method": "GET",
+      "responseSnippet": "{\"message\":\"Unauthorized\",\"statusCode\":401}"
+    },
+    {
+      "name": "CORS preflight denied for untrusted origin",
+      "ok": true,
+      "status": 403,
+      "expectedStatuses": [
+        403
+      ],
+      "path": "/auth/login",
+      "method": "OPTIONS",
+      "responseSnippet": "{\"message\":\"CORS origin denied\"}"
+    },
+    {
+      "name": "CORS preflight allowed for trusted origin",
+      "ok": true,
+      "status": 204,
+      "expectedStatuses": [
+        204
+      ],
+      "path": "/auth/login",
+      "method": "OPTIONS",
+      "responseSnippet": ""
+    },
+    {
+      "name": "Forged JWT rejected",
+      "ok": true,
+      "status": 401,
+      "expectedStatuses": [
+        401
+      ],
+      "path": "/auth/me",
+      "method": "GET",
+      "responseSnippet": "{\"message\":\"Unauthorized\",\"statusCode\":401}"
+    },
+    {
+      "name": "Security headers present",
+      "ok": true,
+      "status": 401,
+      "expectedStatuses": [
+        401,
+        200
+      ],
+      "path": "/weather",
+      "method": "GET",
+      "responseSnippet": "{\"message\":\"Unauthorized\",\"statusCode\":401}"
+    }
+  ]
+}
