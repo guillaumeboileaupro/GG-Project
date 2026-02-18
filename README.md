@@ -186,3 +186,99 @@ IP and CG-NAT note:
 - `POST /google/calendar/events` (`{ calendarId?, summary, start, end, description?, location? }`)
 
 No public file access is enabled.
+
+## Makefile detailed reference
+
+This section complements the existing docs and details what each `make` target does.
+
+### Core variables used by Makefile
+- `COMPOSE`: defaults to `docker compose`.
+- `COMPOSE_FILE`: first existing file among `personal-cloud-infra/docker-compose.local.yml`, `personal-cloud-infra/docker-compose.yml`, `docker-compose.yml`.
+- `INFRA_ENV_FILE`: `personal-cloud-infra/.env.local` if present, otherwise `personal-cloud-infra/.env`.
+- `INFRA_ENV_FILE_PROD`: `personal-cloud-infra/.env.prod`.
+- `COMPOSE_FILE_PROD`: `personal-cloud-infra/docker-compose.prod.yml`.
+
+### Local and production lifecycle
+- `make up`: runs `scripts/docker/local_up.sh`.
+  - picks local env file (`.env.local` > `.env`)
+  - auto-creates project network/volumes if missing
+  - auto-selects free ports for Traefik/Dozzle/API when needed
+  - runs `docker compose up -d --build`
+  - auto-detects Mongo auth failure and triggers `make mongo-fix-auth` if required
+- `make up-front`: same as `up` with `COMPOSE_PROFILES=front`.
+- `make front-up`: alias to `up-front`.
+- `make down`: stops local stack with current compose/env.
+- `make restart`: `down` then `up`.
+- `make restart-front`: `down` then `up-front`.
+- `make logs s=<service>`: follow local logs (`--tail=200`) for all services or one service via `s=...`.
+- `make doctor`: runs infra diagnostics (`scripts/docker/doctor.sh`).
+- `make clean`: safe cleanup (`scripts/docker/clean.sh --project-only`).
+- `make recover`: guided recovery (`scripts/docker/recover.sh`).
+- `make reset`: force recovery reset (`scripts/docker/recover.sh --reset-all --yes`).
+
+- `make up-prod`: runs `scripts/docker/prod_up.sh` with `.env.prod`.
+  - requires `ENV=production`
+  - ensures external prod networks/volumes exist
+  - ensures `personal-cloud-infra/traefik/acme/acme.json` exists with secure permissions
+  - starts prod compose files in detached mode with build
+- `make down-prod`: stops prod stack.
+- `make restart-prod`: `down-prod` then `up-prod`.
+- `make logs-prod s=<service>`: follow prod logs.
+- `make print-api-env-prod`: print effective prod env values.
+
+### Environment inspection
+- `make print-api-env`: runs `scripts/docker/print_effective_env.sh`.
+  - prints resolved env source and key OAuth/frontend values
+  - if API container is running, prints effective env from inside container
+
+### Security and hardening targets
+- `make security-audit`: runs `scripts/docker/security_audit.sh`.
+  - checks project containers for:
+    - forbidden direct `/var/run/docker.sock` mounts (except proxy/dozzle)
+    - root user on internet-facing services (`_api`, `_worker`, `_photo_ai`, `_front`)
+    - missing CPU/RAM limits on key services
+  - exits non-zero on failure
+- `make security-audit-cron`: installs user cron every 30 minutes:
+  - `make security-audit >> docs/security/security-audit.log`
+- `make docker-autoupdate-cron`: installs user cron at `03:30` daily:
+  - `docker compose ... pull` then `docker compose ... up -d` on prod files
+  - logs to `docs/security/docker-autoupdate.log`
+- `make os-auto-updates`: runs `scripts/security/ensure_os_auto_updates.sh`.
+  - installs/enables `unattended-upgrades`
+  - configures `/etc/apt/apt.conf.d/20auto-upgrades`
+- `make host-hardening`: runs `scripts/security/setup_host_hardening.sh`.
+  - installs `ufw` + `fail2ban`
+  - sets firewall defaults (`deny incoming`, `allow outgoing`)
+  - opens SSH (default port 22), HTTP 80, HTTPS 443
+  - writes fail2ban sshd jail override and enables service
+
+### Mongo auth recovery
+- `make mongo-fix`: runs `scripts/docker/mongo_fix_auth.sh`.
+- `make mongo-fix-auth`: alias to `mongo-fix`.
+  - stops mongo service
+  - starts temporary `mongo:7` with `--noauth` on same volume
+  - creates/updates root user password in `admin`
+  - stops temporary container
+  - data-preserving repair path
+
+### Git helper targets
+- `make git-status`: `git status` + `git submodule status`.
+- `make git-dirty`: shows dirty state for key submodules.
+- `make git-pull`: root `git pull --ff-only`, sync/update submodules, fetch each submodule.
+- `make git-sync`: for clean submodules, fetch and switch to `origin/main` or `origin/master`.
+- `make git-sync-all`: auto-stash infra/shared then sync.
+- `make git-commit-all`: commit changes in each submodule with one message.
+- `make git-push-all`: pushes submodules then root repo (fails if dirty).
+- `make git-push-gg`: commits/pushes selected root/tooling files and submodule pointers.
+- `make git-dirty-infra`: porcelain status only for `personal-cloud-infra`.
+- `make git-dirty-shared`: porcelain status only for `personal-cloud-shared`.
+- `make git-stash-list`: list stashes for infra/shared.
+- `make git-stash-infra`: stash infra work.
+- `make git-stash-shared`: stash shared work.
+- `make git-stash-apply-infra`: apply `stash@{0}` in infra.
+- `make git-stash-apply-shared`: apply `stash@{0}` in shared.
+- `make git-unstage-infra`: unstage infra changes.
+- `make git-restash-infra`: re-stash infra.
+- `make git-push-shared msg="..."`: apply stash, commit and push shared.
+- `make git-push-stashes`: apply/commit/push/drop all stashes for infra and shared.
+- `make git-commit-push-all msg="..."`: full commit/push flow across all repos + stashes + root.

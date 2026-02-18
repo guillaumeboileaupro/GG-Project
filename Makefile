@@ -9,7 +9,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up up-front front-up down restart restart-front logs doctor security-audit clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
+.PHONY: up up-front front-up down restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod
 
 up:
 	bash scripts/docker/local_up.sh
@@ -51,6 +51,18 @@ doctor:
 
 security-audit:
 	bash scripts/docker/security_audit.sh
+
+security-audit-cron:
+	bash scripts/security/install_security_audit_cron.sh
+
+docker-autoupdate-cron:
+	bash scripts/security/install_docker_autoupdate_cron.sh
+
+os-auto-updates:
+	bash scripts/security/ensure_os_auto_updates.sh
+
+host-hardening:
+	bash scripts/security/setup_host_hardening.sh
 
 clean:
 	bash scripts/docker/clean.sh --project-only
