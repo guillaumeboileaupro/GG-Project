@@ -10,8 +10,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.SUBMODULES_PAT || github.token }}
-          submodules: recursive
+          submodules: false
+      - name: Validate submodule token
+        run: |
+          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
+            echo "Missing secret SUBMODULES_PAT (read access to personal-cloud-* repos)."
+            exit 1
+          fi
+      - name: Checkout submodules
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
+          git submodule sync --recursive
+          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -36,8 +46,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.SUBMODULES_PAT || github.token }}
-          submodules: recursive
+          submodules: false
+      - name: Validate submodule token
+        run: |
+          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
+            echo "Missing secret SUBMODULES_PAT (read access to personal-cloud-* repos)."
+            exit 1
+          fi
+      - name: Checkout submodules
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
+          git submodule sync --recursive
+          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -62,8 +82,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.SUBMODULES_PAT || github.token }}
-          submodules: recursive
+          submodules: false
+      - name: Validate submodule token
+        run: |
+          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
+            echo "Missing secret SUBMODULES_PAT (read access to personal-cloud-* repos)."
+            exit 1
+          fi
+      - name: Checkout submodules
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
+          git submodule sync --recursive
+          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 20
