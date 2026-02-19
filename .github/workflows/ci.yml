@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   shared:
     runs-on: ubuntu-latest
@@ -13,11 +16,12 @@ jobs:
           submodules: false
       - name: Checkout submodules
         run: |
-          if [ -n "${{ secrets.SUBMODULES_PAT }}" ]; then
-            git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
-          else
-            echo "SUBMODULES_PAT not set; trying with default github.token access."
+          TOKEN="${{ secrets.SUBMODULES_PAT }}"
+          if [ -z "$TOKEN" ]; then
+            TOKEN="${{ github.token }}"
+            echo "SUBMODULES_PAT not set; using github.token."
           fi
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
@@ -47,11 +51,12 @@ jobs:
           submodules: false
       - name: Checkout submodules
         run: |
-          if [ -n "${{ secrets.SUBMODULES_PAT }}" ]; then
-            git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
-          else
-            echo "SUBMODULES_PAT not set; trying with default github.token access."
+          TOKEN="${{ secrets.SUBMODULES_PAT }}"
+          if [ -z "$TOKEN" ]; then
+            TOKEN="${{ github.token }}"
+            echo "SUBMODULES_PAT not set; using github.token."
           fi
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
@@ -81,11 +86,12 @@ jobs:
           submodules: false
       - name: Checkout submodules
         run: |
-          if [ -n "${{ secrets.SUBMODULES_PAT }}" ]; then
-            git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
-          else
-            echo "SUBMODULES_PAT not set; trying with default github.token access."
+          TOKEN="${{ secrets.SUBMODULES_PAT }}"
+          if [ -z "$TOKEN" ]; then
+            TOKEN="${{ github.token }}"
+            echo "SUBMODULES_PAT not set; using github.token."
           fi
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
