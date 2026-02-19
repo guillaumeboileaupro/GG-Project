@@ -1,12 +1,12 @@
 [submodule "personal-cloud-front"]
 	path = personal-cloud-front
-	url = git@github-ggproject:guillaumeboileaupro/personal-cloud-front.git
+	url = https://github.com/guillaumeboileaupro/personal-cloud-front.git
 [submodule "personal-cloud-api"]
 	path = personal-cloud-api
-	url = git@github-ggproject:guillaumeboileaupro/personal-cloud-api.git
+	url = https://github.com/guillaumeboileaupro/personal-cloud-api.git
 [submodule "personal-cloud-infra"]
 	path = personal-cloud-infra
-	url = git@github-ggproject:guillaumeboileaupro/personal-cloud-infra.git
+	url = https://github.com/guillaumeboileaupro/personal-cloud-infra.git
 [submodule "personal-cloud-shared"]
 	path = personal-cloud-shared
-	url = git@github-ggproject:guillaumeboileaupro/personal-cloud-shared.git
+	url = https://github.com/guillaumeboileaupro/personal-cloud-shared.git
