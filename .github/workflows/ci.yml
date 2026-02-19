@@ -13,19 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: false
-      - name: Require submodule token
-        run: |
-          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
-            echo "SUBMODULES_PAT is required for private submodules."
-            echo "Create a fine-grained PAT with Contents: Read on personal-cloud-* repos."
-            exit 1
-          fi
-      - name: Checkout submodules
-        run: |
-          git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_PAT }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -50,19 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: false
-      - name: Require submodule token
-        run: |
-          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
-            echo "SUBMODULES_PAT is required for private submodules."
-            echo "Create a fine-grained PAT with Contents: Read on personal-cloud-* repos."
-            exit 1
-          fi
-      - name: Checkout submodules
-        run: |
-          git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_PAT }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -87,19 +65,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: false
-      - name: Require submodule token
-        run: |
-          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
-            echo "SUBMODULES_PAT is required for private submodules."
-            echo "Create a fine-grained PAT with Contents: Read on personal-cloud-* repos."
-            exit 1
-          fi
-      - name: Checkout submodules
-        run: |
-          git config --global url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_PAT }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
