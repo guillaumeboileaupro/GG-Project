@@ -13,8 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
-          token: ${{ secrets.SUBMODULES_PAT }}
+          submodules: false
+      - name: Checkout submodules
+        env:
+          SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
+        run: |
+          echo "https://x-access-token:${SUBMODULES_PAT}@github.com" >> ~/.netrc
+          git submodule sync --recursive
+          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -39,8 +45,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
-          token: ${{ secrets.SUBMODULES_PAT }}
+          submodules: false
+      - name: Checkout submodules
+        env:
+          SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
+        run: |
+          echo "https://x-access-token:${SUBMODULES_PAT}@github.com" >> ~/.netrc
+          git submodule sync --recursive
+          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -65,8 +77,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
-          token: ${{ secrets.SUBMODULES_PAT }}
+          submodules: false
+      - name: Checkout submodules
+        env:
+          SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
+        run: |
+          echo "https://x-access-token:${SUBMODULES_PAT}@github.com" >> ~/.netrc
+          git submodule sync --recursive
+          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 20
