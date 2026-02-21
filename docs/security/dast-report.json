@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-02-18T14:58:13.342Z",
-  "baseUrl": "http://localhost:3000",
+  "generatedAt": "2026-02-21T15:10:00.733Z",
+  "baseUrl": "http://api:3000",
   "summary": {
     "total": 10,
     "passed": 10,

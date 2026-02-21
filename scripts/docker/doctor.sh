@@ -72,6 +72,21 @@ check_security_baseline() {
   else
     add_warning "sudo -n indisponible: checks OS hardening limites"
   fi
+
+  if [[ -x scripts/security/env_audit.sh ]]; then
+    local env_out
+    if env_out="$(bash scripts/security/env_audit.sh 2>&1)"; then
+      if echo "$env_out" | grep -qi "warnings"; then
+        add_warning ".env audit signale des warnings (run: make env-audit)"
+      else
+        say "env-audit: OK"
+      fi
+    else
+      add_problem ".env audit en echec (run: make env-audit)"
+    fi
+  else
+    add_warning "env audit indisponible (run: make env-audit)"
+  fi
 }
 
 confirm_compose() {
@@ -181,6 +196,7 @@ check_resources() {
 
 check_ports() {
   say "\n== Ports =="
+  local strict_ports="${DOCTOR_STRICT_PORTS:-0}"
   local ports=(80 443 3000 4200 5000 3001 27017 6379 6000 8080 27018 6380)
   local conflicts=0
   for port in "${ports[@]}"; do
@@ -194,7 +210,11 @@ check_ports() {
   if [[ "$conflicts" -eq 0 ]]; then
     say "Ports ok"
   else
-    add_warning "Conflits de ports detectes"
+    if [[ "$strict_ports" == "1" || "$strict_ports" == "true" ]]; then
+      add_warning "Conflits de ports detectes"
+    else
+      say "Ports occupes detectes (normal si stack locale active)"
+    fi
   fi
 }
 
@@ -221,6 +241,18 @@ inspect_services() {
     local cid
     cid=$($COMPOSE_CMD -f "$COMPOSE_FILE_PATH" ps -q "$svc" 2>/dev/null || true)
     if [[ -z "$cid" ]]; then
+      # Handle one-shot init service that is expected to exit successfully.
+      local cid_any
+      cid_any=$($COMPOSE_CMD -f "$COMPOSE_FILE_PATH" ps -a -q "$svc" 2>/dev/null || true)
+      if [[ "$svc" == "storage-perms" && -n "$cid_any" ]]; then
+        local state_any exit_any
+        state_any=$(docker inspect -f '{{.State.Status}}' "$cid_any" 2>/dev/null || true)
+        exit_any=$(docker inspect -f '{{.State.ExitCode}}' "$cid_any" 2>/dev/null || true)
+        if [[ "$state_any" == "exited" && "$exit_any" == "0" ]]; then
+          say "- $svc: completed (exit=0)"
+          continue
+        fi
+      fi
       say "- $svc: not running"
       add_warning "Service $svc absent"
       continue
@@ -276,6 +308,7 @@ check_logs() {
 
 check_git_state() {
   say "\n== Git =="
+  local strict_git="${DOCTOR_STRICT_GIT:-0}"
   if ! command -v git >/dev/null 2>&1; then
     add_warning "git non installe"
     return
@@ -289,8 +322,12 @@ check_git_state() {
   local root_dirty
   root_dirty="$(git status --porcelain 2>/dev/null || true)"
   if [[ -n "$root_dirty" ]]; then
-    say "root repo: DIRTY"
-    add_warning "root repo contient des changements non commit"
+    if [[ "$strict_git" == "1" || "$strict_git" == "true" ]]; then
+      say "root repo: DIRTY"
+      add_warning "root repo contient des changements non commit"
+    else
+      say "root repo: DIRTY (normal en developpement)"
+    fi
   else
     say "root repo: clean"
   fi
@@ -305,13 +342,17 @@ check_git_state() {
     local sm_dirty
     sm_dirty="$(git -C "$sm" status --porcelain 2>/dev/null || true)"
     if [[ -n "$sm_dirty" ]]; then
-      say "- $sm: DIRTY"
-      dirty_count=$((dirty_count + 1))
+      if [[ "$strict_git" == "1" || "$strict_git" == "true" ]]; then
+        say "- $sm: DIRTY"
+        dirty_count=$((dirty_count + 1))
+      else
+        say "- $sm: DIRTY (normal en developpement)"
+      fi
     else
       say "- $sm: clean"
     fi
   done
-  if [[ "$dirty_count" -gt 0 ]]; then
+  if [[ "$dirty_count" -gt 0 && ("$strict_git" == "1" || "$strict_git" == "true") ]]; then
     add_warning "${dirty_count} submodule(s) avec changements non commit"
   fi
 }
@@ -338,10 +379,12 @@ summary() {
     echo "- Corriger d'abord l'infra: make recover"
     echo "- Revalider: make doctor"
     echo "- Avant push: make security-audit"
+    echo "- Verifier la config .env: make env-audit"
     echo "- Verifier l'etat git: make git-dirty && make git-status"
   else
     echo "- Stack: make up (ou make restart si besoin)"
     echo "- Hygiene securite: make security-audit"
+    echo "- Hygiene .env: make env-audit"
     echo "- Hygiene git: make git-dirty && make git-status"
     echo "- Sync propre si necessaire: make git-sync-all"
   fi

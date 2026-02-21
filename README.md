@@ -251,6 +251,26 @@ This section complements the existing docs and details what each `make` target d
   - sets firewall defaults (`deny incoming`, `allow outgoing`)
   - opens SSH (default port 22), HTTP 80, HTTPS 443
   - writes fail2ban sshd jail override and enables service
+- `make env-audit`: runs `scripts/security/env_audit.sh`.
+  - audits runtime `.env` files without printing secret values
+  - fails on weak/placeholder secrets and risky flags (debug reset, wildcard CORS, weak dashboard password)
+  - enforces stricter checks automatically on production env files (`*.prod*`)
+- `make backup-create`: runs `scripts/security/backup_create.sh`.
+  - creates timestamped snapshot under `docs/backups/<UTC_TIMESTAMP>/`
+  - dumps Mongo DB (`mongodump --archive --gzip`)
+  - archives storage Docker volumes (`storage_data`, `storage_disk1`, `storage_disk2`)
+  - writes `manifest.txt`, `SHA256SUMS`, and updates `docs/backups/latest` symlink
+- `make backup-restore-test`: runs `scripts/security/backup_restore_test.sh`.
+  - validates snapshot checksums
+  - validates storage archives integrity (`tar -tzf`)
+  - restores Mongo dump into temporary DB and checks `db.stats()`
+  - drops temporary DB after validation
+- `make pentest-final`: runs `scripts/security/pentest_final.sh`.
+  - executes `npm audit --omit=dev` for API and frontend
+  - executes DAST checks (`scripts/security/dast-check.mjs`) with Docker-network fallback
+  - generates signed report:
+    - `docs/security/pentest-final-report.md`
+    - `docs/security/pentest-final-report.sha256`
 
 ### Mongo auth recovery
 - `make mongo-fix`: runs `scripts/docker/mongo_fix_auth.sh`.
