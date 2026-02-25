@@ -218,3 +218,39 @@ bash scripts/docker/security_audit.sh
 bash scripts/docker/security_audit.sh
 == Security Audit (gg-project) ==
 [0;32mSecurity audit: PASSED[0m
+[0;33mNo running containers found for project gg-project.[0m
+{"runId":"1772013601-257171-25966","startedAt":"2026-02-25T10:00:01Z","endedAt":"2026-02-25T10:00:01Z","target":"security-audit","requestedGoals":"security-audit","status":"success","exitCode":0,"durationSec":0,"cwd":"/home/guillaume/Documents/Private/GG-Project","user":"unknown","host":"guillaume-XPS-15-9530","command":"bash scripts/docker/security_audit.sh"}
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m

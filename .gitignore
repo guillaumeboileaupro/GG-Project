@@ -3,3 +3,6 @@ node_modules/
 dist/
 .env
 docs/backups/
+.make-logs/
+scripts/make/logs/
+.gradle/

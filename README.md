@@ -206,6 +206,38 @@ This section complements the existing docs and details what each `make` target d
 - `INFRA_ENV_FILE_PROD`: `personal-cloud-infra/.env.prod`.
 - `COMPOSE_FILE_PROD`: `personal-cloud-infra/docker-compose.prod.yml`.
 
+### Make command logging and UI
+- Every `make <target>` recipe is wrapped by `scripts/make/run_logged_target.sh`.
+- Logs are stored as JSONL in `.make-logs/history.jsonl` (ignored by git).
+- Logs are also mirrored to `scripts/make/logs/history.jsonl` so the API admin endpoint can read them.
+- Each entry contains: target, requested goals, status, exit code, duration, user/host, cwd, full command.
+- `make make-logs [n=50|all]`: show recent log entries.
+- `make make-logs-clear`: truncate the log file.
+- `make make-logs-ui`: start a local web UI (default `http://127.0.0.1:8787`) to filter/search logs.
+- Admin API endpoint (admin role): `GET /admin/make-logs?limit=200&status=success|failure&target=<target>&q=<text>`
+
+### Android APK (Capacitor)
+- `make apk-init`
+  - installs Capacitor packages in `personal-cloud-front`
+  - creates `capacitor.config.ts` if missing
+  - adds Android platform (`personal-cloud-front/android`) if missing
+- `make apk-sync`
+  - runs Angular production build then `npx cap sync android`
+  - fixes the common error: missing `dist/personal-cloud-front/browser/index.html`
+- `make apk-build`
+  - runs `apk-sync`, then `./gradlew assembleDebug`
+  - uses local Gradle cache in `.gradle/apk-gradle-home`
+  - output: `personal-cloud-front/android/app/build/outputs/apk/debug/app-debug.apk`
+- `make apk-release`
+  - runs `apk-sync`, then `./gradlew assembleRelease`
+  - output: unsigned release APK in `.../release/app-release-unsigned.apk`
+- `make apk-install`
+  - installs existing debug APK with `adb install -r`
+- `make apk-install-build`
+  - runs `apk-build`, then installs debug APK
+- `make apk-open`
+  - opens Android project in Android Studio (`npx cap open android`)
+
 ### Local and production lifecycle
 - `make up`: runs `scripts/docker/local_up.sh`.
   - picks local env file (`.env.local` > `.env`)

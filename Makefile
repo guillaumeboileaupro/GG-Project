@@ -6,83 +6,102 @@ COMPOSE_FILE_PROD ?= personal-cloud-infra/docker-compose.prod.yml
 DOZZLE_PORT_SCRIPT ?= scripts/docker/select_dozzle_port.sh
 READ_PATH ?= README.md
 READ_LINES ?= 200
+MAKE_LOG_DIR ?= .make-logs
+MAKE_LOG_FILE ?= $(MAKE_LOG_DIR)/history.jsonl
+MAKE_LOG_MIRROR_FILE ?= scripts/make/logs/history.jsonl
+MAKE_LOG_UI_PORT ?= 8787
+MAKE_LOG_UI_HOST ?= 127.0.0.1
+MAKE_LOGGER ?= scripts/make/run_logged_target.sh
+MAKE_LOG_UI_SCRIPT ?= scripts/make/logs_ui.mjs
+MAKE_READ_SCRIPT ?= scripts/make/read_file.sh
+MAKE_HELP_SCRIPT ?= scripts/make/show_help.sh
+MAKE_GIT_HELP_SCRIPT ?= scripts/make/show_git_help.sh
+MAKE_SHOW_LOGS_SCRIPT ?= scripts/make/show_logs.sh
+MAKE_CLEAR_LOGS_SCRIPT ?= scripts/make/clear_logs.sh
+APK_ANDROID_BUILD_SCRIPT ?= scripts/make/apk_android_build.sh
+APK_INSTALL_SCRIPT ?= scripts/make/apk_install.sh
+APK_FRONT_DIR ?= personal-cloud-front
+APK_WEB_DIR ?= dist/personal-cloud-front/browser
+APK_ANDROID_DIR ?= $(APK_FRONT_DIR)/android
+APK_APP_ID ?= fr.ggproject.app
+APK_APP_NAME ?= GG Project
+APK_DEBUG_OUTPUT ?= $(APK_ANDROID_DIR)/app/build/outputs/apk/debug/app-debug.apk
+APK_GRADLE_HOME ?= $(abspath .gradle/apk-gradle-home)
+ADB ?= adb
+
+define run_logged
+	@MAKE_LOG_FILE="$(MAKE_LOG_FILE)" MAKE_LOG_DIR="$(MAKE_LOG_DIR)" MAKE_LOG_MIRROR_FILE="$(MAKE_LOG_MIRROR_FILE)" MAKECMDGOALS="$(MAKECMDGOALS)" bash $(MAKE_LOGGER) "$@" -- $(1)
+endef
 
 ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read up up-front front-up down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper apk-init apk-sync apk-build apk-release apk-install apk-install-build apk-open
 
 help:
-	@printf "Available targets:\n"
-	@printf "  make '?' (or make help)          Show this help\n"
-	@printf "  make up|down|restart             Local stack lifecycle\n"
-	@printf "  make up-front|down-front         Front profile lifecycle\n"
-	@printf "  make up-prod|down-prod           Prod stack lifecycle\n"
-	@printf "  make logs s=<service>            Follow compose logs\n"
-	@printf "  make doctor                      Run diagnostics\n"
-	@printf "  make security-audit              Run security audit\n"
-	@printf "  make backup-create               Create backup\n"
-	@printf "  make backup-restore-test         Test backup restore\n"
-	@printf "  make storage-disks-detect        Detect storage disks\n"
-	@printf "  make read [path=README.md] [lines=200|all]\n"
-	@printf "                                   Read a file from terminal\n"
-	@printf "  make git-help (or git-helper)    Show git helper commands\n"
+	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
 
 ?: help
 
 read:
-	@target_path="$(path)"; \
-	if [ -z "$$target_path" ]; then target_path="$(READ_PATH)"; fi; \
-	line_limit="$(lines)"; \
-	if [ -z "$$line_limit" ]; then line_limit="$(READ_LINES)"; fi; \
-	if [ ! -f "$$target_path" ]; then \
-		echo "File not found: $$target_path"; \
-		exit 1; \
-	fi; \
-	if [ "$$line_limit" = "all" ] || [ "$$line_limit" = "0" ]; then \
-		cat "$$target_path"; \
-	else \
-		sed -n "1,$${line_limit}p" "$$target_path"; \
-	fi
+	$(call run_logged,bash $(MAKE_READ_SCRIPT) "$(if $(path),$(path),$(READ_PATH))" "$(if $(lines),$(lines),$(READ_LINES))")
 
 git-help:
-	@printf "Git helper targets:\n"
-	@printf "  make git-status\n"
-	@printf "  make git-pull\n"
-	@printf "  make git-sync\n"
-	@printf "  make git-sync-all\n"
-	@printf "  make git-dirty | git-dirty-infra | git-dirty-shared\n"
-	@printf "  make git-commit-all\n"
-	@printf "  make git-push-all | git-push-gg | git-push-shared\n"
-	@printf "  make git-stash-list\n"
-	@printf "  make git-stash-infra | git-stash-shared\n"
-	@printf "  make git-stash-apply-infra | git-stash-apply-shared\n"
-	@printf "  make git-unstage-infra | git-restash-infra\n"
-	@printf "  make git-push-stashes\n"
-	@printf "  make git-commit-push-all msg=\"your message\"\n"
+	$(call run_logged,bash $(MAKE_GIT_HELP_SCRIPT))
 
 git-helper: git-help
 
+make-logs:
+	@bash $(MAKE_SHOW_LOGS_SCRIPT) "$(MAKE_LOG_FILE)" "$(n)"
+
+make-logs-ui:
+	@MAKE_LOG_FILE="$(MAKE_LOG_FILE)" node $(MAKE_LOG_UI_SCRIPT) "$(MAKE_LOG_FILE)" "$(MAKE_LOG_UI_HOST)" "$(MAKE_LOG_UI_PORT)"
+
+make-logs-clear:
+	@bash $(MAKE_CLEAR_LOGS_SCRIPT) "$(MAKE_LOG_FILE)" "$(MAKE_LOG_MIRROR_FILE)"
+
+apk-init:
+	$(call run_logged,bash -lc "set -euo pipefail; cd '$(APK_FRONT_DIR)'; if ! npm ls @capacitor/core @capacitor/cli @capacitor/android --depth=0 >/dev/null 2>&1; then npm install @capacitor/core @capacitor/cli @capacitor/android --save; fi; if [ ! -f capacitor.config.ts ]; then npx cap init '$(APK_APP_NAME)' '$(APK_APP_ID)' --web-dir='$(APK_WEB_DIR)'; fi; if [ ! -d android ]; then npx cap add android; fi")
+
+apk-sync: apk-init
+	$(call run_logged,bash -lc "set -euo pipefail; cd '$(APK_FRONT_DIR)'; npm run build; [ -f '$(APK_WEB_DIR)/index.html' ] || { echo 'Missing $(APK_WEB_DIR)/index.html'; exit 1; }; npx cap sync android")
+
+apk-build: apk-sync
+	$(call run_logged,bash $(APK_ANDROID_BUILD_SCRIPT) "$(APK_FRONT_DIR)" "$(APK_GRADLE_HOME)" "assembleDebug")
+	@echo "APK debug: $(APK_DEBUG_OUTPUT)"
+
+apk-release: apk-sync
+	$(call run_logged,bash $(APK_ANDROID_BUILD_SCRIPT) "$(APK_FRONT_DIR)" "$(APK_GRADLE_HOME)" "assembleRelease")
+	@echo "APK release (unsigned): $(APK_ANDROID_DIR)/app/build/outputs/apk/release/app-release-unsigned.apk"
+
+apk-install:
+	$(call run_logged,bash $(APK_INSTALL_SCRIPT) "$(APK_DEBUG_OUTPUT)" "$(ADB)")
+
+apk-install-build: apk-build apk-install
+
+apk-open:
+	$(call run_logged,bash -lc "set -euo pipefail; cd '$(APK_FRONT_DIR)'; npx cap open android")
+
 up:
-	bash scripts/docker/local_up.sh
+	$(call run_logged,bash scripts/docker/local_up.sh)
 
 up-front:
-	COMPOSE_PROFILES=front bash scripts/docker/local_up.sh
+	$(call run_logged,env COMPOSE_PROFILES=front bash scripts/docker/local_up.sh)
 
 front-up: up-front
 
 up-prod:
-	INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/prod_up.sh
+	$(call run_logged,env INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/prod_up.sh)
 
 down:
-	$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) down
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) down)
 
 down-front:
-	COMPOSE_PROFILES=front $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) rm -f -s front down
+	$(call run_logged,env COMPOSE_PROFILES=front $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) rm -f -s front down)
 
 down-prod:
-	$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down)
 
 restart: down up
 
@@ -91,90 +110,90 @@ restart-front: down up-front
 restart-prod: down-prod up-prod
 
 print-api-env:
-	bash scripts/docker/print_effective_env.sh
+	$(call run_logged,bash scripts/docker/print_effective_env.sh)
 
 print-api-env-prod:
-	INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/print_effective_env.sh
+	$(call run_logged,env INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/print_effective_env.sh)
 
 logs:
-	$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 $(s)
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 $(s))
 
 logs-prod:
-	$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s)
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s))
 
 doctor:
-	bash scripts/docker/doctor.sh
+	$(call run_logged,bash scripts/docker/doctor.sh)
 
 security-audit:
-	bash scripts/docker/security_audit.sh
+	$(call run_logged,bash scripts/docker/security_audit.sh)
 
 security-audit-cron:
-	bash scripts/security/install_security_audit_cron.sh
+	$(call run_logged,bash scripts/security/install_security_audit_cron.sh)
 
 docker-autoupdate-cron:
-	bash scripts/security/install_docker_autoupdate_cron.sh
+	$(call run_logged,bash scripts/security/install_docker_autoupdate_cron.sh)
 
 os-auto-updates:
-	bash scripts/security/ensure_os_auto_updates.sh
+	$(call run_logged,bash scripts/security/ensure_os_auto_updates.sh)
 
 host-hardening:
-	bash scripts/security/setup_host_hardening.sh
+	$(call run_logged,bash scripts/security/setup_host_hardening.sh)
 
 env-audit:
-	bash scripts/security/env_audit.sh
+	$(call run_logged,bash scripts/security/env_audit.sh)
 
 security-max:
-	bash scripts/security/env_audit.sh
-	bash scripts/docker/security_audit.sh
-	bash scripts/docker/doctor.sh
-	bash scripts/security/pentest_final.sh
+	$(call run_logged,bash scripts/security/env_audit.sh)
+	$(call run_logged,bash scripts/docker/security_audit.sh)
+	$(call run_logged,bash scripts/docker/doctor.sh)
+	$(call run_logged,bash scripts/security/pentest_final.sh)
 
 backup-create:
-	bash scripts/security/backup_create.sh
+	$(call run_logged,bash scripts/security/backup_create.sh)
 
 backup-restore-test:
-	bash scripts/security/backup_restore_test.sh
+	$(call run_logged,bash scripts/security/backup_restore_test.sh)
 
 storage-redundancy-sync:
-	bash scripts/security/storage_redundancy_sync.sh
+	$(call run_logged,bash scripts/security/storage_redundancy_sync.sh)
 
 storage-redundancy-verify:
-	bash scripts/security/storage_redundancy_verify.sh
+	$(call run_logged,bash scripts/security/storage_redundancy_verify.sh)
 
 storage-redundancy-repair:
-	TARGET_VOLUME=$(target) SOURCE_VOLUME=$(source) bash scripts/security/storage_redundancy_repair.sh
+	$(call run_logged,env TARGET_VOLUME=$(target) SOURCE_VOLUME=$(source) bash scripts/security/storage_redundancy_repair.sh)
 
 storage-redundancy-cron:
-	bash scripts/security/install_storage_redundancy_cron.sh
+	$(call run_logged,bash scripts/security/install_storage_redundancy_cron.sh)
 
 storage-disks-detect:
-	bash scripts/security/storage_disks_detect.sh
+	$(call run_logged,bash scripts/security/storage_disks_detect.sh)
 
 pentest-final:
-	bash scripts/security/pentest_final.sh
+	$(call run_logged,bash scripts/security/pentest_final.sh)
 
 npm-fix-perms-front:
-	bash scripts/dev/fix_npm_permissions_front.sh
+	$(call run_logged,bash scripts/dev/fix_npm_permissions_front.sh)
 
 npm-fix-perms-workspace:
-	bash scripts/dev/fix_npm_permissions_front.sh /workspace/personal-cloud-front
+	$(call run_logged,bash scripts/dev/fix_npm_permissions_front.sh /workspace/personal-cloud-front)
 
 clean:
-	bash scripts/docker/clean.sh --project-only
+	$(call run_logged,bash scripts/docker/clean.sh --project-only)
 
 recover:
-	bash scripts/docker/recover.sh
+	$(call run_logged,bash scripts/docker/recover.sh)
 
 reset:
-	bash scripts/docker/recover.sh --reset-all --yes
+	$(call run_logged,bash scripts/docker/recover.sh --reset-all --yes)
 
 .PHONY: mongo-fix-auth mongo-fix
 
 mongo-fix:
-	bash scripts/docker/mongo_fix_auth.sh
+	$(call run_logged,bash scripts/docker/mongo_fix_auth.sh)
 
 mongo-fix-auth:
-	bash scripts/docker/mongo_fix_auth.sh
+	$(call run_logged,bash scripts/docker/mongo_fix_auth.sh)
 
 # ---- Git helpers ----
 
@@ -183,62 +202,62 @@ SUBMODULES := personal-cloud-api personal-cloud-front personal-cloud-infra perso
 .PHONY: git-status git-pull git-sync git-commit-all git-push-all git-push-gg git-dirty git-dirty-infra git-dirty-shared git-sync-all git-stash-list
 
 git-dirty:
-	@bash scripts/git/dirty.sh
+	$(call run_logged,bash scripts/git/dirty.sh)
 
 git-sync-all:
-	@bash scripts/git/stash-dirty.sh
-	@bash scripts/git/sync.sh
+	$(call run_logged,bash scripts/git/stash-dirty.sh)
+	$(call run_logged,bash scripts/git/sync.sh)
 
 git-status:
-	@bash scripts/git/status.sh
+	$(call run_logged,bash scripts/git/status.sh)
 
 git-pull:
-	@bash scripts/git/pull.sh
+	$(call run_logged,bash scripts/git/pull.sh)
 
 git-sync:
-	@bash scripts/git/sync.sh
+	$(call run_logged,bash scripts/git/sync.sh)
 
 git-commit-all:
-	@bash scripts/git/commit-all.sh
+	$(call run_logged,bash scripts/git/commit-all.sh)
 
 git-push-all:
-	@bash scripts/git/push-all.sh
+	$(call run_logged,bash scripts/git/push-all.sh)
 
 git-push-gg:
-	@bash scripts/git/push-gg.sh
+	$(call run_logged,bash scripts/git/push-gg.sh)
 
 git-dirty-infra:
-	@bash -lc 'cd personal-cloud-infra && git status --porcelain'
+	$(call run_logged,bash -lc "cd personal-cloud-infra && git status --porcelain")
 
 git-dirty-shared:
-	@bash -lc 'cd personal-cloud-shared && git status --porcelain'
+	$(call run_logged,bash -lc "cd personal-cloud-shared && git status --porcelain")
 
 git-stash-list:
-	@bash scripts/git/stash-list.sh
+	$(call run_logged,bash scripts/git/stash-list.sh)
 
 git-stash-apply-infra:
-	@bash scripts/git/stash-apply-infra.sh
+	$(call run_logged,bash scripts/git/stash-apply-infra.sh)
 
 git-stash-apply-shared:
-	@bash scripts/git/stash-apply-shared.sh
+	$(call run_logged,bash scripts/git/stash-apply-shared.sh)
 
 git-unstage-infra:
-	@bash scripts/git/unstage-infra.sh
+	$(call run_logged,bash scripts/git/unstage-infra.sh)
 	
 git-stash-infra:
-	@bash scripts/git/stash-infra.sh
+	$(call run_logged,bash scripts/git/stash-infra.sh)
 	
 git-stash-shared:
-	@bash scripts/git/stash-shared.sh
+	$(call run_logged,bash scripts/git/stash-shared.sh)
 
 git-push-shared:
-	@bash scripts/git/push-shared-from-stash.sh "$(msg)"
+	$(call run_logged,bash scripts/git/push-shared-from-stash.sh "$(msg)")
 
 git-push-stashes:
-	@bash scripts/git/push-stashes.sh
+	$(call run_logged,bash scripts/git/push-stashes.sh)
 
 git-restash-infra:
-	@bash scripts/git/restash-infra.sh
+	$(call run_logged,bash scripts/git/restash-infra.sh)
 
 git-commit-push-all:
-	@bash scripts/git/commit-push-all.sh "$(msg)"
+	$(call run_logged,bash scripts/git/commit-push-all.sh "$(msg)")
