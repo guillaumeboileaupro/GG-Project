@@ -25,6 +25,9 @@ fi
 echo "Using INFRA env file: $ENV_FILE"
 echo "ENV=local"
 
+echo "Running env security audit..."
+bash scripts/security/env_audit.sh "$ENV_FILE"
+
 read_env_value() {
   local key="$1"
   grep -E "^${key}=" "$ENV_FILE" | tail -n1 | cut -d= -f2- | tr -d '"' | tr -d "'"
@@ -90,11 +93,16 @@ echo "DOMAIN_BASE=${DOMAIN_BASE:-localhost}"
 
 export MONGO_HOST_PORT="${MONGO_HOST_PORT:-27021}"
 export REDIS_HOST_PORT="${REDIS_HOST_PORT:-6383}"
+export MONGO_BIND="${MONGO_BIND:-127.0.0.1}"
+export PHOTO_AI_BIND="${PHOTO_AI_BIND:-127.0.0.1}"
+export API_BIND="${API_BIND:-127.0.0.1}"
+export FRONT_BIND="${FRONT_BIND:-127.0.0.1}"
 
 export GOOGLE_REDIRECT_URI="${GOOGLE_REDIRECT_URI:-http://localhost:${API_HOST_PORT}/auth/google/callback}"
 export GOOGLE_CONTACTS_REDIRECT_URI="${GOOGLE_CONTACTS_REDIRECT_URI:-http://localhost:${API_HOST_PORT}/contacts/google/callback}"
 echo "Using GOOGLE_REDIRECT_URI=$GOOGLE_REDIRECT_URI"
 echo "Using GOOGLE_CONTACTS_REDIRECT_URI=$GOOGLE_CONTACTS_REDIRECT_URI"
+echo "Bind policy: mongo=${MONGO_BIND} api=${API_BIND} front=${FRONT_BIND} photo-ai=${PHOTO_AI_BIND}"
 
 compose() {
   docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"

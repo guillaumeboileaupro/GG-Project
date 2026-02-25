@@ -13,7 +13,7 @@ fi
 
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "Missing prod env file: $ENV_FILE"
-  echo "Create it from: personal-cloud-infra/.env.prod.example"
+  echo "Create it manually with production values (personal-cloud-infra/.env.prod)"
   exit 1
 fi
 
@@ -44,6 +44,9 @@ echo "ENV=production"
 echo "Env file source: $ENV_FILE"
 echo "Compose files: $COMPOSE_FILE_BASE + $COMPOSE_FILE_PROD"
 echo "DOMAIN_BASE=${DOMAIN_BASE:-unset}"
+
+echo "Running env security audit..."
+bash scripts/security/env_audit.sh "$ENV_FILE"
 
 # Create external networks/volumes expected by compose.
 docker network inspect "${PROJECT}_traefik" >/dev/null 2>&1 || docker network create "${PROJECT}_traefik" >/dev/null

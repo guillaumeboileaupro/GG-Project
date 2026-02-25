@@ -4,12 +4,65 @@ INFRA_ENV_FILE ?= $(if $(wildcard personal-cloud-infra/.env.local),personal-clou
 INFRA_ENV_FILE_PROD ?= personal-cloud-infra/.env.prod
 COMPOSE_FILE_PROD ?= personal-cloud-infra/docker-compose.prod.yml
 DOZZLE_PORT_SCRIPT ?= scripts/docker/select_dozzle_port.sh
+READ_PATH ?= README.md
+READ_LINES ?= 200
 
 ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: up up-front front-up down restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final
+.PHONY: help read up up-front front-up down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
+
+help:
+	@printf "Available targets:\n"
+	@printf "  make '?' (or make help)          Show this help\n"
+	@printf "  make up|down|restart             Local stack lifecycle\n"
+	@printf "  make up-front|down-front         Front profile lifecycle\n"
+	@printf "  make up-prod|down-prod           Prod stack lifecycle\n"
+	@printf "  make logs s=<service>            Follow compose logs\n"
+	@printf "  make doctor                      Run diagnostics\n"
+	@printf "  make security-audit              Run security audit\n"
+	@printf "  make backup-create               Create backup\n"
+	@printf "  make backup-restore-test         Test backup restore\n"
+	@printf "  make storage-disks-detect        Detect storage disks\n"
+	@printf "  make read [path=README.md] [lines=200|all]\n"
+	@printf "                                   Read a file from terminal\n"
+	@printf "  make git-help (or git-helper)    Show git helper commands\n"
+
+?: help
+
+read:
+	@target_path="$(path)"; \
+	if [ -z "$$target_path" ]; then target_path="$(READ_PATH)"; fi; \
+	line_limit="$(lines)"; \
+	if [ -z "$$line_limit" ]; then line_limit="$(READ_LINES)"; fi; \
+	if [ ! -f "$$target_path" ]; then \
+		echo "File not found: $$target_path"; \
+		exit 1; \
+	fi; \
+	if [ "$$line_limit" = "all" ] || [ "$$line_limit" = "0" ]; then \
+		cat "$$target_path"; \
+	else \
+		sed -n "1,$${line_limit}p" "$$target_path"; \
+	fi
+
+git-help:
+	@printf "Git helper targets:\n"
+	@printf "  make git-status\n"
+	@printf "  make git-pull\n"
+	@printf "  make git-sync\n"
+	@printf "  make git-sync-all\n"
+	@printf "  make git-dirty | git-dirty-infra | git-dirty-shared\n"
+	@printf "  make git-commit-all\n"
+	@printf "  make git-push-all | git-push-gg | git-push-shared\n"
+	@printf "  make git-stash-list\n"
+	@printf "  make git-stash-infra | git-stash-shared\n"
+	@printf "  make git-stash-apply-infra | git-stash-apply-shared\n"
+	@printf "  make git-unstage-infra | git-restash-infra\n"
+	@printf "  make git-push-stashes\n"
+	@printf "  make git-commit-push-all msg=\"your message\"\n"
+
+git-helper: git-help
 
 up:
 	bash scripts/docker/local_up.sh
@@ -24,6 +77,9 @@ up-prod:
 
 down:
 	$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) down
+
+down-front:
+	COMPOSE_PROFILES=front $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) rm -f -s front down
 
 down-prod:
 	$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down
@@ -67,11 +123,32 @@ host-hardening:
 env-audit:
 	bash scripts/security/env_audit.sh
 
+security-max:
+	bash scripts/security/env_audit.sh
+	bash scripts/docker/security_audit.sh
+	bash scripts/docker/doctor.sh
+	bash scripts/security/pentest_final.sh
+
 backup-create:
 	bash scripts/security/backup_create.sh
 
 backup-restore-test:
 	bash scripts/security/backup_restore_test.sh
+
+storage-redundancy-sync:
+	bash scripts/security/storage_redundancy_sync.sh
+
+storage-redundancy-verify:
+	bash scripts/security/storage_redundancy_verify.sh
+
+storage-redundancy-repair:
+	TARGET_VOLUME=$(target) SOURCE_VOLUME=$(source) bash scripts/security/storage_redundancy_repair.sh
+
+storage-redundancy-cron:
+	bash scripts/security/install_storage_redundancy_cron.sh
+
+storage-disks-detect:
+	bash scripts/security/storage_disks_detect.sh
 
 pentest-final:
 	bash scripts/security/pentest_final.sh

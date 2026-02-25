@@ -5,23 +5,43 @@ set -euo pipefail
 COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
 COMPOSE=(docker compose -f "$COMPOSE_FILE")
 
-# Load .env if present (so users don't have to export vars manually)
-ENV_FILE=""
-if [[ -n "${COMPOSE_FILE:-}" ]]; then
-  ENV_FILE="$(dirname "$COMPOSE_FILE")/.env"
-fi
+trim_wrapped_quotes() {
+  local value="$1"
+  if [[ "${value}" =~ ^\".*\"$ ]]; then
+    value="${value:1:${#value}-2}"
+  elif [[ "${value}" =~ ^\'.*\'$ ]]; then
+    value="${value:1:${#value}-2}"
+  fi
+  echo "$value"
+}
+
+read_env_value() {
+  local file="$1"
+  local key="$2"
+  local line
+  line="$(grep -E "^${key}=" "$file" 2>/dev/null | tail -n1 || true)"
+  if [[ -z "$line" ]]; then
+    echo ""
+    return 0
+  fi
+  trim_wrapped_quotes "${line#*=}"
+}
+
+# Load required values from env file without sourcing (safe for spaces/special chars).
+ENV_FILE="${INFRA_ENV_FILE:-}"
 if [[ -z "$ENV_FILE" || ! -f "$ENV_FILE" ]]; then
-  if [[ -f "personal-cloud-infra/.env" ]]; then
+  if [[ -f "personal-cloud-infra/.env.local" ]]; then
+    ENV_FILE="personal-cloud-infra/.env.local"
+  elif [[ -f "personal-cloud-infra/.env" ]]; then
     ENV_FILE="personal-cloud-infra/.env"
   elif [[ -f ".env" ]]; then
     ENV_FILE=".env"
   fi
 fi
-if [[ -n "$ENV_FILE" && -f "$ENV_FILE" ]]; then
-  set -a
-  # shellcheck disable=SC1090
-  . "$ENV_FILE"
-  set +a
+
+if [[ -n "${ENV_FILE}" && -f "${ENV_FILE}" ]]; then
+  MONGO_INITDB_ROOT_USERNAME="${MONGO_INITDB_ROOT_USERNAME:-$(read_env_value "$ENV_FILE" MONGO_INITDB_ROOT_USERNAME)}"
+  MONGO_INITDB_ROOT_PASSWORD="${MONGO_INITDB_ROOT_PASSWORD:-$(read_env_value "$ENV_FILE" MONGO_INITDB_ROOT_PASSWORD)}"
 fi
 
 : "${MONGO_INITDB_ROOT_USERNAME:?MONGO_INITDB_ROOT_USERNAME missing}"
@@ -75,18 +95,32 @@ for _ in $(seq 1 60); do
   sleep 0.25
 done
 
-# Ensure user exists: if exists -> change password, else -> create root user
-docker exec "$CID" mongosh admin --quiet --eval "
+# Ensure user exists: if exists -> change password, else -> create root user.
+# Credentials are passed through env vars to avoid JS injection from special chars.
+docker exec \
+  -e TARGET_USER="$USER" \
+  -e TARGET_PASS="$PASS" \
+  "$CID" \
+  mongosh admin --quiet --eval "
+const user = process.env.TARGET_USER || '';
+const pass = process.env.TARGET_PASS || '';
+if (!user || !pass) {
+  print('ERROR: missing TARGET_USER/TARGET_PASS');
+  quit(1);
+}
 try {
-  const u = db.getUser('$USER');
-  if (u) {
-    db.changeUserPassword('$USER', '$PASS');
+  const existing = db.getUser(user);
+  if (existing) {
+    db.changeUserPassword(user, pass);
     print('OK: password updated');
   } else {
-    db.createUser({user: '$USER', pwd: '$PASS', roles: [{role:'root', db:'admin'}]});
+    db.createUser({ user, pwd: pass, roles: [{ role: 'root', db: 'admin' }] });
     print('OK: user created');
   }
-} catch (e) { print(e); quit(1); }
+} catch (e) {
+  print(e);
+  quit(1);
+}
 "
 
 docker stop "$CID" >/dev/null

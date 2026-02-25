@@ -87,6 +87,46 @@ check_security_baseline() {
   else
     add_warning "env audit indisponible (run: make env-audit)"
   fi
+
+  local infra_env_file="personal-cloud-infra/.env"
+  if [[ -f "personal-cloud-infra/.env.local" ]]; then
+    infra_env_file="personal-cloud-infra/.env.local"
+  fi
+  local redundancy_enabled
+  redundancy_enabled="$(grep -E '^STORAGE_REDUNDANCY_ENABLED=' "${infra_env_file}" 2>/dev/null | tail -n1 | cut -d'=' -f2- | tr '[:upper:]' '[:lower:]' | xargs || true)"
+  local redundancy_active=""
+  local redundancy_reason=""
+  local redundancy_volume_count=""
+  local redundancy_host_disk_count=""
+  if [[ -x "scripts/security/storage_disks_detect.sh" ]]; then
+    local detect_out
+    detect_out="$(bash scripts/security/storage_disks_detect.sh 2>/dev/null || true)"
+    redundancy_active="$(echo "${detect_out}" | awk -F= '/^redundancy_active=/{print $2}' | tail -n1 | xargs || true)"
+    redundancy_reason="$(echo "${detect_out}" | awk -F= '/^redundancy_reason=/{print $2}' | tail -n1 | xargs || true)"
+    redundancy_volume_count="$(echo "${detect_out}" | awk -F= '/^detected_volume_count=/{print $2}' | tail -n1 | xargs || true)"
+    redundancy_host_disk_count="$(echo "${detect_out}" | awk -F= '/^host_disk_count=/{print $2}' | tail -n1 | xargs || true)"
+    if [[ -n "${redundancy_volume_count}" ]]; then
+      say "storage disks detected: ${redundancy_volume_count}"
+    fi
+    if [[ -n "${redundancy_host_disk_count}" ]]; then
+      say "host physical disks detected: ${redundancy_host_disk_count}"
+    fi
+  fi
+  if [[ "${redundancy_enabled}" == "1" || "${redundancy_enabled}" == "true" || "${redundancy_enabled}" == "yes" || "${redundancy_enabled}" == "on" ]]; then
+    if [[ "${redundancy_active}" == "false" ]]; then
+      add_warning "storage redundancy configured but inactive (${redundancy_reason})"
+    else
+      local redundancy_state="docs/security/storage-redundancy/last-sync.env"
+      if [[ -f "${redundancy_state}" ]]; then
+        say "storage redundancy sync: OK"
+      else
+        add_warning "storage redundancy active mais jamais synchronisee (run: make storage-redundancy-sync)"
+      fi
+      if [[ -n "${redundancy_host_disk_count}" && "${redundancy_host_disk_count}" -lt 2 ]]; then
+        add_warning "seulement ${redundancy_host_disk_count} disque physique detecte: redondance active en mode test (volumes docker)"
+      fi
+    fi
+  fi
 }
 
 confirm_compose() {

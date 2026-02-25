@@ -4,10 +4,10 @@ This repository includes an additive HTTPS-based personal file manager (NAS Web 
 
 ## Run the stack
 
-1. Copy environment templates:
-   - `cp personal-cloud-infra/.env.example personal-cloud-infra/.env`
-   - optional local override: `cp personal-cloud-infra/.env.example personal-cloud-infra/.env.local`
-   - `cp personal-cloud-api/.env.example personal-cloud-api/.env` (optional for local API-only runs)
+1. Ensure environment files exist:
+   - `personal-cloud-infra/.env` (required)
+   - optional local override: `personal-cloud-infra/.env.local`
+   - `personal-cloud-api/.env` (optional for local API-only runs)
 2. Start infrastructure:
    - `cd personal-cloud-infra`
    - `docker compose --env-file .env -f docker-compose.yml up -d --build`
@@ -22,16 +22,24 @@ Local orchestration (`make up`) uses:
 You can print effective values used by the API with:
 - `make print-api-env`
 
-## Required env vars (examples only)
+## Required env vars
 
-Use only sample files for configuration:
-- `personal-cloud-infra/.env.example`
-- `personal-cloud-api/.env.example`
+Runtime configuration files:
+- `personal-cloud-infra/.env`
+- `personal-cloud-infra/.env.local` (optional override)
+- `personal-cloud-infra/.env.prod` (production)
+- `personal-cloud-api/.env` (optional API-only local runs)
 
 File feature variables:
 - `STORAGE_ROOT` (default `/data`)
 - `STORAGE_VOLUMES` (JSON mapping of disks mounted in the API container)
 - `FILES_MAX_UPLOAD_BYTES` (default `104857600`, i.e. 100 MB)
+- `STORAGE_REDUNDANCY_ENABLED` (`true` to enable active disk mirroring)
+- `STORAGE_REDUNDANCY_PRIMARY_VOLUME` (default source disk id, e.g. `disk1`)
+- `STORAGE_REDUNDANCY_MIRROR_VOLUMES` (comma-separated mirror disk ids, e.g. `disk2,local`)
+- `STORAGE_REDUNDANCY_MIN_DISKS` (minimum detected storage volumes required to activate mirroring, default `2`)
+- `STORAGE_REDUNDANCY_DEEP_VERIFY` (`true` for SHA256 deep verify, slower)
+- `STORAGE_REDUNDANCY_SYNC_CRON` / `STORAGE_REDUNDANCY_VERIFY_CRON` (cron expressions)
 
 Photo AI variables (optional):
 - `PHOTO_AI_SERVICE_URL` (example: `http://photo-ai:8100` or `http://localhost:8100`)
@@ -109,7 +117,7 @@ This repository is prepared for future self-hosting without changing application
 
 Environment separation:
 - local dev: `personal-cloud-infra/.env.local` (optional, falls back to `.env`)
-- production: `personal-cloud-infra/.env.prod` (from `personal-cloud-infra/.env.prod.example`)
+- production: `personal-cloud-infra/.env.prod`
 
 Required production variables:
 - `DOMAIN_BASE` (example: `gg-project.fr`)
@@ -133,7 +141,7 @@ IP strategy:
 - no cloud-provider assumption is required
 
 Production start:
-1. `cp personal-cloud-infra/.env.prod.example personal-cloud-infra/.env.prod`
+1. Create `personal-cloud-infra/.env.prod` with production values.
 2. Fill production values and strong secrets.
 3. `make up-prod`
 
@@ -201,6 +209,7 @@ This section complements the existing docs and details what each `make` target d
 ### Local and production lifecycle
 - `make up`: runs `scripts/docker/local_up.sh`.
   - picks local env file (`.env.local` > `.env`)
+  - runs `make env-audit` equivalent on the selected env file before startup
   - auto-creates project network/volumes if missing
   - auto-selects free ports for Traefik/Dozzle/API when needed
   - runs `docker compose up -d --build`
@@ -218,6 +227,7 @@ This section complements the existing docs and details what each `make` target d
 
 - `make up-prod`: runs `scripts/docker/prod_up.sh` with `.env.prod`.
   - requires `ENV=production`
+  - runs `make env-audit` equivalent on `.env.prod` before startup
   - ensures external prod networks/volumes exist
   - ensures `personal-cloud-infra/traefik/acme/acme.json` exists with secure permissions
   - starts prod compose files in detached mode with build
@@ -255,6 +265,11 @@ This section complements the existing docs and details what each `make` target d
   - audits runtime `.env` files without printing secret values
   - fails on weak/placeholder secrets and risky flags (debug reset, wildcard CORS, weak dashboard password)
   - enforces stricter checks automatically on production env files (`*.prod*`)
+- `make security-max`: runs full hardening gate sequence:
+  - `env-audit`
+  - `security-audit`
+  - `doctor`
+  - `pentest-final`
 - `make backup-create`: runs `scripts/security/backup_create.sh`.
   - creates timestamped snapshot under `docs/backups/<UTC_TIMESTAMP>/`
   - dumps Mongo DB (`mongodump --archive --gzip`)
@@ -265,6 +280,20 @@ This section complements the existing docs and details what each `make` target d
   - validates storage archives integrity (`tar -tzf`)
   - restores Mongo dump into temporary DB and checks `db.stats()`
   - drops temporary DB after validation
+- `make storage-redundancy-sync`: runs `scripts/security/storage_redundancy_sync.sh`.
+  - mirrors primary storage volume to all configured mirrors
+  - verifies file count/size parity (and optional deep hash check)
+  - writes status in `docs/security/storage-redundancy/last-sync.env`
+- `make storage-redundancy-verify`: runs `scripts/security/storage_redundancy_verify.sh`.
+  - verifies parity between primary and mirror volumes without modifying data
+  - writes status in `docs/security/storage-redundancy/last-verify.env`
+- `make storage-redundancy-repair target=<volume> [source=<volume>]`:
+  - rebuilds a failed/replaced target volume from a healthy source volume
+  - default source is configured primary redundancy volume
+- `make storage-redundancy-cron`: installs periodic mirroring + nightly verify jobs:
+  - sync job: `make storage-redundancy-sync`
+  - verify job: `make storage-redundancy-verify`
+- `make storage-disks-detect`: shows detected storage disks/volumes and whether redundancy is active or waiting for enough disks.
 - `make pentest-final`: runs `scripts/security/pentest_final.sh`.
   - executes `npm audit --omit=dev` for API and frontend
   - executes DAST checks (`scripts/security/dast-check.mjs`) with Docker-network fallback

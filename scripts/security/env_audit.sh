@@ -51,6 +51,7 @@ files=("$@")
 if [[ ${#files[@]} -eq 0 ]]; then
   default_candidates=(
     "personal-cloud-infra/.env"
+    "personal-cloud-infra/.env.local"
     "personal-cloud-infra/.env.prod"
     "personal-cloud-api/.env"
   )
@@ -92,20 +93,20 @@ for file in "${files[@]}"; do
   fi
 
   for key in JWT_SECRET REFRESH_SECRET SESSION_SECRET REDIS_PASSWORD MONGO_INITDB_ROOT_PASSWORD; do
-    v="$(get_value "${file}" "${key}")"
-    if [[ -z "$(trim "${v}")" ]]; then
-      issues+=("FAIL missing ${key}")
-      fail=$((fail + 1))
-      continue
-    fi
-    if is_placeholder "${v}"; then
-      issues+=("FAIL placeholder value for ${key}")
-      fail=$((fail + 1))
-    fi
-    if [[ "$(len "${v}")" -lt 32 ]]; then
-      issues+=("FAIL ${key} too short (<32)")
-      fail=$((fail + 1))
-    fi
+  v="$(get_value "${file}" "${key}")"
+  if [[ -z "$(trim "${v}")" ]]; then
+    issues+=("FAIL missing ${key}")
+    fail=$((fail + 1))
+    continue
+  fi
+  if is_placeholder "${v}"; then
+    issues+=("FAIL placeholder value for ${key}")
+    fail=$((fail + 1))
+  fi
+  if [[ "$(len "${v}")" -lt 32 ]]; then
+    issues+=("FAIL ${key} too short (<32)")
+    fail=$((fail + 1))
+  fi
   done
 
   reset_debug="$(get_value "${file}" "RESET_DEBUG_RETURN_CODE")"
@@ -157,6 +158,35 @@ for file in "${files[@]}"; do
     warn=$((warn + 1))
   fi
 
+  storage_redundancy_enabled="$(get_value "${file}" "STORAGE_REDUNDANCY_ENABLED")"
+  storage_redundancy_primary="$(trim "$(get_value "${file}" "STORAGE_REDUNDANCY_PRIMARY_VOLUME")")"
+  storage_redundancy_mirrors="$(trim "$(get_value "${file}" "STORAGE_REDUNDANCY_MIRROR_VOLUMES")")"
+  storage_redundancy_min_disks="$(trim "$(get_value "${file}" "STORAGE_REDUNDANCY_MIN_DISKS")")"
+  if is_true "${storage_redundancy_enabled}"; then
+    if [[ -z "${storage_redundancy_primary}" ]]; then
+      issues+=("FAIL STORAGE_REDUNDANCY_PRIMARY_VOLUME is required when STORAGE_REDUNDANCY_ENABLED=true")
+      fail=$((fail + 1))
+    fi
+    if [[ -z "${storage_redundancy_mirrors}" ]]; then
+      issues+=("FAIL STORAGE_REDUNDANCY_MIRROR_VOLUMES is required when STORAGE_REDUNDANCY_ENABLED=true")
+      fail=$((fail + 1))
+    elif [[ -n "${storage_redundancy_primary}" ]]; then
+      if echo ",${storage_redundancy_mirrors}," | grep -q ",${storage_redundancy_primary},"; then
+        issues+=("FAIL STORAGE_REDUNDANCY_MIRROR_VOLUMES must not contain primary volume")
+        fail=$((fail + 1))
+      fi
+    fi
+    if [[ -n "${storage_redundancy_min_disks}" ]]; then
+      if ! [[ "${storage_redundancy_min_disks}" =~ ^[0-9]+$ ]]; then
+        issues+=("FAIL STORAGE_REDUNDANCY_MIN_DISKS must be numeric")
+        fail=$((fail + 1))
+      elif [[ "${storage_redundancy_min_disks}" -lt 2 ]]; then
+        issues+=("FAIL STORAGE_REDUNDANCY_MIN_DISKS must be >= 2")
+        fail=$((fail + 1))
+      fi
+    fi
+  fi
+
   dashboard_pass="$(get_value "${file}" "TRAEFIK_DASHBOARD_PASS")"
   if [[ -n "$(trim "${dashboard_pass}")" ]]; then
     if is_placeholder "${dashboard_pass}"; then
@@ -171,6 +201,11 @@ for file in "${files[@]}"; do
   google_client_id="$(get_value "${file}" "GOOGLE_CLIENT_ID")"
   google_client_secret="$(get_value "${file}" "GOOGLE_CLIENT_SECRET")"
   google_salt="$(get_value "${file}" "GOOGLE_TOKEN_ENCRYPTION_SALT")"
+  google_redirect_uri="$(get_value "${file}" "GOOGLE_REDIRECT_URI")"
+  google_contacts_redirect_uri="$(get_value "${file}" "GOOGLE_CONTACTS_REDIRECT_URI")"
+  domain_base="$(get_value "${file}" "DOMAIN_BASE")"
+  frontend_base_url="$(get_value "${file}" "FRONTEND_BASE_URL")"
+  app_origin="$(get_value "${file}" "APP_ORIGIN")"
   if [[ -n "$(trim "${google_client_id}")" ]]; then
     if [[ -z "$(trim "${google_client_secret}")" ]] || is_placeholder "${google_client_secret}"; then
       issues+=("FAIL GOOGLE_CLIENT_SECRET missing/placeholder while GOOGLE_CLIENT_ID is set")
@@ -180,9 +215,19 @@ for file in "${files[@]}"; do
       issues+=("FAIL GOOGLE_TOKEN_ENCRYPTION_SALT missing/weak while Google OAuth is enabled")
       fail=$((fail + 1))
     fi
+    if [[ "${mode}" == "prod" ]]; then
+      if [[ "${google_redirect_uri}" == *"localhost"* || "${google_contacts_redirect_uri}" == *"localhost"* ]]; then
+        issues+=("FAIL Google OAuth redirect URIs must not use localhost in prod")
+        fail=$((fail + 1))
+      fi
+    elif [[ -n "$(trim "${domain_base}")" && "${domain_base}" != "example.com" ]]; then
+      if [[ "${google_redirect_uri}" == *"localhost"* || "${google_contacts_redirect_uri}" == *"localhost"* ]]; then
+        issues+=("FAIL Google OAuth redirect URIs still point to localhost while DOMAIN_BASE is real")
+        fail=$((fail + 1))
+      fi
+    fi
   fi
 
-  domain_base="$(get_value "${file}" "DOMAIN_BASE")"
   acme_email="$(get_value "${file}" "ACME_EMAIL")"
   if [[ "${mode}" == "prod" ]]; then
     if [[ "${domain_base}" == "example.com" || -z "$(trim "${domain_base}")" ]]; then
@@ -211,6 +256,13 @@ for file in "${files[@]}"; do
   elif [[ "$(trim "${mailu_tls}" | tr '[:upper:]' '[:lower:]')" == "notls" ]]; then
     issues+=("WARN MAILU_TLS_FLAVOR=notls")
     warn=$((warn + 1))
+  fi
+
+  if [[ "${mode}" != "prod" && -n "$(trim "${domain_base}")" && "${domain_base}" != "example.com" ]]; then
+    if [[ "${frontend_base_url}" == *"localhost"* || "${app_origin}" == *"localhost"* || "${cors_origin}" == *"localhost"* ]]; then
+      issues+=("FAIL mixed prod/local config (real DOMAIN_BASE with localhost origins)")
+      fail=$((fail + 1))
+    fi
   fi
 
   if [[ -n "$(git -C personal-cloud-infra ls-files --error-unmatch .env 2>/dev/null || true)" ]]; then
