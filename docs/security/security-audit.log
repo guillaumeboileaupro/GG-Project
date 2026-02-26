@@ -254,3 +254,5 @@ bash scripts/docker/security_audit.sh
 [0;32mSecurity audit: PASSED[0m
 == Security Audit (gg-project) ==
 [0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
