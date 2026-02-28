@@ -49,19 +49,14 @@ echo "Running env security audit..."
 bash scripts/security/env_audit.sh "$ENV_FILE"
 
 # Create external networks/volumes expected by compose.
-docker network inspect "${PROJECT}_traefik" >/dev/null 2>&1 || docker network create "${PROJECT}_traefik" >/dev/null
-docker network inspect "${PROJECT}_internal" >/dev/null 2>&1 || docker network create "${PROJECT}_internal" >/dev/null
-docker network inspect "${PROJECT}_mail" >/dev/null 2>&1 || docker network create "${PROJECT}_mail" >/dev/null
+for network in traefik internal mail; do
+  docker network inspect "${PROJECT}_${network}" >/dev/null 2>&1 || docker network create "${PROJECT}_${network}" >/dev/null
+done
 
+# Create external volumes expected by compose.
 for volume in mongo_data storage_data storage_disk1 storage_disk2 mail_data mail_state mail_logs mail_filter; do
   docker volume inspect "${PROJECT}_${volume}" >/dev/null 2>&1 || docker volume create "${PROJECT}_${volume}" >/dev/null
 done
-
-mkdir -p "$ROOT_DIR/personal-cloud-infra/traefik/acme"
-if [[ ! -f "$ROOT_DIR/personal-cloud-infra/traefik/acme/acme.json" ]]; then
-  touch "$ROOT_DIR/personal-cloud-infra/traefik/acme/acme.json"
-  chmod 600 "$ROOT_DIR/personal-cloud-infra/traefik/acme/acme.json"
-fi
 
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE_BASE" -f "$COMPOSE_FILE_PROD" up -d --build
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE_BASE" -f "$COMPOSE_FILE_PROD" ps
