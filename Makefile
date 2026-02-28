@@ -18,16 +18,8 @@ MAKE_HELP_SCRIPT ?= scripts/make/show_help.sh
 MAKE_GIT_HELP_SCRIPT ?= scripts/make/show_git_help.sh
 MAKE_SHOW_LOGS_SCRIPT ?= scripts/make/show_logs.sh
 MAKE_CLEAR_LOGS_SCRIPT ?= scripts/make/clear_logs.sh
-APK_ANDROID_BUILD_SCRIPT ?= scripts/make/apk_android_build.sh
-APK_INSTALL_SCRIPT ?= scripts/make/apk_install.sh
-APK_FRONT_DIR ?= personal-cloud-front
-APK_WEB_DIR ?= dist/personal-cloud-front/browser
-APK_ANDROID_DIR ?= $(APK_FRONT_DIR)/android
-APK_APP_ID ?= fr.ggproject.app
-APK_APP_NAME ?= GG Project
-APK_DEBUG_OUTPUT ?= $(APK_ANDROID_DIR)/app/build/outputs/apk/debug/app-debug.apk
-APK_GRADLE_HOME ?= $(abspath .gradle/apk-gradle-home)
-ADB ?= adb
+PWA_LOCAL_UP_SCRIPT ?= scripts/docker/pwa_local_up.sh
+PWA_LOCAL_DOWN_SCRIPT ?= scripts/docker/pwa_local_down.sh
 
 define run_logged
 	@MAKE_LOG_FILE="$(MAKE_LOG_FILE)" MAKE_LOG_DIR="$(MAKE_LOG_DIR)" MAKE_LOG_MIRROR_FILE="$(MAKE_LOG_MIRROR_FILE)" MAKECMDGOALS="$(MAKECMDGOALS)" bash $(MAKE_LOGGER) "$@" -- $(1)
@@ -37,7 +29,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper apk-init apk-sync apk-build apk-release apk-install apk-install-build apk-open
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -61,28 +53,6 @@ make-logs-ui:
 make-logs-clear:
 	@bash $(MAKE_CLEAR_LOGS_SCRIPT) "$(MAKE_LOG_FILE)" "$(MAKE_LOG_MIRROR_FILE)"
 
-apk-init:
-	$(call run_logged,bash -lc "set -euo pipefail; cd '$(APK_FRONT_DIR)'; if ! npm ls @capacitor/core @capacitor/cli @capacitor/android --depth=0 >/dev/null 2>&1; then npm install @capacitor/core @capacitor/cli @capacitor/android --save; fi; if [ ! -f capacitor.config.ts ]; then npx cap init '$(APK_APP_NAME)' '$(APK_APP_ID)' --web-dir='$(APK_WEB_DIR)'; fi; if [ ! -d android ]; then npx cap add android; fi")
-
-apk-sync: apk-init
-	$(call run_logged,bash -lc "set -euo pipefail; cd '$(APK_FRONT_DIR)'; npm run build; [ -f '$(APK_WEB_DIR)/index.html' ] || { echo 'Missing $(APK_WEB_DIR)/index.html'; exit 1; }; npx cap sync android")
-
-apk-build: apk-sync
-	$(call run_logged,bash $(APK_ANDROID_BUILD_SCRIPT) "$(APK_FRONT_DIR)" "$(APK_GRADLE_HOME)" "assembleDebug")
-	@echo "APK debug: $(APK_DEBUG_OUTPUT)"
-
-apk-release: apk-sync
-	$(call run_logged,bash $(APK_ANDROID_BUILD_SCRIPT) "$(APK_FRONT_DIR)" "$(APK_GRADLE_HOME)" "assembleRelease")
-	@echo "APK release (unsigned): $(APK_ANDROID_DIR)/app/build/outputs/apk/release/app-release-unsigned.apk"
-
-apk-install:
-	$(call run_logged,bash $(APK_INSTALL_SCRIPT) "$(APK_DEBUG_OUTPUT)" "$(ADB)")
-
-apk-install-build: apk-build apk-install
-
-apk-open:
-	$(call run_logged,bash -lc "set -euo pipefail; cd '$(APK_FRONT_DIR)'; npx cap open android")
-
 up:
 	$(call run_logged,bash scripts/docker/local_up.sh)
 
@@ -90,6 +60,14 @@ up-front:
 	$(call run_logged,env COMPOSE_PROFILES=front bash scripts/docker/local_up.sh)
 
 front-up: up-front
+
+pwa-local:
+	$(call run_logged,bash $(PWA_LOCAL_UP_SCRIPT))
+
+pwa-local-down:
+	$(call run_logged,bash $(PWA_LOCAL_DOWN_SCRIPT))
+
+pwa-prod: up-prod
 
 up-prod:
 	$(call run_logged,env INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/prod_up.sh)

@@ -256,3 +256,60 @@ bash scripts/docker/security_audit.sh
 [0;32mSecurity audit: PASSED[0m
 == Security Audit (gg-project) ==
 [0;32mSecurity audit: PASSED[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;31mFAIL gg-project_traefik: direct docker.sock mount detected (/var/run/docker.sock )[0m
+[0;31mFAIL gg-project_front: missing resource limits (Memory=0, NanoCpus=0)[0m
+[0;31mSecurity audit: FAILED[0m
+make: *** [Makefile:106 : security-audit] Erreur 1

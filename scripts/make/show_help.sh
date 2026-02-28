@@ -19,12 +19,5 @@ Available targets:
   make make-logs [n=50|all]        Show make command logs
   make make-logs-ui                Open local UI to browse make logs
   make make-logs-clear             Clear make command logs
-  make apk-init                    Init Capacitor Android project
-  make apk-sync                    Build Angular and sync Android assets
-  make apk-build                   Build debug APK
-  make apk-release                 Build release APK (unsigned)
-  make apk-install                 Install existing debug APK via adb
-  make apk-install-build           Build then install debug APK
-  make apk-open                    Open Android project in Android Studio
   make git-help (or git-helper)    Show git helper commands
 EOF

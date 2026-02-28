@@ -1973,3 +1973,1131 @@ source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
 Sync gg-project_storage_disk1 -> gg-project_storage_data
 source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
 Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.
+Storage redundancy sync
+Primary volume: gg-project_storage_disk1
+Mirror volumes: gg-project_storage_disk2 gg-project_storage_data
+Sync gg-project_storage_disk1 -> gg-project_storage_disk2
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Sync gg-project_storage_disk1 -> gg-project_storage_data
+source_files=34 target_files=34 source_bytes=16946072 target_bytes=16946072
+Storage redundancy sync completed successfully.

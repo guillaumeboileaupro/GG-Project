@@ -30,7 +30,7 @@ bash scripts/security/env_audit.sh "$ENV_FILE"
 
 read_env_value() {
   local key="$1"
-  grep -E "^${key}=" "$ENV_FILE" | tail -n1 | cut -d= -f2- | tr -d '"' | tr -d "'"
+  grep -E "^${key}=" "$ENV_FILE" | tail -n1 | cut -d= -f2- | tr -d '"' | tr -d "'" || true
 }
 
 # Load COMPOSE_PROJECT_NAME from env file if not already set
@@ -93,10 +93,14 @@ echo "DOMAIN_BASE=${DOMAIN_BASE:-localhost}"
 
 export MONGO_HOST_PORT="${MONGO_HOST_PORT:-27021}"
 export REDIS_HOST_PORT="${REDIS_HOST_PORT:-6383}"
-export MONGO_BIND="${MONGO_BIND:-127.0.0.1}"
-export PHOTO_AI_BIND="${PHOTO_AI_BIND:-127.0.0.1}"
-export API_BIND="${API_BIND:-127.0.0.1}"
-export FRONT_BIND="${FRONT_BIND:-127.0.0.1}"
+MONGO_BIND_FROM_ENV="$(read_env_value MONGO_BIND)"
+PHOTO_AI_BIND_FROM_ENV="$(read_env_value PHOTO_AI_BIND)"
+API_BIND_FROM_ENV="$(read_env_value API_BIND)"
+FRONT_BIND_FROM_ENV="$(read_env_value FRONT_BIND)"
+export MONGO_BIND="${MONGO_BIND:-${MONGO_BIND_FROM_ENV:-127.0.0.1}}"
+export PHOTO_AI_BIND="${PHOTO_AI_BIND:-${PHOTO_AI_BIND_FROM_ENV:-127.0.0.1}}"
+export API_BIND="${API_BIND:-${API_BIND_FROM_ENV:-127.0.0.1}}"
+export FRONT_BIND="${FRONT_BIND:-${FRONT_BIND_FROM_ENV:-127.0.0.1}}"
 
 export GOOGLE_REDIRECT_URI="${GOOGLE_REDIRECT_URI:-http://localhost:${API_HOST_PORT}/auth/google/callback}"
 export GOOGLE_CONTACTS_REDIRECT_URI="${GOOGLE_CONTACTS_REDIRECT_URI:-http://localhost:${API_HOST_PORT}/contacts/google/callback}"
