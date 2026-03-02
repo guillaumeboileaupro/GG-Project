@@ -158,6 +158,36 @@ for file in "${files[@]}"; do
     warn=$((warn + 1))
   fi
 
+  strict_origin_check="$(get_value "${file}" "STRICT_ORIGIN_CHECK")"
+  require_admin_mfa="$(get_value "${file}" "REQUIRE_ADMIN_MFA")"
+  if [[ "${mode}" == "prod" ]]; then
+    if [[ -z "$(trim "${strict_origin_check}")" ]] || ! is_true "${strict_origin_check}"; then
+      issues+=("FAIL STRICT_ORIGIN_CHECK must be true in prod")
+      fail=$((fail + 1))
+    fi
+    if [[ -z "$(trim "${require_admin_mfa}")" ]] || ! is_true "${require_admin_mfa}"; then
+      issues+=("FAIL REQUIRE_ADMIN_MFA must be true in prod")
+      fail=$((fail + 1))
+    fi
+  fi
+
+  security_alert_threshold="$(trim "$(get_value "${file}" "SECURITY_ALERT_THRESHOLD")")"
+  security_events_ttl_sec="$(trim "$(get_value "${file}" "SECURITY_EVENTS_TTL_SEC")")"
+  if [[ -n "${security_alert_threshold}" && ! "${security_alert_threshold}" =~ ^[0-9]+$ ]]; then
+    issues+=("FAIL SECURITY_ALERT_THRESHOLD must be numeric")
+    fail=$((fail + 1))
+  elif [[ -n "${security_alert_threshold}" && "${security_alert_threshold}" -lt 2 ]]; then
+    issues+=("FAIL SECURITY_ALERT_THRESHOLD must be >= 2")
+    fail=$((fail + 1))
+  fi
+  if [[ -n "${security_events_ttl_sec}" && ! "${security_events_ttl_sec}" =~ ^[0-9]+$ ]]; then
+    issues+=("FAIL SECURITY_EVENTS_TTL_SEC must be numeric")
+    fail=$((fail + 1))
+  elif [[ "${mode}" == "prod" && -n "${security_events_ttl_sec}" && "${security_events_ttl_sec}" -lt 86400 ]]; then
+    issues+=("FAIL SECURITY_EVENTS_TTL_SEC too low in prod (<86400)")
+    fail=$((fail + 1))
+  fi
+
   storage_redundancy_enabled="$(get_value "${file}" "STORAGE_REDUNDANCY_ENABLED")"
   storage_redundancy_primary="$(trim "$(get_value "${file}" "STORAGE_REDUNDANCY_PRIMARY_VOLUME")")"
   storage_redundancy_mirrors="$(trim "$(get_value "${file}" "STORAGE_REDUNDANCY_MIRROR_VOLUMES")")"

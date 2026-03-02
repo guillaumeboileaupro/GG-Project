@@ -11,6 +11,9 @@ Available targets:
   make logs s=<service>            Follow compose logs
   make doctor                      Run diagnostics
   make security-audit              Run security audit
+  make domain-dns-check            Check root/www/api DNS records
+  make domain-dns-check-cron       Install periodic DNS check
+  make network-exposure-check      Check non-loopback TCP exposure
   make backup-create               Create backup
   make backup-restore-test         Test backup restore
   make storage-disks-detect        Detect storage disks

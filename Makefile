@@ -29,7 +29,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -120,10 +120,21 @@ host-hardening:
 env-audit:
 	$(call run_logged,bash scripts/security/env_audit.sh)
 
+domain-dns-check:
+	$(call run_logged,bash scripts/security/domain_dns_check.sh)
+
+domain-dns-check-cron:
+	$(call run_logged,bash scripts/security/install_domain_dns_check_cron.sh)
+
+network-exposure-check:
+	$(call run_logged,bash scripts/security/network_exposure_check.sh)
+
 security-max:
 	$(call run_logged,bash scripts/security/env_audit.sh)
 	$(call run_logged,bash scripts/docker/security_audit.sh)
 	$(call run_logged,bash scripts/docker/doctor.sh)
+	$(call run_logged,bash scripts/security/domain_dns_check.sh)
+	$(call run_logged,bash scripts/security/network_exposure_check.sh)
 	$(call run_logged,bash scripts/security/pentest_final.sh)
 
 backup-create:

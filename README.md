@@ -297,10 +297,22 @@ This section complements the existing docs and details what each `make` target d
   - audits runtime `.env` files without printing secret values
   - fails on weak/placeholder secrets and risky flags (debug reset, wildcard CORS, weak dashboard password)
   - enforces stricter checks automatically on production env files (`*.prod*`)
+- `make domain-dns-check`: runs `scripts/security/domain_dns_check.sh`.
+  - checks DNS resolution for root, `www`, and `api` hostnames
+  - flags OVH parking IP drift and missing API DNS
+  - reports DNSSEC DS presence when `dig` is available
+- `make domain-dns-check-cron`: installs periodic DNS checks in user cron:
+  - `make domain-dns-check >> docs/security/domain-dns-check.log`
+- `make network-exposure-check`: runs `scripts/security/network_exposure_check.sh`.
+  - inspects non-loopback TCP listeners on the host
+  - fails if sensitive ports are exposed outside loopback
+  - warns for unexpected public bindings outside the allowed list
 - `make security-max`: runs full hardening gate sequence:
   - `env-audit`
   - `security-audit`
   - `doctor`
+  - `domain-dns-check`
+  - `network-exposure-check`
   - `pentest-final`
 - `make backup-create`: runs `scripts/security/backup_create.sh`.
   - creates timestamped snapshot under `docs/backups/<UTC_TIMESTAMP>/`
