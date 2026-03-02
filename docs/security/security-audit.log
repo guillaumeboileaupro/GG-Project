@@ -314,3 +314,11 @@ bash scripts/docker/security_audit.sh
 [0;31mSecurity audit: FAILED[0m
 make: *** [Makefile:106 : security-audit] Erreur 1
 [0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+[0;33mNo running containers found for project gg-project.[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
+== Security Audit (gg-project) ==
+[0;32mSecurity audit: PASSED[0m
