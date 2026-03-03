@@ -34,10 +34,12 @@ jobs:
             exit 1
           fi
           git config --local --unset-all http.https://github.com/.extraheader || true
-          if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/personal-cloud-api.git" HEAD >/dev/null 2>&1; then
-            echo "::error::SUBMODULES_PAT cannot read private submodules. Grant contents:read on personal-cloud-{api,front,infra,shared} and authorize SSO."
-            exit 1
-          fi
+          for repo in personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared; do
+            if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/${repo}.git" HEAD >/dev/null 2>&1; then
+              echo "::error::SUBMODULES_PAT cannot read ${repo}. Grant contents:read to this repo and authorize SSO."
+              exit 1
+            fi
+          done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
@@ -85,10 +87,12 @@ jobs:
             exit 1
           fi
           git config --local --unset-all http.https://github.com/.extraheader || true
-          if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/personal-cloud-api.git" HEAD >/dev/null 2>&1; then
-            echo "::error::SUBMODULES_PAT cannot read private submodules. Grant contents:read on personal-cloud-{api,front,infra,shared} and authorize SSO."
-            exit 1
-          fi
+          for repo in personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared; do
+            if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/${repo}.git" HEAD >/dev/null 2>&1; then
+              echo "::error::SUBMODULES_PAT cannot read ${repo}. Grant contents:read to this repo and authorize SSO."
+              exit 1
+            fi
+          done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
@@ -136,10 +140,12 @@ jobs:
             exit 1
           fi
           git config --local --unset-all http.https://github.com/.extraheader || true
-          if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/personal-cloud-api.git" HEAD >/dev/null 2>&1; then
-            echo "::error::SUBMODULES_PAT cannot read private submodules. Grant contents:read on personal-cloud-{api,front,infra,shared} and authorize SSO."
-            exit 1
-          fi
+          for repo in personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared; do
+            if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/${repo}.git" HEAD >/dev/null 2>&1; then
+              echo "::error::SUBMODULES_PAT cannot read ${repo}. Grant contents:read to this repo and authorize SSO."
+              exit 1
+            fi
+          done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
