@@ -101,6 +101,12 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: personal-cloud-api/package-lock.json
+      - name: Install shared dependencies (api)
+        run: npm ci
+        working-directory: personal-cloud-shared
+      - name: Build shared (api)
+        run: npm run build
+        working-directory: personal-cloud-shared
       - name: Install API dependencies
         run: npm ci
         working-directory: personal-cloud-api
@@ -154,6 +160,12 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: personal-cloud-front/package-lock.json
+      - name: Install shared dependencies (front)
+        run: npm ci
+        working-directory: personal-cloud-shared
+      - name: Build shared (front)
+        run: npm run build
+        working-directory: personal-cloud-shared
       - name: Install Front dependencies
         run: npm ci
         working-directory: personal-cloud-front
