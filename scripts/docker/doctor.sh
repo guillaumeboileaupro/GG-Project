@@ -11,11 +11,18 @@ NC="\033[0m"
 
 PROBLEMS=()
 WARNINGS=()
+STRICT_DOCTOR=0
 
 say() { printf "%b\n" "$*"; }
 
 add_problem() { PROBLEMS+=("$1"); }
 add_warning() { WARNINGS+=("$1"); }
+
+is_true() {
+  local value
+  value="$(echo "${1:-}" | tr '[:upper:]' '[:lower:]' | xargs || true)"
+  [[ "$value" == "1" || "$value" == "true" || "$value" == "yes" || "$value" == "on" ]]
+}
 
 check_security_baseline() {
   say "\n== Securite (baseline) =="
@@ -75,14 +82,28 @@ check_security_baseline() {
 
   if [[ -x scripts/security/env_audit.sh ]]; then
     local env_out
-    if env_out="$(bash scripts/security/env_audit.sh 2>&1)"; then
+    local env_files=()
+    local runtime_infra_env="personal-cloud-infra/.env"
+    if [[ -f "personal-cloud-infra/.env.local" ]]; then
+      runtime_infra_env="personal-cloud-infra/.env.local"
+    fi
+    if [[ -f "${runtime_infra_env}" ]]; then
+      env_files+=("${runtime_infra_env}")
+    fi
+    if [[ -f "personal-cloud-api/.env" ]]; then
+      env_files+=("personal-cloud-api/.env")
+    fi
+
+    if [[ ${#env_files[@]} -eq 0 ]]; then
+      add_warning "env-audit ignore: aucun .env runtime detecte"
+    elif env_out="$(bash scripts/security/env_audit.sh "${env_files[@]}" 2>&1)"; then
       if echo "$env_out" | grep -qi "warnings"; then
         add_warning ".env audit signale des warnings (run: make env-audit)"
       else
         say "env-audit: OK"
       fi
     else
-      add_problem ".env audit en echec (run: make env-audit)"
+      add_problem ".env audit runtime en echec (run: make env-audit)"
     fi
   else
     add_warning "env audit indisponible (run: make env-audit)"
@@ -399,16 +420,20 @@ check_git_state() {
 
 summary() {
   say "\n== Resume =="
-  if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
+  if [[ ${#PROBLEMS[@]} -gt 0 && "$STRICT_DOCTOR" -eq 1 ]]; then
     say "${RED}FAIL${NC}"
-  elif [[ ${#WARNINGS[@]} -gt 0 ]]; then
+  elif [[ ${#PROBLEMS[@]} -gt 0 || ${#WARNINGS[@]} -gt 0 ]]; then
     say "${YELLOW}WARN${NC}"
   else
     say "${GREEN}OK${NC}"
   fi
 
   if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
-    say "\nProblemes:"; printf -- "- %s\n" "${PROBLEMS[@]}"
+    if [[ "$STRICT_DOCTOR" -eq 1 ]]; then
+      say "\nProblemes:"; printf -- "- %s\n" "${PROBLEMS[@]}"
+    else
+      say "\nProblemes detectes (non bloquants en mode local):"; printf -- "- %s\n" "${PROBLEMS[@]}"
+    fi
   fi
   if [[ ${#WARNINGS[@]} -gt 0 ]]; then
     say "\nWarnings:"; printf -- "- %s\n" "${WARNINGS[@]}"
@@ -431,6 +456,10 @@ summary() {
 }
 
 main() {
+  if is_true "${DOCTOR_STRICT:-}" || is_true "${CI:-}"; then
+    STRICT_DOCTOR=1
+  fi
+
   check_prereqs
   collect_info
   check_project
@@ -443,7 +472,7 @@ main() {
   check_git_state
   summary
 
-  if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
+  if [[ ${#PROBLEMS[@]} -gt 0 && "$STRICT_DOCTOR" -eq 1 ]]; then
     exit 2
   fi
   exit 0
