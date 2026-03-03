@@ -22,10 +22,12 @@ jobs:
         with:
           submodules: false
           fetch-depth: 1
+          persist-credentials: false
       - name: Checkout submodules
         env:
           SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
         run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
           git config --global url."https://x-access-token:${SUBMODULES_PAT}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
@@ -61,10 +63,12 @@ jobs:
         with:
           submodules: false
           fetch-depth: 1
+          persist-credentials: false
       - name: Checkout submodules
         env:
           SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
         run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
           git config --global url."https://x-access-token:${SUBMODULES_PAT}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
@@ -100,10 +104,12 @@ jobs:
         with:
           submodules: false
           fetch-depth: 1
+          persist-credentials: false
       - name: Checkout submodules
         env:
           SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
         run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
           git config --global url."https://x-access-token:${SUBMODULES_PAT}@github.com/".insteadOf "https://github.com/"
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
