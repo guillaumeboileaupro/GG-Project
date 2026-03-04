@@ -8,6 +8,7 @@ Git helper targets:
   make git-pull
   make git-sync
   make git-sync-all
+  make git-install-hooks
   make git-dirty | git-dirty-infra | git-dirty-shared
   make git-commit-all
   make git-push-all | git-push-gg | git-push-shared

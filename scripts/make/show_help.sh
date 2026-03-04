@@ -10,6 +10,12 @@ Available targets:
   make up-prod|down-prod           Prod stack lifecycle
   make logs s=<service>            Follow compose logs
   make doctor                      Run diagnostics
+  make type-audit                  Audit types (local warn mode; any/unknown stay blocking)
+  make type-audit-strict           + strict "as" scan (local warn mode; any/unknown stay blocking)
+  make type-audit-report [strict=1]
+                                   Report only (never blocks make)
+  make type-audit-ci               Blocking audit for CI
+  make type-audit-ci-strict        Strict "as" report, blocks only any/unknown
   make security-audit              Run security audit
   make domain-dns-check            Check root/www/api DNS records
   make domain-dns-check-cron       Install periodic DNS check

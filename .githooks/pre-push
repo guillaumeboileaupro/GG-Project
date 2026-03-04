@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "${ROOT_DIR}"
+
+echo "[pre-push] Running type hygiene audit (any / as / unknown)..."
+bash scripts/dev/code_type_audit.sh
+echo "[pre-push] OK"

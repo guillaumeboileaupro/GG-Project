@@ -29,7 +29,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -101,6 +101,21 @@ logs-prod:
 
 doctor:
 	$(call run_logged,bash scripts/docker/doctor.sh)
+
+type-audit:
+	$(call run_logged,env TYPE_AUDIT_EXIT_ON_FINDINGS=0 bash scripts/dev/code_type_audit.sh)
+
+type-audit-strict:
+	$(call run_logged,env TYPE_AUDIT_STRICT_AS=1 TYPE_AUDIT_EXIT_ON_FINDINGS=0 bash scripts/dev/code_type_audit.sh)
+
+type-audit-report:
+	$(call run_logged,env TYPE_AUDIT_STRICT_AS=$(if $(strict),1,0) TYPE_AUDIT_REPORT_ONLY=1 bash scripts/dev/code_type_audit.sh)
+
+type-audit-ci:
+	$(call run_logged,env TYPE_AUDIT_EXIT_ON_FINDINGS=1 bash scripts/dev/code_type_audit.sh)
+
+type-audit-ci-strict:
+	$(call run_logged,env TYPE_AUDIT_STRICT_AS=1 TYPE_AUDIT_EXIT_ON_FINDINGS=0 bash scripts/dev/code_type_audit.sh)
 
 security-audit:
 	$(call run_logged,bash scripts/docker/security_audit.sh)
@@ -188,7 +203,7 @@ mongo-fix-auth:
 
 SUBMODULES := personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
 
-.PHONY: git-status git-pull git-sync git-commit-all git-push-all git-push-gg git-dirty git-dirty-infra git-dirty-shared git-sync-all git-stash-list
+.PHONY: git-status git-pull git-sync git-commit-all git-push-all git-push-gg git-dirty git-dirty-infra git-dirty-shared git-sync-all git-stash-list git-install-hooks
 
 git-dirty:
 	$(call run_logged,bash scripts/git/dirty.sh)
@@ -205,6 +220,9 @@ git-pull:
 
 git-sync:
 	$(call run_logged,bash scripts/git/sync.sh)
+
+git-install-hooks:
+	$(call run_logged,bash scripts/git/install-hooks.sh)
 
 git-commit-all:
 	$(call run_logged,bash scripts/git/commit-all.sh)
