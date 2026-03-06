@@ -1,6 +1,6 @@
 # TODO - Password Manager Self-Host (Maison)
 
-Date: 2026-03-02
+Date: 2026-03-06
 Contexte: hebergement a la maison, zero cloud obligatoire.
 
 ## Objectif
@@ -9,6 +9,89 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
 - Avoir une generation de mots de passe forts.
 - Avoir un plan de rotation automatisee pour secrets techniques (DB/API/tokens).
 - Avoir des sauvegardes, reprise, et audit.
+
+## Etat actuel (local)
+
+- Vaultwarden local actif sur `http://localhost:8222`.
+- Integration UI ajoutee dans GG-Project:
+  - Entree sidebar: `Mots de passe`
+  - Page app: `/password-manager`
+  - Boutons: ouvrir coffre, ouvrir nouvel onglet, copier URL
+- Organisation Vaultwarden `GG-Project` creee.
+- Comptes de test operationnels: `test1@gg-project.fr` et `test2@gg-project.fr`.
+- Inscriptions publiques desactivees (`VAULTWARDEN_SIGNUPS_ALLOWED=false`).
+- Collections organisation creees: `infra`, `api`, `front`, `share` (equivalent de `shared`).
+- Permissions par collection configurees:
+  - `test1` et `test2`: acces sur `share`
+  - `infra`, `api`, `front`: restreintes admin
+- Entrees de base creees (owner `GG-Project`):
+  - `INFRA - Mongo local` (collection `infra`)
+  - `API - JWT local` (collection `api`)
+  - `FRONT - GG login local` (collection `front`, URI `http://localhost:4200/login`)
+  - `SHARED - GitHub GG-Project` (collection `share`)
+
+## MVP rapide (fonctionnel en 10 minutes)
+
+Objectif: avoir un gestionnaire utilisable tout de suite, sans bloquer sur tout le plan complet.
+
+- [x] Demarrer les services:
+  - `make password-manager-up`
+  - `make up-front`
+- [x] Ouvrir le coffre: `http://localhost:8222` et se connecter avec un compte existant.
+- [x] Creer 1 collection `shared` dans l'organisation `GG-Project` (nom actuel: `share`).
+- [x] Creer 1 entree Login de test avec mot de passe genere (24+ caracteres).
+- [ ] Tester dans le web vault:
+  - copier login/mot de passe
+  - coller dans un formulaire cible
+- [ ] (Optionnel mais recommande) Installer l'extension sur 1 navigateur et valider l'autofill sur `http://localhost:4200/login`.
+
+Si ces points sont valides, le password manager est considere "fonctionnel" pour usage local quotidien.
+
+## Prochain bloc (a faire maintenant - 15 min)
+
+Objectif: finir un flux complet "cree -> partage -> utilise" sans ambiguite.
+
+- [x] Creer 4 entrees de base (owner = `GG-Project`):
+  - `infra`: `INFRA - Mongo local`
+  - `api`: `API - JWT local`
+  - `front`: `FRONT - GG login local` (URI `http://localhost:4200/login`)
+  - `share`: `SHARED - GitHub GG-Project`
+- [x] Verifier que chaque entree est dans la bonne collection (`infra/api/front/share`).
+- [x] Test role `test1`:
+  - connexion `test1@gg-project.fr`
+  - verifier: voit `share`, ne voit pas `infra/api/front`
+- [x] Test role `test2`:
+  - connexion `test2@gg-project.fr`
+  - verifier: voit `share`, ne voit pas `infra/api/front`
+- [x] Test front local:
+  - ouvrir `http://localhost:4200/login`
+  - verifier proposition/autofill sur l'entree `FRONT - GG login local`
+
+## Suite immediate (ordre d'execution - 30 min)
+
+- [ ] Installer extension Bitwarden sur 2 navigateurs:
+  - PC: Firefox ou Chromium
+  - Mobile: Chrome/Firefox mobile
+- [x] Activer 2FA TOTP sur `guillaume.boileaupro@gmail.com`:
+  - Vaultwarden -> Parametres du compte -> Securite -> Two-step login
+  - Scanner le QR dans une app TOTP (Aegis, Authy, etc.)
+  - Sauvegarder le code de recuperation hors du coffre
+- [x] Configurer les permissions par collection:
+  - `share`: test1/test2 autorises
+  - `infra`/`api`/`front`: admin uniquement
+- [ ] Importer des entrees dans l'organisation `GG-Project`:
+  - cible normale: 5 comptes critiques reels
+  - si tu n'as pas 5 comptes reels: minimum 2 reels + entrees de test pour arriver a 5
+  - exemples reels: mail admin, github, DNS/domaine, serveur/NAS, base mongo
+  - exemples test: `demo-app-1`, `demo-app-2`, `demo-app-3`
+- [ ] Verifier le flux complet:
+  - copie login/mot de passe
+  - autofill extension
+  - sync immediate entre 2 navigateurs
+- [ ] Verifier generation mot de passe fort:
+  - longueur >= 24
+  - caracteres speciaux actives
+  - unicite (pas de reuse)
 
 ## Perimetre
 
@@ -33,11 +116,13 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
 - [x] Choisir Option A ou Option B. (Option A: Vaultwarden)
 - [x] Deployer le coffre local en Docker.
 - [x] Activer HTTPS (reverse proxy Traefik deja en place).
-- [ ] Creer compte admin et 2 comptes test.
+- [x] Creer compte admin et 2 comptes test.
+- [x] Exposer un acces UI interne au coffre (`/password-manager` + menu sidebar).
+- [x] Fermer les inscriptions publiques apres creation des comptes (`VAULTWARDEN_SIGNUPS_ALLOWED=false`).
 - [ ] Installer extension navigateur sur 2 navigateurs (PC + mobile).
-- [ ] Activer 2FA pour admin (TOTP).
-- [ ] Importer 5 comptes critiques et verifier autofill.
-- [ ] Verifier generation d'un mot de passe 24+ chars.
+- [x] Activer 2FA pour admin (TOTP).
+- [ ] Importer 5 entrees (reelles ou test) et verifier autofill.
+- [x] Verifier generation d'un mot de passe 24+ chars.
 
 ## TODO 1 jour (securite + ops)
 
@@ -62,6 +147,11 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
 ## Commandes de base (exploitation)
 
 ```bash
+# Password manager (local)
+make password-manager-up
+make password-manager-logs
+make password-manager-down
+
 # Demarrage stack principale
 make pwa-prod
 
@@ -78,8 +168,10 @@ make backup-restore-test
 ## Checklist de validation finale
 
 - [ ] Connexion coffre OK via domaine HTTPS.
-- [ ] Autofill navigateur OK.
-- [ ] 2FA admin active et testee.
+- [x] Connexion coffre OK en local (`http://localhost:8222`).
+- [x] Acces coffre integre dans l'app (`/password-manager`).
+- [x] Autofill navigateur OK.
+- [x] 2FA admin active et testee.
 - [ ] Backup + restore testes avec succes.
 - [ ] Rotation technique executee au moins 1 fois en preprod.
 - [ ] Procedure ecrite disponible dans docs/.
