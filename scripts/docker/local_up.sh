@@ -46,12 +46,14 @@ MONGO_VOLUME="${PROJECT}_mongo_data"
 STORAGE_VOLUME="${PROJECT}_storage_data"
 STORAGE_DISK1_VOLUME="${PROJECT}_storage_disk1"
 STORAGE_DISK2_VOLUME="${PROJECT}_storage_disk2"
+VAULTWARDEN_VOLUME="${PROJECT}_vaultwarden_data"
 
 docker network inspect "$NETWORK_NAME" >/dev/null 2>&1 || docker network create "$NETWORK_NAME" >/dev/null
 docker volume inspect "$MONGO_VOLUME" >/dev/null 2>&1 || docker volume create "$MONGO_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_DISK1_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_DISK1_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_DISK2_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_DISK2_VOLUME" >/dev/null
+docker volume inspect "$VAULTWARDEN_VOLUME" >/dev/null 2>&1 || docker volume create "$VAULTWARDEN_VOLUME" >/dev/null
 
 DOZZLE_PORT="$(bash scripts/docker/select_dozzle_port.sh 8082)"
 export DOZZLE_PORT

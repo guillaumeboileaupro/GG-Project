@@ -60,6 +60,7 @@ backup_volume() {
 backup_volume "${PROJECT}_storage_data"
 backup_volume "${PROJECT}_storage_disk1"
 backup_volume "${PROJECT}_storage_disk2"
+backup_volume "${PROJECT}_vaultwarden_data"
 
 {
   echo "generated_at=${STAMP}"

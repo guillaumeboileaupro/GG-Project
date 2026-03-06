@@ -22,6 +22,11 @@ Available targets:
   make network-exposure-check      Check non-loopback TCP exposure
   make backup-create               Create backup
   make backup-restore-test         Test backup restore
+  make password-manager-up|down    Start/stop Vaultwarden (local)
+  make password-manager-logs       Tail Vaultwarden logs (local)
+  make password-manager-up-prod|down-prod
+                                   Start/stop Vaultwarden (prod)
+  make password-manager-logs-prod  Tail Vaultwarden logs (prod)
   make storage-disks-detect        Detect storage disks
   make read [path=README.md] [lines=200|all]
                                    Read a file from terminal

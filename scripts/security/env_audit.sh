@@ -288,6 +288,25 @@ for file in "${files[@]}"; do
     warn=$((warn + 1))
   fi
 
+  vaultwarden_signups_allowed="$(get_value "${file}" "VAULTWARDEN_SIGNUPS_ALLOWED")"
+  vaultwarden_disable_admin_token="$(get_value "${file}" "VAULTWARDEN_DISABLE_ADMIN_TOKEN")"
+  vaultwarden_admin_token="$(get_value "${file}" "VAULTWARDEN_ADMIN_TOKEN")"
+  if [[ "${mode}" == "prod" ]]; then
+    if is_true "${vaultwarden_signups_allowed}"; then
+      issues+=("WARN VAULTWARDEN_SIGNUPS_ALLOWED=true in prod (prefer false after onboarding)")
+      warn=$((warn + 1))
+    fi
+    if ! is_true "${vaultwarden_disable_admin_token}"; then
+      if [[ -z "$(trim "${vaultwarden_admin_token}")" ]]; then
+        issues+=("WARN VAULTWARDEN_ADMIN_TOKEN missing (admin console unavailable)")
+        warn=$((warn + 1))
+      elif [[ "$(len "${vaultwarden_admin_token}")" -lt 32 ]]; then
+        issues+=("WARN VAULTWARDEN_ADMIN_TOKEN too short (<32)")
+        warn=$((warn + 1))
+      fi
+    fi
+  fi
+
   if [[ "${mode}" != "prod" && -n "$(trim "${domain_base}")" && "${domain_base}" != "example.com" ]]; then
     if [[ "${frontend_base_url}" == *"localhost"* || "${app_origin}" == *"localhost"* || "${cors_origin}" == *"localhost"* ]]; then
       issues+=("FAIL mixed prod/local config (real DOMAIN_BASE with localhost origins)")

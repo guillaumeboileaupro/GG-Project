@@ -54,7 +54,7 @@ for network in traefik internal mail; do
 done
 
 # Create external volumes expected by compose.
-for volume in mongo_data storage_data storage_disk1 storage_disk2 mail_data mail_state mail_logs mail_filter; do
+for volume in mongo_data storage_data storage_disk1 storage_disk2 vaultwarden_data mail_data mail_state mail_logs mail_filter; do
   docker volume inspect "${PROJECT}_${volume}" >/dev/null 2>&1 || docker volume create "${PROJECT}_${volume}" >/dev/null
 done
 

@@ -30,9 +30,9 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
 
 ## TODO 1h (MVP utilisable)
 
-- [ ] Choisir Option A ou Option B.
-- [ ] Deployer le coffre local en Docker.
-- [ ] Activer HTTPS (reverse proxy Traefik deja en place).
+- [x] Choisir Option A ou Option B. (Option A: Vaultwarden)
+- [x] Deployer le coffre local en Docker.
+- [x] Activer HTTPS (reverse proxy Traefik deja en place).
 - [ ] Creer compte admin et 2 comptes test.
 - [ ] Installer extension navigateur sur 2 navigateurs (PC + mobile).
 - [ ] Activer 2FA pour admin (TOTP).

@@ -29,7 +29,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -96,8 +96,26 @@ print-api-env-prod:
 logs:
 	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 $(s))
 
+password-manager-up:
+	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; docker volume inspect "$${PROJECT}_vaultwarden_data" >/dev/null 2>&1 || docker volume create "$${PROJECT}_vaultwarden_data" >/dev/null; $(COMPOSE) --env-file "$(INFRA_ENV_FILE)" -f "$(COMPOSE_FILE)" up -d vaultwarden')
+
+password-manager-down:
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) stop vaultwarden)
+
+password-manager-logs:
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 vaultwarden)
+
 logs-prod:
 	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s))
+
+password-manager-up-prod:
+	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; docker volume inspect "$${PROJECT}_vaultwarden_data" >/dev/null 2>&1 || docker volume create "$${PROJECT}_vaultwarden_data" >/dev/null; $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d vaultwarden')
+
+password-manager-down-prod:
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop vaultwarden)
+
+password-manager-logs-prod:
+	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 vaultwarden)
 
 doctor:
 	$(call run_logged,bash scripts/docker/doctor.sh)

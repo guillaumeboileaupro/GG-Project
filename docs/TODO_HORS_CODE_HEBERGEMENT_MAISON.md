@@ -8,6 +8,7 @@ Contexte: domaine OVH + serveur auto-heberge a la maison.
 - [ ] Dans OVH `Zone DNS`, verifier que `A @` pointe vers l'IP publique de la box.
 - [ ] Verifier que `A www` pointe vers la meme IP publique.
 - [ ] Ajouter/verifier `A api` vers la meme IP publique.
+- [ ] Ajouter/verifier `A vault` vers la meme IP publique (password manager).
 - [ ] Supprimer toute entree `A` `213.186.33.5` (parking OVH).
 - [ ] Supprimer les entrees `AAAA` sur `@`, `www`, `api` si IPv6 non configure.
 - [ ] Verifier qu'il n'existe pas de redirection OVH active qui ecrase le DNS.
@@ -41,6 +42,7 @@ Contexte: domaine OVH + serveur auto-heberge a la maison.
 - [ ] Tester depuis 4G (pas Wi-Fi maison): `https://www.gg-project.fr`.
 - [ ] Tester `https://gg-project.fr`.
 - [ ] Tester `https://api.gg-project.fr` (ou endpoint API de sante).
+- [ ] Tester `https://vault.gg-project.fr` (Vaultwarden).
 - [ ] Si 4G OK mais Wi-Fi KO: configurer un DNS local/LAN ou hosts local (probleme de hairpin NAT).
 
 ## 6. Maintenance
