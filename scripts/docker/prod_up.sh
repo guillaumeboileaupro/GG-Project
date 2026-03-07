@@ -49,7 +49,7 @@ echo "Running env security audit..."
 bash scripts/security/env_audit.sh "$ENV_FILE"
 
 # Create external networks/volumes expected by compose.
-for network in traefik internal mail; do
+for network in traefik vault internal mail; do
   docker network inspect "${PROJECT}_${network}" >/dev/null 2>&1 || docker network create "${PROJECT}_${network}" >/dev/null
 done
 

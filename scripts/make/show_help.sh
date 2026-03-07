@@ -27,6 +27,20 @@ Available targets:
   make password-manager-up-prod|down-prod
                                    Start/stop Vaultwarden (prod)
   make password-manager-logs-prod  Tail Vaultwarden logs (prod)
+  make password-manager-backup-key-init
+                                   Create local backup encryption key
+  make password-manager-backup-encrypted
+                                   Create encrypted snapshot from latest backup
+  make password-manager-restore-test
+                                   Smoke-test restore of Vaultwarden backup
+  make password-manager-monitor     Check uptime/auth errors/disk usage
+  make password-manager-policy-audit
+                                   Audit passkey/policy baseline
+  make password-manager-fail2ban    Configure fail2ban jail for Vaultwarden auth
+  make password-manager-rotate-secrets
+                                   Rotate technical secrets in infra env file
+  make password-manager-admin-review
+                                   Weekly auth/admin log review report
   make storage-disks-detect        Detect storage disks
   make read [path=README.md] [lines=200|all]
                                    Read a file from terminal

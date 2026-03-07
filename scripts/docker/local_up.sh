@@ -42,6 +42,7 @@ fi
 # Ensure external network/volumes exist to avoid compose warnings
 PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
 NETWORK_NAME="${PROJECT}_local"
+VAULT_NETWORK_NAME="${PROJECT}_vault"
 MONGO_VOLUME="${PROJECT}_mongo_data"
 STORAGE_VOLUME="${PROJECT}_storage_data"
 STORAGE_DISK1_VOLUME="${PROJECT}_storage_disk1"
@@ -49,6 +50,7 @@ STORAGE_DISK2_VOLUME="${PROJECT}_storage_disk2"
 VAULTWARDEN_VOLUME="${PROJECT}_vaultwarden_data"
 
 docker network inspect "$NETWORK_NAME" >/dev/null 2>&1 || docker network create "$NETWORK_NAME" >/dev/null
+docker network inspect "$VAULT_NETWORK_NAME" >/dev/null 2>&1 || docker network create "$VAULT_NETWORK_NAME" >/dev/null
 docker volume inspect "$MONGO_VOLUME" >/dev/null 2>&1 || docker volume create "$MONGO_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_DISK1_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_DISK1_VOLUME" >/dev/null

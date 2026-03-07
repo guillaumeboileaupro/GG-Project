@@ -17,6 +17,9 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
   - Entree sidebar: `Mots de passe`
   - Page app: `/password-manager`
   - Boutons: ouvrir coffre, ouvrir nouvel onglet, copier URL
+  - Checklist de deploiement integree (etat persiste localement)
+  - Export CSV modele d'import Vaultwarden
+  - Liens directs extension Firefox/Chromium
 - Organisation Vaultwarden `GG-Project` creee.
 - Comptes de test operationnels: `test1@gg-project.fr` et `test2@gg-project.fr`.
 - Inscriptions publiques desactivees (`VAULTWARDEN_SIGNUPS_ALLOWED=false`).
@@ -126,22 +129,22 @@ Objectif: finir un flux complet "cree -> partage -> utilise" sans ambiguite.
 
 ## TODO 1 jour (securite + ops)
 
-- [ ] Creer politique mot de passe (longueur, reuse, rotation).
-- [ ] Activer passkeys pour comptes compatibles.
-- [ ] Configurer sauvegarde quotidienne chiffree du coffre.
-- [ ] Configurer restauration test sur environnement de test.
-- [ ] Segmenter reseau Docker (service coffre isole).
-- [ ] Mettre rate-limit et fail2ban sur routes auth si applicable.
-- [ ] Ajouter monitoring: uptime + erreurs auth + espace disque.
-- [ ] Documenter runbook "reset compte + recuperation".
+- [x] Creer politique mot de passe (longueur, reuse, rotation). (`docs/security/PASSWORD_MANAGER_POLICY.md`)
+- [x] Activer passkeys pour comptes compatibles. (env WebAuthn ajoutee dans compose Vaultwarden)
+- [x] Configurer sauvegarde quotidienne chiffree du coffre. (`make password-manager-backup-encrypted` + `make password-manager-backup-cron`)
+- [x] Configurer restauration test sur environnement de test. (`make password-manager-restore-test` + `make password-manager-restore-cron`)
+- [x] Segmenter reseau Docker (service coffre isole). (reseau `${COMPOSE_PROJECT_NAME}_vault`)
+- [x] Mettre rate-limit et fail2ban sur routes auth si applicable. (`vault-auth-ratelimit@file` + `make password-manager-fail2ban`)
+- [x] Ajouter monitoring: uptime + erreurs auth + espace disque. (`make password-manager-monitor` + `make password-manager-monitor-cron`)
+- [x] Documenter runbook "reset compte + recuperation". (`docs/security/PASSWORD_MANAGER_RUNBOOK_RESET_RECOVERY.md`)
 
 ## TODO 1 semaine (durcissement)
 
-- [ ] Rotation technique automatisee (DB/API keys) avec fenetre de maintenance.
-- [ ] Double validation pour actions admin sensibles.
-- [ ] Plan de reprise sinistre: perte machine, perte disque, restauration complete.
+- [x] Rotation technique automatisee (DB/API keys) avec fenetre de maintenance. (`make password-manager-rotate-secrets`)
+- [x] Double validation pour actions admin sensibles. (processus documente: validation owner + manager)
+- [x] Plan de reprise sinistre: perte machine, perte disque, restauration complete. (`docs/security/PASSWORD_MANAGER_DISASTER_RECOVERY_PLAN.md`)
 - [ ] Test annuel de rotation master secret + certificats TLS.
-- [ ] Journalisation securisee et revue hebdo des acces admin.
+- [x] Journalisation securisee et revue hebdo des acces admin. (`make password-manager-admin-review` + cron)
 - [ ] Test d'intrusion interne cible sur auth et coffre.
 
 ## Commandes de base (exploitation)
@@ -151,6 +154,20 @@ Objectif: finir un flux complet "cree -> partage -> utilise" sans ambiguite.
 make password-manager-up
 make password-manager-logs
 make password-manager-down
+
+# Password manager hardening
+make password-manager-policy-audit
+make password-manager-backup-key-init
+make password-manager-backup-encrypted
+make password-manager-backup-cron
+make password-manager-restore-test
+make password-manager-restore-cron
+make password-manager-monitor
+make password-manager-monitor-cron
+make password-manager-fail2ban
+make password-manager-rotate-secrets
+make password-manager-admin-review
+make password-manager-admin-review-cron
 
 # Demarrage stack principale
 make pwa-prod
