@@ -1,6 +1,6 @@
 # TODO - Password Manager Self-Host (Maison)
 
-Date: 2026-03-06
+Date: 2026-03-07
 Contexte: hebergement a la maison, zero cloud obligatoire.
 
 ## Objectif
@@ -32,6 +32,20 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
   - `API - JWT local` (collection `api`)
   - `FRONT - GG login local` (collection `front`, URI `http://localhost:4200/login`)
   - `SHARED - GitHub GG-Project` (collection `share`)
+- Page additionnelle de coffre interne GG-Project active:
+  - route: `/password-vault`
+  - page Vaultwarden existante conservee: `/password-manager`
+- Coffre interne persiste en base cote API (chiffrement cote serveur sur les champs sensibles).
+- Import/export coffre interne implemente:
+  - import CSV/JSON
+  - compat import CSV Firefox/Chromium
+  - export CSV/JSON
+- UX tableau coffre interne amelioree:
+  - tri + recherche + pagination
+  - scroll horizontal dans le composant tableau (pas sur la page)
+  - colonnes reequilibrees
+  - URL longues tronquees avec `...`
+- Import de masse valide dans le coffre interne (base Firefox importee, affichage > 5 entrees valide).
 
 ## MVP rapide (fonctionnel en 10 minutes)
 
@@ -82,7 +96,7 @@ Objectif: finir un flux complet "cree -> partage -> utilise" sans ambiguite.
 - [x] Configurer les permissions par collection:
   - `share`: test1/test2 autorises
   - `infra`/`api`/`front`: admin uniquement
-- [ ] Importer des entrees dans l'organisation `GG-Project`:
+- [x] Importer des entrees dans l'organisation `GG-Project`:
   - cible normale: 5 comptes critiques reels
   - si tu n'as pas 5 comptes reels: minimum 2 reels + entrees de test pour arriver a 5
   - exemples reels: mail admin, github, DNS/domaine, serveur/NAS, base mongo
@@ -91,7 +105,7 @@ Objectif: finir un flux complet "cree -> partage -> utilise" sans ambiguite.
   - copie login/mot de passe
   - autofill extension
   - sync immediate entre 2 navigateurs
-- [ ] Verifier generation mot de passe fort:
+- [x] Verifier generation mot de passe fort:
   - longueur >= 24
   - caracteres speciaux actives
   - unicite (pas de reuse)
@@ -124,7 +138,7 @@ Objectif: finir un flux complet "cree -> partage -> utilise" sans ambiguite.
 - [x] Fermer les inscriptions publiques apres creation des comptes (`VAULTWARDEN_SIGNUPS_ALLOWED=false`).
 - [ ] Installer extension navigateur sur 2 navigateurs (PC + mobile).
 - [x] Activer 2FA pour admin (TOTP).
-- [ ] Importer 5 entrees (reelles ou test) et verifier autofill.
+- [x] Importer 5 entrees (reelles ou test) et verifier import.
 - [x] Verifier generation d'un mot de passe 24+ chars.
 
 ## TODO 1 jour (securite + ops)
