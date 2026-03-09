@@ -29,6 +29,58 @@ require_cmd() {
   command -v "${cmd}" >/dev/null 2>&1 || die "Missing required command: ${cmd}"
 }
 
+hash_tool() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    echo "sha256sum"
+    return 0
+  fi
+  if command -v shasum >/dev/null 2>&1; then
+    echo "shasum"
+    return 0
+  fi
+  echo ""
+}
+
+write_checksum_file() {
+  local file_path="$1"
+  local checksum_file="$2"
+  local tool
+  tool="$(hash_tool)"
+  if [[ -z "${tool}" ]]; then
+    return 1
+  fi
+  if [[ "${tool}" == "sha256sum" ]]; then
+    sha256sum "${file_path}" > "${checksum_file}"
+    return 0
+  fi
+  shasum -a 256 "${file_path}" > "${checksum_file}"
+  return 0
+}
+
+verify_checksum_file() {
+  local archive="$1"
+  local checksum_file="$2"
+  local tool
+
+  if is_true "${ENV_SHARE_SKIP_CHECKSUM:-0}"; then
+    echo "Skipping checksum verification (ENV_SHARE_SKIP_CHECKSUM=1)."
+    return 0
+  fi
+
+  tool="$(hash_tool)"
+  if [[ -z "${tool}" ]]; then
+    echo "WARNING: sha256sum/shasum unavailable. Skipping checksum verification."
+    return 0
+  fi
+
+  echo "Verifying checksum: ${checksum_file}"
+  if [[ "${tool}" == "sha256sum" ]]; then
+    (cd "$(dirname "${archive}")" && sha256sum -c "$(basename "${checksum_file}")")
+    return 0
+  fi
+  (cd "$(dirname "${archive}")" && shasum -a 256 -c "$(basename "${checksum_file}")")
+}
+
 timestamp_utc() {
   date -u +%Y%m%dT%H%M%SZ
 }
@@ -78,7 +130,6 @@ list_pack_files() {
 pack_env_archive() {
   require_cmd tar
   require_cmd gpg
-  require_cmd sha256sum
 
   local include_prod="${ENV_SHARE_INCLUDE_PROD:-0}"
   local archive_dir="${ENV_SHARE_ARCHIVE_DIR:-/tmp}"
@@ -108,19 +159,29 @@ pack_env_archive() {
   gpg --symmetric --cipher-algo AES256 --output "${encrypted_archive}" "${clear_archive}"
   chmod 600 "${encrypted_archive}" 2>/dev/null || true
 
-  sha256sum "${encrypted_archive}" > "${checksum_file}"
-  chmod 600 "${checksum_file}" 2>/dev/null || true
+  if write_checksum_file "${encrypted_archive}" "${checksum_file}"; then
+    chmod 600 "${checksum_file}" 2>/dev/null || true
+  else
+    checksum_file=""
+    echo "WARNING: sha256sum/shasum unavailable. Checksum file was not generated."
+  fi
 
   rm -f "${clear_archive}"
 
   echo ""
   echo "Encrypted archive created:"
   echo "  ${encrypted_archive}"
-  echo "Checksum file:"
-  echo "  ${checksum_file}"
+  if [[ -n "${checksum_file}" ]]; then
+    echo "Checksum file:"
+    echo "  ${checksum_file}"
+  fi
   echo ""
   echo "Transfer example:"
-  echo "  scp \"${encrypted_archive}\" \"${checksum_file}\" <user>@<host>:/tmp/"
+  if [[ -n "${checksum_file}" ]]; then
+    echo "  scp \"${encrypted_archive}\" \"${checksum_file}\" <user>@<host>:/tmp/"
+  else
+    echo "  scp \"${encrypted_archive}\" <user>@<host>:/tmp/"
+  fi
 }
 
 discover_archive() {
@@ -153,8 +214,7 @@ unpack_env_archive() {
 
   local checksum_file="${archive}.sha256"
   if [[ -f "${checksum_file}" ]]; then
-    echo "Verifying checksum: ${checksum_file}"
-    (cd "$(dirname "${archive}")" && sha256sum -c "$(basename "${checksum_file}")")
+    verify_checksum_file "${archive}" "${checksum_file}"
   fi
 
   local tmp_tar
@@ -258,6 +318,7 @@ Environment variables:
   ENV_SHARE_INCLUDE_PROD  Include personal-cloud-infra/.env.prod in pack (0/1, default: 0)
   ENV_SHARE_ARCHIVE       Input archive path for unpack (.tar.gz.gpg)
   ENV_SHARE_DEST_DIR      Destination directory for unpack (default: repository root)
+  ENV_SHARE_SKIP_CHECKSUM Skip checksum verification in unpack (0/1, default: 0)
 EOF
 }
 
