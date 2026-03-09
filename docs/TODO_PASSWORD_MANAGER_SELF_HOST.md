@@ -46,6 +46,23 @@ Contexte: hebergement a la maison, zero cloud obligatoire.
   - colonnes reequilibrees
   - URL longues tronquees avec `...`
 - Import de masse valide dans le coffre interne (base Firefox importee, affichage > 5 entrees valide).
+- Sync Vaultwarden par utilisateur (cote code) en place:
+  - API: `GET /vault/sync/status`, `POST /vault/sync/provision`, `POST /vault/sync/prepare`, `POST /vault/sync/run`, `GET /vault/sync/export.csv`
+  - Provisioning auto Vaultwarden declenche sur creation utilisateur (admin/register) et login
+  - Export CSV de sync "pending/all" par utilisateur
+  - UI `/password-vault`: bloc statut sync + actions provision/sync/export
+- Check securite mots de passe renforce (cote serveur):
+  - API: `GET /vault/entries/checks`
+  - calcul score/reuse fait cote API (plus de recuperation massive des secrets cote front)
+- Infra sync ajoutee:
+  - variables env API: `VAULTWARDEN_SYNC_ENABLED`, `VAULTWARDEN_SYNC_AUTO_PROVISION`, `VAULTWARDEN_BASE_URL`, `VAULTWARDEN_SYNC_TIMEOUT_MS`
+  - reseau Docker API<->Vaultwarden active
+- Sync bidirectionnelle assistee en place:
+  - push interne -> Vaultwarden: CSV de sync pending/all genere par utilisateur
+  - pull Vaultwarden -> interne: import CSV Vaultwarden merge item-par-item (create/update/skip)
+  - action UI dediee: "Sync bidirectionnelle (import CSV + export)"
+- Limite restante:
+  - Vaultwarden n'expose pas de flux serveur "item API plaintext" exploitable sans CSV avec chiffrement E2E utilisateur
 
 ## MVP rapide (fonctionnel en 10 minutes)
 
