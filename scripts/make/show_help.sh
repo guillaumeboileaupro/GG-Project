@@ -17,6 +17,9 @@ Available targets:
   make type-audit-ci               Blocking audit for CI
   make type-audit-ci-strict        Strict "as" report, blocks only any/unknown
   make security-audit              Run security audit
+  make env-share-pack              Create encrypted env archive for transfer
+  make env-share-unpack            Decrypt and restore env archive
+  make env-share-verify            Audit transferred env + print effective source
   make domain-dns-check            Check root/www/api DNS records
   make domain-dns-check-cron       Install periodic DNS check
   make network-exposure-check      Check non-loopback TCP exposure

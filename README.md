@@ -22,6 +22,29 @@ Local orchestration (`make up`) uses:
 You can print effective values used by the API with:
 - `make print-api-env`
 
+## Share env files between machines (encrypted)
+
+Use Make targets to package/deploy runtime `.env` files securely with GPG.
+
+On the source machine:
+- `make env-share-pack`
+  - prompts for a GPG passphrase
+  - creates `/tmp/gg-envs-<UTC_TIMESTAMP>.tar.gz.gpg`
+  - creates checksum `/tmp/gg-envs-<UTC_TIMESTAMP>.tar.gz.gpg.sha256`
+- optional (include prod env): `ENV_SHARE_INCLUDE_PROD=1 make env-share-pack`
+
+Transfer archive + checksum to the target machine (example):
+- `scp /tmp/gg-envs-<UTC_TIMESTAMP>.tar.gz.gpg /tmp/gg-envs-<UTC_TIMESTAMP>.tar.gz.gpg.sha256 user@host:/tmp/`
+
+On the target machine:
+- `ENV_SHARE_ARCHIVE=/tmp/gg-envs-<UTC_TIMESTAMP>.tar.gz.gpg make env-share-unpack`
+  - prompts for the same GPG passphrase
+  - restores only allowed env file paths
+  - stores backups of replaced files under `/tmp/gg-env-backup-<UTC_TIMESTAMP>/`
+- `make env-share-verify`
+  - runs env audit on runtime env files
+  - prints effective env source used by API
+
 ## Required env vars
 
 Runtime configuration files:

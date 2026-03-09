@@ -20,6 +20,7 @@ MAKE_SHOW_LOGS_SCRIPT ?= scripts/make/show_logs.sh
 MAKE_CLEAR_LOGS_SCRIPT ?= scripts/make/clear_logs.sh
 PWA_LOCAL_UP_SCRIPT ?= scripts/docker/pwa_local_up.sh
 PWA_LOCAL_DOWN_SCRIPT ?= scripts/docker/pwa_local_down.sh
+ENV_SHARE_SCRIPT ?= scripts/security/env_share.sh
 
 define run_logged
 	@MAKE_LOG_FILE="$(MAKE_LOG_FILE)" MAKE_LOG_DIR="$(MAKE_LOG_DIR)" MAKE_LOG_MIRROR_FILE="$(MAKE_LOG_MIRROR_FILE)" MAKECMDGOALS="$(MAKECMDGOALS)" bash $(MAKE_LOGGER) "$@" -- $(1)
@@ -29,7 +30,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -192,6 +193,15 @@ host-hardening:
 
 env-audit:
 	$(call run_logged,bash scripts/security/env_audit.sh)
+
+env-share-pack:
+	$(call run_logged,bash $(ENV_SHARE_SCRIPT) pack)
+
+env-share-unpack:
+	$(call run_logged,bash $(ENV_SHARE_SCRIPT) unpack)
+
+env-share-verify:
+	$(call run_logged,bash $(ENV_SHARE_SCRIPT) verify)
 
 domain-dns-check:
 	$(call run_logged,bash scripts/security/domain_dns_check.sh)
