@@ -50,6 +50,23 @@ Volumes historiques detectes sur la machine. Ils ne sont pas ceux du projet acti
 
 Des backups existent deja dans `docs/backups/`, mais il faut en refaire un juste avant la migration.
 
+Le dossier de migration complet prepare sur cette machine est:
+
+- `docs/migration/20260328T124801Z`
+
+Il doit contenir ces 10 archives:
+
+- `gg-project_mongo_data.tar.gz`
+- `gg-project_storage_data.tar.gz`
+- `gg-project_storage_disk1.tar.gz`
+- `gg-project_storage_disk2.tar.gz`
+- `gg-project_vaultwarden_data.tar.gz`
+- `gg-project_traefik_acme.tar.gz`
+- `gg-project_mail_data.tar.gz`
+- `gg-project_mail_state.tar.gz`
+- `gg-project_mail_logs.tar.gz`
+- `gg-project_mail_filter.tar.gz`
+
 ## Ordre a respecter sur la machine source
 
 1. Placez-vous dans le repo:
@@ -163,7 +180,25 @@ cd /home/guillaume/Documents/Private/GG-Project
 ls -l personal-cloud-infra/.env personal-cloud-infra/.env.local personal-cloud-infra/.env.prod personal-cloud-api/.env
 ```
 
-3. Restaurez les volumes archives:
+3. Verifiez d'abord que les 10 archives de migration sont bien presentes:
+
+```bash
+ls -lh \
+  docs/migration/20260328T124801Z/gg-project_mongo_data.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_storage_data.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_storage_disk1.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_storage_disk2.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_vaultwarden_data.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_traefik_acme.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_mail_data.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_mail_state.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_mail_logs.tar.gz \
+  docs/migration/20260328T124801Z/gg-project_mail_filter.tar.gz
+```
+
+Si une archive manque, la migration est incomplete.
+
+4. Restaurez les volumes archives:
 
 ```bash
 EXPORT_DIR="/home/guillaume/Documents/Private/GG-Project/docs/migration/LE_TIMESTAMP_COPIE"
@@ -189,7 +224,7 @@ do
 done
 ```
 
-4. Corrigez systematiquement les permissions du stockage restaure avant de redemarrer.
+5. Corrigez systematiquement les permissions du stockage restaure avant de redemarrer.
 
 Le restore des archives peut laisser les volumes `storage_*` avec des fichiers possedes par `root`. L'API tourne en utilisateur non root sur l'autre machine, donc sinon vous risquez un `Permission denied` / `EACCES` sur le storage.
 
@@ -201,7 +236,7 @@ docker run --rm -v gg-project_storage_disk1:/data alpine sh -c 'chown -R 1001:10
 docker run --rm -v gg-project_storage_disk2:/data alpine sh -c 'chown -R 1001:1001 /data'
 ```
 
-5. Si vous restaurez aussi les anciens volumes:
+6. Si vous restaurez aussi les anciens volumes:
 
 ```bash
 for volume in \
@@ -223,13 +258,13 @@ do
 done
 ```
 
-6. Si vous demarrez en local, ajoutez les entrees hosts:
+7. Si vous demarrez en local, ajoutez les entrees hosts:
 
 ```bash
 echo '127.0.0.1 api.localhost app.localhost logs.localhost traefik.localhost mail.localhost vault.localhost' | sudo tee -a /etc/hosts
 ```
 
-7. Redemarrez la stack:
+8. Redemarrez la stack:
 
 Mode local:
 
@@ -243,7 +278,7 @@ Mode prod:
 make up-prod
 ```
 
-8. Verifiez que la machine cible voit bien le projet:
+9. Verifiez que la machine cible voit bien le projet:
 
 ```bash
 make doctor
@@ -252,6 +287,13 @@ docker ps --format '{{.Names}}' | rg '^gg-project_'
 ```
 
 Si le storage echoue encore, relancez en priorite les trois commandes `chown -R 1001:1001` ci-dessus, puis redemarrez.
+
+Si `make up` echoue avec `storage-perms` et `exec /bin/sh: operation not permitted`, ce n'est pas un probleme d'archives manquantes. Cela indique un blocage runtime Docker sur la machine cible. Dans ce cas:
+
+- gardez les archives restaurees
+- gardez les commandes `chown -R 1001:1001` executees
+- diagnostiquez la politique Docker de la cible
+- puis relancez le demarrage
 
 ## Controle final avant suppression de la machine source
 
