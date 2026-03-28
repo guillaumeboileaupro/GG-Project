@@ -70,6 +70,10 @@ echo "Using FRONT_UID=${FRONT_UID} FRONT_GID=${FRONT_GID}"
 # When front profile is requested, self-heal npm permissions/deps automatically
 # so "make down && make up-front" works without extra manual commands.
 if [[ "${COMPOSE_PROFILES:-}" == *front* ]]; then
+  echo "Front profile detected: syncing front version from git commit indexes..."
+  if [[ -x "scripts/version/sync_front_version.sh" ]]; then
+    bash scripts/version/sync_front_version.sh
+  fi
   echo "Front profile detected: running npm permission/dependency self-heal..."
   FULL_CLEAN="${NPM_FIX_FULL_CLEAN:-0}" bash scripts/dev/fix_npm_permissions_front.sh "$ROOT_DIR/personal-cloud-front"
 fi
