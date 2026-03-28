@@ -1,0 +1,347 @@
+ATTENTION — RÈGLE ABSOLUE :
+
+❌ NE SUPPRIME AUCUN CODE EXISTANT
+❌ NE SUPPRIME PAS LA SECTION “CV / Portfolio” EXISTANTE
+❌ NE CASSE PAS LE PROFIL UTILISATEUR ACTUEL
+ON ÉTEND ET ON STRUCTURE.
+
+OBJECTIF :
+Créer un CV / Portfolio PUBLIC, consultable sans connexion,
+alimenté automatiquement via :
+- ORCID
+- ResearchGate
+- LinkedIn
++ complété manuellement si besoin.
+
+====================================================
+1) VISIBILITÉ & SÉCURITÉ
+====================================================
+
+- Le CV est PUBLIC (URL partageable)
+- Aucune donnée privée exposée sans consentement
+- Chaque section peut être activée/désactivée
+
+URL :
+/u/:username
+ou
+/cv/:username
+
+====================================================
+2) STRUCTURE GLOBALE — UI PUBLIC
+====================================================
+
+ASCII EXACT :
+
+┌───────────────────────────────────────────────────────────────┐
+│ Nom Prénom                                                    │
+│ Titre / Fonction                                              │
+│ Affiliation / Organisation                                    │
+│ [ ORCID ] [ LinkedIn ] [ ResearchGate ] [ Email ]             │
+├───────────────────────────────────────────────────────────────┤
+│ À propos                                                      │
+│ Texte libre (bio courte)                                      │
+├───────────────────────────────────────────────────────────────┤
+│ Expérience                                                    │
+│ - Poste — Organisation — Dates                                │
+├───────────────────────────────────────────────────────────────┤
+│ Formation                                                     │
+│ - Diplôme — Établissement — Année                             │
+├───────────────────────────────────────────────────────────────┤
+│ Publications / Projets                                        │
+│ - Titre — Journal / Conf — Année                              │
+│   DOI / Lien                                                  │
+├───────────────────────────────────────────────────────────────┤
+│ Compétences                                                   │
+│ Tags / niveaux                                                │
+├───────────────────────────────────────────────────────────────┤
+│ Contact                                                       │
+│ Email public (optionnel)                                      │
+└───────────────────────────────────────────────────────────────┘
+
+====================================================
+3) SOURCES DE DONNÉES — AGRÉGATION
+====================================================
+
+Le CV peut être alimenté depuis :
+
+A) ORCID (PRIORITAIRE)
+- Nom, affiliation
+- Publications
+- DOI
+- Dates
+API officielle ORCID public
+
+B) ResearchGate
+- Publications
+- Projets
+- Collaborations
+⚠️ Scraping interdit → uniquement via :
+- liens fournis par l’utilisateur
+- import manuel assisté
+
+C) LinkedIn
+- Expériences
+- Formation
+- Compétences
+⚠️ Pas de scraping automatique
+→ OAuth + API officielle si possible
+→ sinon import manuel guidé
+
+====================================================
+4) UI — CONFIGURATION DU CV (PRIVÉ)
+====================================================
+
+Dans l’espace utilisateur (privé) :
+
+ASCII EXACT :
+
+┌────────────────────────── CV / Portfolio ──────────────────────────┐
+│ Visibilité : [ Public ✓ ]                                          │
+│                                                                    │
+│ ORCID iD       [ ____________ ] [ Connecter ]                      │
+│ LinkedIn URL   [ ____________ ] [ Importer ]                       │
+│ ResearchGate   [ ____________ ] [ Importer ]                       │
+│                                                                    │
+│ Sections visibles :                                                │
+│ [✓] À propos   [✓] Expérience   [✓] Publications                   │
+│ [✓] Formation  [✓] Compétences  [ ] Contact                        │
+│                                                                    │
+│ [ Rafraîchir les données ]                                         │
+└────────────────────────────────────────────────────────────────────┘
+
+RÈGLES :
+- Chaque source peut être activée/désactivée
+- L’utilisateur garde le contrôle final
+
+====================================================
+5) LOGIQUE DE FUSION DES DONNÉES
+====================================================
+
+Règles :
+- ORCID > ResearchGate > LinkedIn > Manuel
+- Aucune suppression automatique
+- Les données importées sont marquées :
+  source = "orcid" | "rg" | "linkedin" | "manual"
+
+L’utilisateur peut :
+- modifier
+- masquer
+- compléter manuellement
+
+====================================================
+6) BACKEND — MODELS (Mongo)
+====================================================
+
+cv_profiles:
+- userId
+- slug (public URL)
+- isPublic
+- headline
+- bio
+- sectionsVisibility {}
+- createdAt, updatedAt
+
+cv_experiences:
+- userId
+- title
+- organization
+- startDate
+- endDate
+- description
+- source
+
+cv_education:
+- userId
+- degree
+- institution
+- year
+- source
+
+cv_publications:
+- userId
+- title
+- venue
+- year
+- doi
+- url
+- source
+
+cv_skills:
+- userId
+- name
+- level?
+- source
+
+====================================================
+7) BACKEND — ENDPOINTS
+====================================================
+
+Public :
+- GET /cv/:slug
+
+Private :
+- GET /cv/me
+- PATCH /cv/me
+- POST /cv/import/orcid
+- POST /cv/import/linkedin
+- POST /cv/import/researchgate
+- POST /cv/refresh
+
+====================================================
+8) I18N
+====================================================
+
+- UI privée : i18n obligatoire
+- CV public :
+  - langue du profil
+  - fallback EN
+
+Clés :
+cv.*
+common.*
+errors.*
+
+====================================================
+9) INTERDICTIONS
+====================================================
+
+INTERDIT :
+- scraping illégal
+- exposer email privé sans consentement
+- rendre public par défaut
+- supprimer des données utilisateur
+
+====================================================
+10) CRITÈRES D’ACCEPTATION
+====================================================
+
+[ ] CV public accessible sans login
+[ ] ORCID import fonctionne
+[ ] LinkedIn import guidé fonctionne
+[ ] ResearchGate import assisté fonctionne
+[ ] Données fusionnées sans perte
+[ ] Sections activables/désactivables
+[ ] i18n OK
+[ ] Aucun code existant supprimé
+
+SI UN POINT MANQUE → REFUS.
+
+====================================================
+11) LIVRABLE
+====================================================
+
+- Module CV public fonctionnel
+- UI privée + page publique
+- Import multi-sources
+- Code propre et rétro-compatible
+
+EXÉCUTE MAINTENANT.Ce qui manque (ou devrait être ajouté) — par priorité
+1) Un README racine (très important)
+
+Dans GG-Project/ il n’y a pas de README.md global, alors que c’est un méta-projet avec 4 submodules (.gitmodules).
+➡️ Il manque un document qui explique :
+
+comment cloner : git clone --recurse-submodules ...
+
+comment mettre à jour les submodules
+
+comment lancer le stack (infra compose + front + api)
+
+quels .env sont nécessaires et où
+
+les URL locales (Traefik, API, Front, Swagger, etc.)
+
+2) CI/CD (aucun workflow projet)
+
+Je n’ai pas trouvé de .github/workflows/* pour tes repos (j’en vois seulement dans node_modules, ce qui ne compte pas).
+➡️ Il manque au minimum :
+
+build + tests (API + Shared + Front)
+
+lint / typecheck
+
+(optionnel) build Docker / push image / déploiement
+
+3) Lint/formatage homogène (API + Front + Shared)
+
+Dans personal-cloud-api/ et personal-cloud-front/, je ne vois pas de config ESLint/Prettier (pas de .eslintrc*, .prettierrc*, etc.).
+➡️ Il manque typiquement :
+
+ESLint + Prettier + scripts lint, format, typecheck
+
+hooks (optionnel) via lint-staged / husky
+
+4) Gestion des secrets / fichiers d’env : points dangereux
+
+personal-cloud-infra/.env est présent dans le ZIP. Si ce fichier contient des secrets, il ne doit normalement jamais être versionné/partagé.
+
+Dans l’API (personal-cloud-api/src/common/config.ts), plusieurs secrets ont des defaults du style "change_me" / "change_me_too" / "change_me_session".
+➡️ Il manque des garde-fous :
+
+refuser de démarrer en production si JWT_SECRET, JWT_REFRESH_SECRET, SESSION_SECRET sont des valeurs par défaut
+
+un guide clair “quelles variables obligatoires en prod”
+
+idéalement, pas de .env réel distribué, seulement .env.example
+
+5) Tests : présent mais très insuffisant (surtout Front)
+
+API : tu as Jest + quelques *.spec.ts (ex: src/auth/auth.service.spec.ts) ✅
+
+Front : très peu de tests unitaires (j’en vois 2 dans src/...spec.ts) + un e2e Playwright (e2e/login.spec.ts) ✅ mais minimal.
+➡️ Il manque :
+
+une base de tests unitaires front (services, guards, components clés)
+
+des tests d’intégration API (controllers + DB mock / in-memory / testcontainers)
+
+une commande “test:ci” stable + coverage
+
+6) “Dépôts lourds” : node_modules et caches dans l’archive
+
+Le ZIP contient énormément de fichiers de node_modules/ et aussi .angular/cache/....
+➡️ Même si c’est juste ton ZIP (et pas ton git), c’est un signal : il manque des règles/outils pour éviter que ça se retrouve dans des commits/archives :
+
+.gitignore strict + vérification CI
+
+doc “ne pas commiter node_modules, ne pas zipper node_modules”
+
+scripts de packaging “clean”
+
+7) Sécurité HTTP côté API (recommandé)
+
+Dans personal-cloud-api/src/main.ts, tu as :
+
+CORS avec liste blanche ✅
+
+ValidationPipe (whitelist, forbidNonWhitelisted) ✅
+Mais je ne vois pas de “hardening” classique :
+➡️ Il manque (souvent) :
+
+helmet (headers sécurisés)
+
+rate limiting / throttling (Nest Throttler)
+
+logs structurés + corrélation (request id) si tu veux diagnostiquer proprement
+
+8) Standardisation mono-repo (optionnel mais utile)
+
+Ton root a un Makefile + scripts docker/git, mais pas de “contrat” standard sur :
+
+versions Node (tu as .nvmrc dans le front, mais pas forcément partout)
+
+commandes uniformes (npm run lint/test/build partout)
+➡️ Il manque éventuellement :
+
+un “tooling” commun (pnpm workspaces / npm workspaces / Nx / turbo) ou au minimum une convention écrite.
+
+Les 3 manques qui te feront gagner le plus vite
+
+README racine (submodules + run local + env)
+
+CI (build/test/typecheck/lint)
+
+Secrets (ne jamais exposer .env réel + refuser secrets "change_me" en prod)
+
+Si tu veux, je peux te faire un audit encore plus “code-level” (ex: endpoints non protégés, DTO incomplets, validations manquantes, gestion erreurs, etc.).
+Dis-moi juste quelle cible : API, Front, ou Infra — et je te sors une checklist précise par module avec les fichiers concernés.
