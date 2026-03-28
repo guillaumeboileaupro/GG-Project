@@ -24,6 +24,12 @@ Ce que tu dois faire:
 
 4. Restaurer les archives de volumes depuis le dossier `docs/migration/<timestamp>/` copie depuis la machine source.
 
+4.1. Apres restauration des volumes, corriger explicitement les permissions du storage avant de lancer l'application:
+   - `docker run --rm -v gg-project_storage_data:/data alpine sh -c 'chown -R 1001:1001 /data'`
+   - `docker run --rm -v gg-project_storage_disk1:/data alpine sh -c 'chown -R 1001:1001 /data'`
+   - `docker run --rm -v gg-project_storage_disk2:/data alpine sh -c 'chown -R 1001:1001 /data'`
+   - considere cette etape comme obligatoire pour eviter `Permission denied` / `EACCES` sur le storage
+
 5. Demarrer la stack appropriee:
    - `make up` pour le mode local
    - `make up-prod` pour le mode prod
@@ -43,6 +49,8 @@ Ce que tu dois faire:
    - la commande executee
    - l'erreur exacte
    - le plus petit correctif necessaire
+
+9. Si le storage ne marche pas, verifier en priorite que l'etape 4.1 a bien ete executee avant tout autre diagnostic.
 
 Livrable attendu:
 

@@ -189,7 +189,19 @@ do
 done
 ```
 
-4. Si vous restaurez aussi les anciens volumes:
+4. Corrigez systematiquement les permissions du stockage restaure avant de redemarrer.
+
+Le restore des archives peut laisser les volumes `storage_*` avec des fichiers possedes par `root`. L'API tourne en utilisateur non root sur l'autre machine, donc sinon vous risquez un `Permission denied` / `EACCES` sur le storage.
+
+Commandes a lancer:
+
+```bash
+docker run --rm -v gg-project_storage_data:/data alpine sh -c 'chown -R 1001:1001 /data'
+docker run --rm -v gg-project_storage_disk1:/data alpine sh -c 'chown -R 1001:1001 /data'
+docker run --rm -v gg-project_storage_disk2:/data alpine sh -c 'chown -R 1001:1001 /data'
+```
+
+5. Si vous restaurez aussi les anciens volumes:
 
 ```bash
 for volume in \
@@ -211,13 +223,13 @@ do
 done
 ```
 
-5. Si vous demarrez en local, ajoutez les entrees hosts:
+6. Si vous demarrez en local, ajoutez les entrees hosts:
 
 ```bash
 echo '127.0.0.1 api.localhost app.localhost logs.localhost traefik.localhost mail.localhost vault.localhost' | sudo tee -a /etc/hosts
 ```
 
-6. Redemarrez la stack:
+7. Redemarrez la stack:
 
 Mode local:
 
@@ -231,13 +243,15 @@ Mode prod:
 make up-prod
 ```
 
-7. Verifiez que la machine cible voit bien le projet:
+8. Verifiez que la machine cible voit bien le projet:
 
 ```bash
 make doctor
 make env-share-verify
 docker ps --format '{{.Names}}' | rg '^gg-project_'
 ```
+
+Si le storage echoue encore, relancez en priorite les trois commandes `chown -R 1001:1001` ci-dessus, puis redemarrez.
 
 ## Controle final avant suppression de la machine source
 
