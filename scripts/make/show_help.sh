@@ -7,6 +7,8 @@ Available targets:
   make '?' (or make help)          Show this help
   make up|down|restart             Local stack lifecycle
   make up-front|down-front         Front profile lifecycle
+  make open-local-app              Start local stack, run security audit, open Chromium
+  make install-local-launcher      Install Linux desktop launcher for dock/app menu
   make up-prod|down-prod           Prod stack lifecycle
   make logs s=<service>            Follow compose logs
   make doctor                      Run diagnostics

@@ -7,6 +7,7 @@ cd "${ROOT_DIR}"
 red() { printf '\033[0;31m%s\033[0m\n' "$*"; }
 green() { printf '\033[0;32m%s\033[0m\n' "$*"; }
 yellow() { printf '\033[0;33m%s\033[0m\n' "$*"; }
+blue() { printf '\033[0;34m%s\033[0m\n' "$*"; }
 
 PLACEHOLDER_RE='(change_me|replace_with|replace_me|dev[_-]?|example(\.com)?|your_|default|admin$)'
 
@@ -67,6 +68,7 @@ fi
 
 total_fail=0
 total_warn=0
+total_info=0
 
 echo "== ENV Security Audit =="
 
@@ -78,6 +80,7 @@ for file in "${files[@]}"; do
 
   fail=0
   warn=0
+  info=0
   issues=()
 
   base="$(basename "${file}")"
@@ -154,8 +157,8 @@ for file in "${files[@]}"; do
       fail=$((fail + 1))
     fi
   elif [[ -n "$(trim "${force_https}")" ]] && ! is_true "${force_https}"; then
-    issues+=("WARN FORCE_HTTPS=false (acceptable only for local dev)")
-    warn=$((warn + 1))
+    issues+=("INFO FORCE_HTTPS=false (acceptable only for local dev)")
+    info=$((info + 1))
   fi
 
   strict_origin_check="$(get_value "${file}" "STRICT_ORIGIN_CHECK")"
@@ -334,6 +337,11 @@ for file in "${files[@]}"; do
 
   if [[ ${fail} -eq 0 && ${warn} -eq 0 ]]; then
     green "PASS ${file} (${mode})"
+    for issue in "${issues[@]}"; do
+      if [[ "${issue}" == INFO* ]]; then
+        blue "  - ${issue}"
+      fi
+    done
   else
     if [[ ${fail} -gt 0 ]]; then
       red "FAIL ${file} (${mode})"
@@ -343,6 +351,8 @@ for file in "${files[@]}"; do
     for issue in "${issues[@]}"; do
       if [[ "${issue}" == FAIL* ]]; then
         red "  - ${issue}"
+      elif [[ "${issue}" == INFO* ]]; then
+        blue "  - ${issue}"
       else
         yellow "  - ${issue}"
       fi
@@ -351,6 +361,7 @@ for file in "${files[@]}"; do
 
   total_fail=$((total_fail + fail))
   total_warn=$((total_warn + warn))
+  total_info=$((total_info + info))
 done
 
 echo
@@ -361,6 +372,11 @@ fi
 
 if [[ ${total_warn} -gt 0 ]]; then
   yellow "ENV audit passed with warnings: ${total_warn}"
+  exit 0
+fi
+
+if [[ ${total_info} -gt 0 ]]; then
+  blue "ENV audit passed with info: ${total_info}"
   exit 0
 fi
 

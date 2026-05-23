@@ -30,7 +30,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up open-local-app install-local-launcher pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -62,6 +62,12 @@ up-front:
 
 front-up: up-front
 
+open-local-app:
+	$(call run_logged,bash scripts/desktop/open_local_app.sh)
+
+install-local-launcher:
+	$(call run_logged,bash scripts/desktop/install_linux_launcher.sh)
+
 pwa-local:
 	$(call run_logged,bash $(PWA_LOCAL_UP_SCRIPT))
 
@@ -74,7 +80,7 @@ up-prod:
 	$(call run_logged,env INFRA_ENV_FILE=$(INFRA_ENV_FILE_PROD) bash scripts/docker/prod_up.sh)
 
 down:
-	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) down)
+	$(call run_logged,bash scripts/docker/local_down.sh)
 
 down-front:
 	$(call run_logged,env COMPOSE_PROFILES=front $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) rm -f -s front down)
