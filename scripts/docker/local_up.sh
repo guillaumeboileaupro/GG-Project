@@ -107,6 +107,11 @@ if [[ "${COMPOSE_PROFILES:-}" == *front* ]]; then
   fi
   echo "Front profile detected: running npm permission/dependency self-heal..."
   FULL_CLEAN="${NPM_FIX_FULL_CLEAN:-0}" bash scripts/dev/fix_npm_permissions_front.sh "$ROOT_DIR/personal-cloud-front"
+  if [[ -z "${COMPOSE_SERVICES:-}" ]]; then
+    COMPOSE_SERVICES="storage-perms mongo redis docker-proxy api front"
+    export COMPOSE_SERVICES
+    echo "Front profile detected: narrowing startup to ${COMPOSE_SERVICES}"
+  fi
 fi
 
 if [[ -z "${TRAEFIK_HTTP_PORT:-}" ]]; then
@@ -143,6 +148,7 @@ export FRONT_BIND="${FRONT_BIND:-${FRONT_BIND_FROM_ENV:-127.0.0.1}}"
 
 export GOOGLE_REDIRECT_URI="${GOOGLE_REDIRECT_URI:-http://localhost:${API_HOST_PORT}/auth/google/callback}"
 export GOOGLE_CONTACTS_REDIRECT_URI="${GOOGLE_CONTACTS_REDIRECT_URI:-http://localhost:${API_HOST_PORT}/contacts/google/callback}"
+
 echo "Using GOOGLE_REDIRECT_URI=$GOOGLE_REDIRECT_URI"
 echo "Using GOOGLE_CONTACTS_REDIRECT_URI=$GOOGLE_CONTACTS_REDIRECT_URI"
 echo "Bind policy: mongo=${MONGO_BIND} api=${API_BIND} front=${FRONT_BIND} photo-ai=${PHOTO_AI_BIND}"

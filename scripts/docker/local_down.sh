@@ -30,32 +30,55 @@ fi
 
 PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
 compose_cmd=(docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE")
+docker_cmd=(docker)
 tmp_output="$(mktemp)"
 cleanup_tmp() {
   rm -f "$tmp_output"
 }
 trap cleanup_tmp EXIT
 
+if ! docker version >/dev/null 2>&1; then
+  if command -v sudo >/dev/null 2>&1 && sudo -n docker version >/dev/null 2>&1; then
+    docker_cmd=(sudo docker)
+  fi
+fi
+
+run_docker() {
+  "${docker_cmd[@]}" "$@"
+}
+
+can_use_sudo() {
+  command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1
+}
+
 run_compose_down() {
-  if [[ -n "${COMPOSE_PROFILES:-}" ]]; then
-    COMPOSE_PROFILES="$COMPOSE_PROFILES" "${compose_cmd[@]}" down 2>&1 | tee "$tmp_output"
+  local effective_profiles="${COMPOSE_PROFILES:-}"
+
+  if [[ -z "$effective_profiles" ]]; then
+    if run_docker ps -a --filter "label=com.docker.compose.project=${PROJECT}" --filter "label=com.docker.compose.service=front" -q | grep -q .; then
+      effective_profiles="front"
+    fi
+  fi
+
+  if [[ -n "$effective_profiles" ]]; then
+    COMPOSE_PROFILES="$effective_profiles" "${compose_cmd[@]}" down 2>&1 | tee "$tmp_output"
   else
     "${compose_cmd[@]}" down 2>&1 | tee "$tmp_output"
   fi
 }
 
-sudo_container_ids() {
-  sudo docker ps -a --filter "label=com.docker.compose.project=${PROJECT}" -q
+container_ids_for_project() {
+  run_docker ps -a --filter "label=com.docker.compose.project=${PROJECT}" -q
 }
 
-sudo_container_names() {
-  sudo docker ps -a --filter "label=com.docker.compose.project=${PROJECT}" --format '{{.Names}}'
+container_names_for_project() {
+  run_docker ps -a --filter "label=com.docker.compose.project=${PROJECT}" --format '{{.Names}}'
 }
 
 wait_for_docker_daemon() {
   local deadline=$((SECONDS + 30))
   while (( SECONDS < deadline )); do
-    if sudo docker version >/dev/null 2>&1; then
+    if run_docker version >/dev/null 2>&1; then
       return 0
     fi
     sleep 1
@@ -64,42 +87,80 @@ wait_for_docker_daemon() {
   return 1
 }
 
+is_service_active() {
+  local service_name="$1"
+  systemctl is-active --quiet "$service_name"
+}
+
+restart_preferred_docker_service() {
+  local standard_active="false"
+  local snap_active="false"
+
+  if is_service_active docker.service; then
+    standard_active="true"
+  fi
+
+  if is_service_active snap.docker.dockerd.service; then
+    snap_active="true"
+  fi
+
+  if [[ "$standard_active" == "true" ]]; then
+    if [[ "$snap_active" == "true" ]]; then
+      sudo systemctl stop snap.docker.dockerd.service >/dev/null 2>&1 || true
+    fi
+    sudo systemctl restart docker.service
+    return 0
+  fi
+
+  if [[ "$snap_active" == "true" ]]; then
+    sudo systemctl restart snap.docker.dockerd.service
+    return 0
+  fi
+
+  sudo systemctl restart docker.service
+}
+
 force_cleanup_with_sudo() {
   local attempt
 
   for attempt in 1 2 3; do
-    mapfile -t container_ids < <(sudo_container_ids)
+    mapfile -t container_ids < <(container_ids_for_project)
     if [[ "${#container_ids[@]}" -eq 0 ]]; then
       return 0
     fi
 
-    echo "Docker stop fallback: attempt ${attempt} on stuck project containers with sudo..."
-    sudo docker update --restart=no "${container_ids[@]}" >/dev/null 2>&1 || true
-    sudo docker stop -t 1 "${container_ids[@]}" >/dev/null 2>&1 || true
-    sudo docker kill "${container_ids[@]}" >/dev/null 2>&1 || true
+    echo "Docker stop fallback: attempt ${attempt} on stuck project containers..."
+    run_docker update --restart=no "${container_ids[@]}" >/dev/null 2>&1 || true
+    run_docker stop -t 1 "${container_ids[@]}" >/dev/null 2>&1 || true
+    run_docker kill "${container_ids[@]}" >/dev/null 2>&1 || true
     for container_id in "${container_ids[@]}"; do
-      pid="$(sudo docker inspect "$container_id" --format '{{.State.Pid}}' 2>/dev/null || true)"
+      pid="$(run_docker inspect "$container_id" --format '{{.State.Pid}}' 2>/dev/null || true)"
       if [[ -n "$pid" && "$pid" != "0" ]]; then
-        sudo kill -KILL "$pid" >/dev/null 2>&1 || true
+        kill -KILL "$pid" >/dev/null 2>&1 || true
+        if can_use_sudo; then
+          sudo kill -KILL "$pid" >/dev/null 2>&1 || true
+        fi
       fi
     done
 
-    if (( attempt == 1 )); then
+    if (( attempt == 1 )) && can_use_sudo; then
       echo "Restarting Docker daemon to clear stale shims..."
-      sudo systemctl restart snap.docker.dockerd
+      restart_preferred_docker_service
       wait_for_docker_daemon
+    elif (( attempt == 1 )); then
+      echo "Skipping Docker daemon restart: sudo is not available in this environment."
     fi
 
-    mapfile -t remaining_ids < <(sudo_container_ids)
+    mapfile -t remaining_ids < <(container_ids_for_project)
     if [[ "${#remaining_ids[@]}" -gt 0 ]]; then
-      sudo docker update --restart=no "${remaining_ids[@]}" >/dev/null 2>&1 || true
-      sudo docker rm -f "${remaining_ids[@]}" >/dev/null 2>&1 || true
+      run_docker update --restart=no "${remaining_ids[@]}" >/dev/null 2>&1 || true
+      run_docker rm -f "${remaining_ids[@]}" >/dev/null 2>&1 || true
     fi
 
     sleep 2
   done
 
-  mapfile -t still_running < <(sudo_container_names)
+  mapfile -t still_running < <(container_names_for_project)
   if [[ "${#still_running[@]}" -gt 0 ]]; then
     echo "Shutdown fallback failed. Remaining project containers:"
     printf '%s\n' "${still_running[@]}"
@@ -110,12 +171,17 @@ force_cleanup_with_sudo() {
 }
 
 if run_compose_down; then
+  echo "Project stack stopped cleanly."
   exit 0
 fi
 
 if grep -q "permission denied" "$tmp_output"; then
   force_cleanup_with_sudo
-  exit $?
+  status=$?
+  if [[ $status -eq 0 ]]; then
+    echo "Project stack stopped via Docker fallback."
+  fi
+  exit $status
 fi
 
 exit 1

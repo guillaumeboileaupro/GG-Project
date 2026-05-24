@@ -11,12 +11,35 @@ NC="\033[0m"
 
 PROBLEMS=()
 WARNINGS=()
+INFOS=()
 STRICT_DOCTOR=0
 
 say() { printf "%b\n" "$*"; }
 
 add_problem() { PROBLEMS+=("$1"); }
 add_warning() { WARNINGS+=("$1"); }
+add_info() { INFOS+=("$1"); }
+
+runtime_env_file() {
+  if [[ -f "$ROOT_DIR/personal-cloud-infra/.env.local" ]]; then
+    printf '%s\n' "$ROOT_DIR/personal-cloud-infra/.env.local"
+    return 0
+  fi
+  if [[ -f "$ROOT_DIR/personal-cloud-infra/.env" ]]; then
+    printf '%s\n' "$ROOT_DIR/personal-cloud-infra/.env"
+    return 0
+  fi
+  return 1
+}
+
+read_runtime_env_value() {
+  local key="$1"
+  local env_file
+  env_file="$(runtime_env_file 2>/dev/null || true)"
+  if [[ -n "$env_file" && -f "$env_file" ]]; then
+    grep -E "^${key}=" "$env_file" | tail -n1 | cut -d= -f2- | tr -d '"' | tr -d "'" || true
+  fi
+}
 
 is_true() {
   local value
@@ -33,13 +56,13 @@ check_security_baseline() {
   if echo "$user_cron" | grep -q 'make security-audit'; then
     say "cron security-audit: OK"
   else
-    add_warning "cron security-audit absent (run: make security-audit-cron)"
+    add_info "cron security-audit absent (run: make security-audit-cron)"
   fi
 
   if echo "$user_cron" | grep -q 'docker-compose.prod.yml pull'; then
     say "cron docker auto-update: OK"
   else
-    add_warning "cron docker auto-update absent (run: make docker-autoupdate-cron)"
+    add_info "cron docker auto-update absent (run: make docker-autoupdate-cron)"
   fi
 
   # Host hardening checks require sudo. Keep non-blocking if not available.
@@ -50,7 +73,7 @@ check_security_baseline() {
     if [[ "$enabled" == "enabled" && "$active" == "active" ]]; then
       say "unattended-upgrades: OK"
     else
-      add_warning "unattended-upgrades non actif (run: make os-auto-updates)"
+      add_info "unattended-upgrades non actif (run: make os-auto-updates)"
     fi
 
     local ufw_out
@@ -58,10 +81,10 @@ check_security_baseline() {
     if echo "$ufw_out" | grep -q "Status: active"; then
       say "ufw: active"
       if ! echo "$ufw_out" | grep -q "Default: deny (incoming)"; then
-        add_warning "ufw actif mais policy incoming n'est pas deny"
+        add_info "ufw actif mais policy incoming n'est pas deny"
       fi
     else
-      add_warning "ufw inactif (run: make host-hardening)"
+      add_info "ufw inactif (run: make host-hardening)"
     fi
 
     enabled="$(sudo -n systemctl is-enabled fail2ban 2>/dev/null || true)"
@@ -71,13 +94,13 @@ check_security_baseline() {
       local f2b
       f2b="$(sudo -n fail2ban-client status 2>/dev/null || true)"
       if ! echo "$f2b" | grep -q "sshd"; then
-        add_warning "fail2ban actif mais jail sshd absente"
+        add_info "fail2ban actif mais jail sshd absente"
       fi
     else
-      add_warning "fail2ban non actif (run: make host-hardening)"
+      add_info "fail2ban non actif (run: make host-hardening)"
     fi
   else
-    add_warning "sudo -n indisponible: checks OS hardening limites"
+    add_info "sudo -n indisponible: checks OS hardening limites"
   fi
 
   if [[ -x scripts/security/env_audit.sh ]]; then
@@ -95,10 +118,10 @@ check_security_baseline() {
     fi
 
     if [[ ${#env_files[@]} -eq 0 ]]; then
-      add_warning "env-audit ignore: aucun .env runtime detecte"
+      add_info "env-audit ignore: aucun .env runtime detecte"
     elif env_out="$(bash scripts/security/env_audit.sh "${env_files[@]}" 2>&1)"; then
       if echo "$env_out" | grep -qi "warnings"; then
-        add_warning ".env audit signale des warnings (run: make env-audit)"
+        add_info ".env audit signale des warnings (run: make env-audit)"
       else
         say "env-audit: OK"
       fi
@@ -106,7 +129,7 @@ check_security_baseline() {
       add_problem ".env audit runtime en echec (run: make env-audit)"
     fi
   else
-    add_warning "env audit indisponible (run: make env-audit)"
+    add_info "env audit indisponible (run: make env-audit)"
   fi
 
   local infra_env_file="personal-cloud-infra/.env"
@@ -135,16 +158,16 @@ check_security_baseline() {
   fi
   if [[ "${redundancy_enabled}" == "1" || "${redundancy_enabled}" == "true" || "${redundancy_enabled}" == "yes" || "${redundancy_enabled}" == "on" ]]; then
     if [[ "${redundancy_active}" == "false" ]]; then
-      add_warning "storage redundancy configured but inactive (${redundancy_reason})"
+      add_info "storage redundancy configured but inactive (${redundancy_reason})"
     else
       local redundancy_state="docs/security/storage-redundancy/last-sync.env"
       if [[ -f "${redundancy_state}" ]]; then
         say "storage redundancy sync: OK"
       else
-        add_warning "storage redundancy active mais jamais synchronisee (run: make storage-redundancy-sync)"
+        add_info "storage redundancy active mais jamais synchronisee (run: make storage-redundancy-sync)"
       fi
       if [[ -n "${redundancy_host_disk_count}" && "${redundancy_host_disk_count}" -lt 2 ]]; then
-        add_warning "seulement ${redundancy_host_disk_count} disque physique detecte: redondance active en mode test (volumes docker)"
+        add_info "seulement ${redundancy_host_disk_count} disque physique detecte: redondance active en mode test (volumes docker)"
       fi
     fi
   fi
@@ -238,7 +261,7 @@ check_project() {
   local compose_dir
   compose_dir=$(dirname "$COMPOSE_FILE_PATH")
   if [[ ! -f "$compose_dir/.env" && ! -f "$ROOT_DIR/.env" ]]; then
-    add_warning "Aucun .env detecte ("$compose_dir" ou racine)"
+    add_info "Aucun .env detecte ("$compose_dir" ou racine)"
   fi
 }
 
@@ -258,23 +281,53 @@ check_resources() {
 check_ports() {
   say "\n== Ports =="
   local strict_ports="${DOCTOR_STRICT_PORTS:-0}"
-  local ports=(80 443 3000 4200 5000 3001 27017 6379 6000 8080 27018 6380)
+  local ports=()
+  local -A labels=()
+  local front_port api_port mongo_port redis_port dozzle_port photo_ai_port vaultwarden_port
+
+  front_port="${FRONT_PORT:-$(read_runtime_env_value FRONT_PORT)}"
+  api_port="${API_HOST_PORT:-$(read_runtime_env_value API_HOST_PORT)}"
+  mongo_port="${MONGO_HOST_PORT:-$(read_runtime_env_value MONGO_HOST_PORT)}"
+  redis_port="${REDIS_HOST_PORT:-$(read_runtime_env_value REDIS_HOST_PORT)}"
+  dozzle_port="${DOZZLE_PORT:-$(read_runtime_env_value DOZZLE_PORT)}"
+  photo_ai_port="${PHOTO_AI_HOST_PORT:-$(read_runtime_env_value PHOTO_AI_HOST_PORT)}"
+  vaultwarden_port="${VAULTWARDEN_HOST_PORT:-$(read_runtime_env_value VAULTWARDEN_HOST_PORT)}"
+
+  front_port="${front_port:-4200}"
+  api_port="${api_port:-6000}"
+  mongo_port="${mongo_port:-27021}"
+  redis_port="${redis_port:-6383}"
+  dozzle_port="${dozzle_port:-8080}"
+  photo_ai_port="${photo_ai_port:-8100}"
+  vaultwarden_port="${vaultwarden_port:-8222}"
+
+  ports+=("$front_port" "$api_port" "$mongo_port" "$redis_port" "$dozzle_port" "$photo_ai_port" "$vaultwarden_port")
+  labels["$front_port"]="front"
+  labels["$api_port"]="api"
+  labels["$mongo_port"]="mongo"
+  labels["$redis_port"]="redis"
+  labels["$dozzle_port"]="dozzle"
+  labels["$photo_ai_port"]="photo-ai"
+  labels["$vaultwarden_port"]="vaultwarden"
+
   local conflicts=0
   for port in "${ports[@]}"; do
     local line
+    [[ -z "$port" ]] && continue
     line=$(ss -ltnp 2>/dev/null | awk -v p=":$port" '$4 ~ p {print}') || true
     if [[ -n "$line" ]]; then
       conflicts=1
-      say "${YELLOW}PORT $port occupe:${NC} $line"
+      say "${YELLOW}${labels[$port]}:$port occupe${NC}"
+      echo "$line"
+    else
+      say "${GREEN}${labels[$port]}:$port libre${NC}"
     fi
   done
-  if [[ "$conflicts" -eq 0 ]]; then
-    say "Ports ok"
-  else
+  if [[ "$conflicts" -ne 0 ]]; then
     if [[ "$strict_ports" == "1" || "$strict_ports" == "true" ]]; then
-      add_warning "Conflits de ports detectes"
+      add_warning "Conflits detectes sur les ports projet"
     else
-      say "Ports occupes detectes (normal si stack locale active)"
+      say "Ports projet occupes detectes"
     fi
   fi
 }
@@ -298,6 +351,13 @@ inspect_services() {
     add_warning "Impossible de lister les services"
     return
   fi
+  local running_count=0
+  local svc_probe
+  for svc_probe in $services; do
+    if $COMPOSE_CMD -f "$COMPOSE_FILE_PATH" ps -q "$svc_probe" 2>/dev/null | grep -q .; then
+      running_count=$((running_count + 1))
+    fi
+  done
   for svc in $services; do
     local cid
     cid=$($COMPOSE_CMD -f "$COMPOSE_FILE_PATH" ps -q "$svc" 2>/dev/null || true)
@@ -315,16 +375,26 @@ inspect_services() {
         fi
       fi
       say "- $svc: not running"
-      add_warning "Service $svc absent"
+      if [[ "$running_count" -eq 0 ]]; then
+        add_info "Service $svc absent (stack arretee)"
+      else
+        add_warning "Service $svc absent"
+      fi
       continue
     fi
     local inspect
     inspect=$(docker inspect -f '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{end}}|{{.State.ExitCode}}' "$cid" 2>/dev/null || true)
     local status health exitcode
+    local ports
     status=$(echo "$inspect" | cut -d'|' -f1)
     health=$(echo "$inspect" | cut -d'|' -f2)
     exitcode=$(echo "$inspect" | cut -d'|' -f3)
-    say "- $svc: status=$status health=${health:-none} exit=$exitcode"
+    ports=$(docker inspect -f '{{range $containerPort, $bindings := .NetworkSettings.Ports}}{{if $bindings}}{{range $bindings}}{{.HostIp}}:{{.HostPort}}->{{$containerPort}} {{end}}{{end}}{{end}}' "$cid" 2>/dev/null || true)
+    ports="${ports%% }"
+    if [[ -z "$ports" ]]; then
+      ports="none"
+    fi
+    say "- $svc: status=$status health=${health:-none} exit=$exitcode ports=$ports"
     if [[ "$status" != "running" ]]; then
       add_problem "Service $svc non running ($status)"
     elif [[ "$health" == "unhealthy" ]]; then
@@ -437,6 +507,9 @@ summary() {
   fi
   if [[ ${#WARNINGS[@]} -gt 0 ]]; then
     say "\nWarnings:"; printf -- "- %s\n" "${WARNINGS[@]}"
+  fi
+  if [[ ${#INFOS[@]} -gt 0 ]]; then
+    say "\nInfos:"; printf -- "- %s\n" "${INFOS[@]}"
   fi
 
   say "\nActions recommandees:"

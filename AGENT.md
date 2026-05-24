@@ -148,6 +148,11 @@ Pour les scripts:
 
 Pour Docker / infra:
 
+- N'utiliser qu'une seule installation Docker sur la machine.
+- Docker Snap est interdit pour ce projet et ne doit pas être réinstallé ni redémarré.
+- Le daemon attendu est le Docker standard système via `docker.service`.
+- Aucun script du projet ne doit redémarrer ou dépendre de `snap.docker.dockerd`.
+- Avant de conclure à un bug applicatif Docker, vérifier qu'il n'existe pas de second daemon actif.
 - Éviter d'imposer des builds lourds si le scénario utilisateur ne les nécessite pas.
 - Préserver la compatibilité locale avant d'étendre la logique.
 - Ne pas introduire de dépendance runtime forte à un service optionnel sans raison.
@@ -166,6 +171,7 @@ Selon la zone modifiée, vérifier au minimum:
 - script shell: `bash -n <script>`
 - Python: lint/style cohérent avec PEP 8 et exécution minimale si concerné
 - infra locale: `make doctor` ou `docker ps`
+- Docker hôte: vérifier qu'un seul daemon est actif et que `docker.service` est la source utilisée
 - démarrage local: vérifier que le service visé répond
 - sécurité: `make security-audit` si la stack est lancée
 - logique métier: exécuter les tests disponibles pertinents pour la zone modifiée
