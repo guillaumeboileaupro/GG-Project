@@ -1,0 +1,296 @@
+# TODO
+
+## Objectif
+
+Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif visé, sans casser l'existant et en gardant des tests lisibles, ciblés et maintenables.
+
+## État actuel
+
+- `personal-cloud-front`
+  - Statements: `18.67%`
+  - Branches: `8.87%`
+  - Functions: `12.25%`
+  - Lines: `19.58%`
+- `personal-cloud-api`
+  - Statements: `34.91%`
+  - Branches: `31.55%`
+  - Functions: `33.33%`
+  - Lines: `35.34%`
+- `personal-cloud-shared`
+  - pas de vraie suite de tests aujourd'hui
+
+## Périmètre retenu
+
+- `tout`
+- inclus:
+  - `personal-cloud-front`
+  - `personal-cloud-api`
+  - `personal-cloud-shared`
+- exclus seulement si explicitement justifié plus tard:
+  - fichiers purement générés
+  - artefacts de build
+  - code mort identifié puis supprimé
+
+## Cible de couverture
+
+- seuil cible:
+  - `95%` statements
+  - `95%` branches
+  - `95%` functions
+  - `95%` lines
+- niveau d'évaluation:
+  - à terme: global par sous-repo
+  - idéalement ensuite: garde-fous par dossier critique
+
+## Jalons globaux
+
+- Jalon 1
+  - front >= `40%`
+  - api >= `55%`
+  - shared: base de tests créée
+- Jalon 2
+  - front >= `65%`
+  - api >= `75%`
+  - shared >= `70%`
+- Jalon 3
+  - front >= `80%`
+  - api >= `85%`
+  - shared >= `85%`
+- Jalon 4
+  - front >= `95%`
+  - api >= `95%`
+  - shared >= `95%`
+
+## Découpage pas à pas
+
+### Lot 0 - Base de référence
+
+- Relever la couverture courante de:
+  - `personal-cloud-front`
+  - `personal-cloud-api`
+  - `personal-cloud-shared`
+- Figer les commandes de test et de couverture.
+- Vérifier que les suites sont reproductibles localement.
+- Livrable:
+  - un état de référence stable avant toute nouvelle montée en couverture
+
+### Lot 1 - Front `core`
+
+- Cible:
+  - `personal-cloud-front/src/app/core`
+- Sous-zones:
+  - `core/auth`
+  - `core/api`
+  - `core/utils`
+  - `core/layout`
+  - `core/theme`
+  - `core/ui` si logique testable
+- Priorité:
+  - services
+  - guards
+  - interceptors
+  - helpers purs
+  - composants simples à état limité
+- Livrable:
+  - front `core` largement couvert
+  - premiers gains rapides sur la couverture front globale
+
+### Lot 2 - API `auth + files + storage`
+
+- Cible:
+  - `personal-cloud-api/src/auth`
+  - `personal-cloud-api/src/files`
+  - `personal-cloud-api/src/storage`
+- Priorité:
+  - services métier
+  - validateurs
+  - branches d'erreur
+  - permissions
+  - retours anticipés
+- Livrable:
+  - hausse sensible de la couverture API
+  - sécurisation des flux critiques
+
+### Lot 3 - Shared
+
+- Cible:
+  - `personal-cloud-shared`
+- Travail:
+  - créer une vraie base de tests
+  - identifier le code réellement exécutable
+  - couvrir helpers et transformations
+- Livrable:
+  - première couverture mesurable sur `shared`
+  - clarification de ce qui est purement typé vs réellement exécutable
+
+### Lot 4 - Front `features` à fort rendement
+
+- Cible:
+  - `features/auth`
+  - `features/settings`
+  - `features/albums`
+  - `features/notes`
+  - services/stores des features
+- Priorité:
+  - logique de formulaires
+  - logique de store
+  - gestion d'erreurs
+  - branches métier
+- Livrable:
+  - montée du front vers les jalons 2 puis 3
+
+### Lot 5 - API modules restants
+
+- Cible:
+  - `users`
+  - `monitoring`
+  - `vault`
+- Priorité:
+  - comportements conditionnels
+  - exceptions métier
+  - cas limites
+  - dépendances externes mockées proprement
+- Livrable:
+  - couverture API homogène
+  - réduction des gros trous actuels
+
+### Lot 6 - Front composants complexes
+
+- Cible:
+  - composants standalone plus couplés
+  - zones UI qui restent sous-couvertes après les services
+- Règle:
+  - refactorer si nécessaire avant de tester
+  - éviter les specs fragiles uniquement orientées DOM
+- Livrable:
+  - fermeture des trous restants côté front
+
+### Lot 7 - Finition et seuils
+
+- Relancer les couvertures complètes.
+- Lister les fichiers encore sous le seuil.
+- Corriger les derniers écarts par petits lots.
+- Ajouter les seuils bloquants en CI.
+- Livrable:
+  - `95%` atteint ou écart résiduel précisément documenté
+
+## Front - Détail
+
+- Cartographier les fichiers les moins couverts et les plus stables à tester:
+  - `src/app/core/auth`
+  - `src/app/core/api`
+  - `src/app/core/utils`
+  - services purs des features
+- Ajouter une vraie cartographie de couverture par dossier:
+  - `src/app/core`
+  - `src/app/features/auth`
+  - `src/app/features/drive`
+  - `src/app/features/photos`
+  - `src/app/features/albums`
+  - `src/app/features/notes`
+  - `src/app/features/settings`
+- Ajouter des tests en priorité sur:
+  - services avec logique métier
+  - utilitaires purs
+  - guards
+  - interceptors
+  - composants critiques d'authentification et navigation
+- Éviter de viser d'abord les gros composants UI très couplés si des services plus simples peuvent faire monter la couverture plus vite.
+- Ajouter des tests de non-régression pour:
+  - flux CSRF
+  - login / register / refresh / logout
+  - gestion d'erreurs
+  - feature flags
+- Ajouter ensuite des tests ciblés sur:
+  - adaptation de payload API
+  - comportement des stores
+  - gestion des formulaires
+  - cas limites des composants standalone critiques
+- Réduire ou isoler les composants trop difficiles à tester avant d'empiler des specs fragiles.
+
+## API - Détail
+
+- Extraire la couverture par module et traiter en premier:
+  - `vault`
+  - `users`
+  - `monitoring`
+  - `auth`
+  - `files`
+  - `storage`
+- Prioriser les services métier purs avant les zones fortement couplées à l'infra.
+- Ajouter des tests sur:
+  - branches d'erreur
+  - validations
+  - permissions
+  - comportements conditionnels
+  - cas limites et retours anticipés
+- Ordre de travail recommandé:
+  1. `auth`
+  2. `files`
+  3. `storage`
+  4. `users`
+  5. `monitoring`
+  6. `vault`
+- Pour chaque module:
+  - couvrir les helpers purs
+  - couvrir le service principal
+  - couvrir les filtres/guards/validators associés
+  - couvrir les cas négatifs et exceptions métier
+
+## Shared - Détail
+
+- `personal-cloud-shared` entre dans le périmètre du `95%`.
+- Mettre en place une vraie suite de tests.
+- Cibler en priorité:
+  - helpers purs
+  - transformations
+  - validateurs
+  - sérialisation / désérialisation si présents
+- Si le package ne contient que des types sans logique exécutable:
+  - documenter les limites
+  - ne pas gonfler artificiellement la couverture
+  - supprimer ou isoler le code non testable si nécessaire
+
+## Validation
+
+- Front:
+  - `npm run test -- --watch=false --browsers=ChromeHeadless`
+  - `npm run test:cov -- --browsers=ChromeHeadless`
+- API:
+  - `npm run test`
+  - `npm run test:cov`
+- Shared:
+  - définir une vraie commande de test avant de parler de couverture
+
+## Ordre recommandé
+
+1. Lot 0 - Base de référence
+2. Lot 1 - Front `core`
+3. Lot 2 - API `auth + files + storage`
+4. Lot 3 - Shared
+5. Lot 4 - Front `features` à fort rendement
+6. Lot 5 - API modules restants
+7. Lot 6 - Front composants complexes
+8. Lot 7 - Finition et seuils
+
+## Règles d'exécution
+
+1. Travailler par petits lots de fichiers.
+2. Écrire les tests avant ou pendant le correctif de structure.
+3. Relancer la couverture après chaque lot.
+4. Corriger immédiatement toute instabilité.
+5. Ne pas masquer une architecture difficile à tester par des mocks excessifs.
+6. Refactorer si le code est trop couplé pour être testé proprement.
+7. Mettre en place un seuil CI seulement quand les suites deviennent fiables.
+
+## Risques
+
+- `95%` sur `front + api` demandera un travail important, pas une simple passe de correction.
+- Un objectif global sans périmètre clair peut mener à beaucoup de tests fragiles ou peu utiles.
+- Viser les composants UI complexes trop tôt ralentira fortement la progression.
+
+## Prochaine étape recommandée
+
+- Commencer uniquement par le Lot 1:
+  - `personal-cloud-front/src/app/core`
+- Puis mesurer à nouveau avant d'ouvrir le Lot 2.
