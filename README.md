@@ -22,6 +22,30 @@ Local orchestration (`make up`) uses:
 You can print effective values used by the API with:
 - `make print-api-env`
 
+## Tests
+
+Frontend:
+- `cd personal-cloud-front`
+- `npm run test -- --watch=false --browsers=ChromeHeadless`
+- `npm run test:cov -- --browsers=ChromeHeadless`
+
+Notes:
+- le front détecte automatiquement `chromium` ou `google-chrome` pour `CHROME_BIN`
+- les rapports de couverture restent locaux et ne doivent pas être commités
+
+API:
+- `cd personal-cloud-api`
+- `npm test`
+- `npm run test:cov`
+
+Shared:
+- `cd personal-cloud-shared`
+- `npm test`
+
+Notes:
+- `personal-cloud-shared` n'a pas encore de vraie suite de tests métier
+- lancer les tests depuis le sous-repo concerné pour éviter de mélanger les dépendances et les rapports
+
 ## Share env files between machines (encrypted)
 
 Use Make targets to package/deploy runtime `.env` files securely with GPG.
