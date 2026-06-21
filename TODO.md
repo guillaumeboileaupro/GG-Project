@@ -7,17 +7,48 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `18.67%`
-  - Branches: `8.87%`
-  - Functions: `12.25%`
-  - Lines: `19.58%`
+  - Statements: `27.80%`
+  - Branches: `23.46%`
+  - Functions: `18.48%`
+  - Lines: `28.79%`
+  - statut:
+    - lot 1 partiellement réalisé
+    - base de tests front stabilisée
+    - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `34.91%`
-  - Branches: `31.55%`
-  - Functions: `33.33%`
-  - Lines: `35.34%`
+  - Statements: `45.10%`
+  - Branches: `35.16%`
+  - Functions: `45.04%`
+  - Lines: `46.33%`
+  - statut:
+    - lot 2 bien avancé sur `auth`, `files`, `storage`
+    - couverture `auth.service.ts` fortement améliorée
 - `personal-cloud-shared`
   - pas de vraie suite de tests aujourd'hui
+  - lot 3 non commencé
+
+## Avancement réel
+
+- terminé:
+  - doc de lancement des tests ajoutée au root, au front et à l'API
+  - `coverage/` ignoré dans le front et dans l'API
+  - tests front ajoutés sur:
+    - `core/auth`
+    - `core/config`
+    - `core/theme`
+    - `core/utils`
+  - tests API ajoutés sur:
+    - `auth.controller`
+    - `auth.service`
+    - `mfa.util`
+    - `files.controller`
+    - `storage.controller`
+- en cours:
+  - montée progressive vers le jalon 1
+- non commencé:
+  - vraie base de tests sur `personal-cloud-shared`
+  - modules API restants `users`, `monitoring`, `vault`
+  - features front hors `core`
 
 ## Périmètre retenu
 
@@ -73,6 +104,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Vérifier que les suites sont reproductibles localement.
 - Livrable:
   - un état de référence stable avant toute nouvelle montée en couverture
+- statut:
+  - fait pour `personal-cloud-front`
+  - fait pour `personal-cloud-api`
+  - à faire pour `personal-cloud-shared`
 
 ### Lot 1 - Front `core`
 
@@ -94,6 +129,21 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - front `core` largement couvert
   - premiers gains rapides sur la couverture front globale
+- statut:
+  - partiellement fait
+- réalisé:
+  - `auth.service.spec.ts`
+  - `token-storage.service.spec.ts`
+  - `app-config.service.spec.ts`
+  - `theme.service.spec.ts`
+  - `clipboard.util.spec.ts`
+  - `i18n.service.spec.ts`
+  - wrapper `scripts/run-angular-tests.mjs`
+- reste à faire:
+  - `core/api`
+  - guards
+  - interceptors
+  - composants simples du layout si le rendement est bon
 
 ### Lot 2 - API `auth + files + storage`
 
@@ -110,6 +160,18 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - hausse sensible de la couverture API
   - sécurisation des flux critiques
+- statut:
+  - bien avancé
+- réalisé:
+  - `auth.controller.spec.ts`
+  - `auth.service.spec.ts` étendu
+  - `mfa.util.spec.ts`
+  - `files.controller.spec.ts`
+  - `storage.controller.spec.ts`
+- reste à faire:
+  - services `files` et `storage`
+  - branches d'erreur restantes sur `auth`
+  - parties encore faibles avant de passer à `users` / `monitoring` / `vault`
 
 ### Lot 3 - Shared
 
@@ -122,6 +184,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - première couverture mesurable sur `shared`
   - clarification de ce qui est purement typé vs réellement exécutable
+- statut:
+  - non commencé
 
 ### Lot 4 - Front `features` à fort rendement
 
@@ -138,6 +202,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - branches métier
 - Livrable:
   - montée du front vers les jalons 2 puis 3
+- statut:
+  - non commencé
 
 ### Lot 5 - API modules restants
 
@@ -153,6 +219,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - couverture API homogène
   - réduction des gros trous actuels
+- statut:
+  - non commencé
 
 ### Lot 6 - Front composants complexes
 
@@ -164,6 +232,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - éviter les specs fragiles uniquement orientées DOM
 - Livrable:
   - fermeture des trous restants côté front
+- statut:
+  - non commencé
 
 ### Lot 7 - Finition et seuils
 
@@ -173,6 +243,26 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Ajouter les seuils bloquants en CI.
 - Livrable:
   - `95%` atteint ou écart résiduel précisément documenté
+- statut:
+  - non commencé
+
+## Prochain lot recommandé
+
+- priorité immédiate:
+  - finir le lot 2 côté API avant d'ouvrir trop de fronts
+- cible:
+  - `personal-cloud-api/src/files/files.service.ts`
+  - `personal-cloud-api/src/storage/storage.service.ts`
+  - branches négatives restantes de `auth.service.ts`
+- objectif:
+  - pousser l'API vers `55%+` pour valider le jalon 1
+- validation:
+  - `cd personal-cloud-api && npm test`
+  - `cd personal-cloud-api && npm run test:cov`
+- sortie attendue:
+  - nouveaux specs ciblés
+  - couverture API mise à jour
+  - commit dédié conforme à la convention
 
 ## Front - Détail
 
@@ -258,6 +348,18 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `npm run test:cov -- --browsers=ChromeHeadless`
 - API:
   - `npm run test`
+  - `npm run test:cov`
+- Shared:
+  - `npm test`
+
+## Rappel commits
+
+- utiliser des commits ciblés par lot
+- respecter Conventional Commits
+- exemples:
+  - `test(front): cover core api services`
+  - `test(api): cover files and storage services`
+  - `docs(repo): refresh coverage roadmap`
   - `npm run test:cov`
 - Shared:
   - définir une vraie commande de test avant de parler de couverture
