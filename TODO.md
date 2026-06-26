@@ -16,12 +16,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `81.04%`
-  - Branches: `64.31%`
-  - Functions: `86.63%`
-  - Lines: `84.01%`
+  - Statements: `83.08%`
+  - Branches: `67.07%`
+  - Functions: `88.36%`
+  - Lines: `86.16%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
+    - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
     - `auth.service.ts` poussé au-dessus de `93%` en statements/lines
     - jalon 1 API atteint sur les `lines` et `functions`
     - `vault.service.ts` maintenant largement couvert
@@ -32,6 +33,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `error-log.service.ts` monté au-dessus de `94%` statements
     - `monitoring.service.ts` monté au-dessus de `71%` statements
     - `storage.service.ts` monté au-dessus de `70%` statements
+    - `config.ts` remonté à `78.62%` statements et `84.34%` lines
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
@@ -56,6 +58,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `files.service`
     - `storage.service`
     - `monitoring.service`
+    - `users.service`
+    - `vault.service`
+    - `vaultwarden-bridge.service`
+    - `security-event.service`
+    - `ephemeral-state.service`
+    - `error-log.service`
+    - `config`
   - base de tests shared ajoutée sur:
     - `common/errors`
     - `common/api-response`
@@ -116,6 +125,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: en cours
 - `Lot 2 - API auth + files + storage`: quasi terminé
+  - branches résiduelles surtout sur `files` et `storage`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
 - `Lot 5 - API modules restants`: en cours avancé
@@ -204,7 +214,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `vaultwarden-bridge.service.spec.ts`
 - reste à faire:
   - quelques branches secondaires sur `auth`
-  - parties encore faibles dans `storage`
+  - parties encore faibles dans `files.service.ts`
+  - parties encore faibles dans `storage.service.ts`
   - dette résiduelle avant fermeture complète du lot
 
 ### Lot 3 - Shared
@@ -270,9 +281,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `security-event.service.ts` largement couvert
   - `ephemeral-state.service.ts` couvert
   - `error-log.service.ts` largement couvert
+  - `config.ts` désormais couvert sur le chargement, le parsing et les garde-fous prod
 - reste à faire:
-  - arbitrer entre un troisième passage `monitoring.service.ts` et l'ouverture d'un nouveau lot front
-  - refermer les derniers gros trous structurels (`config.ts`)
+  - arbitrer entre un troisième passage `monitoring.service.ts` et un retour ciblé sur `files.service.ts`
+  - ouvrir ensuite un nouveau lot front sur `core/api`
 
 ### Lot 6 - Front composants complexes
 
@@ -301,10 +313,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - ouvrir le prochain gros levier API après la fin utile du lot 2
+  - finir les gros leviers API encore les moins homogènes
 - cible:
   - `personal-cloud-api/src/monitoring/monitoring.service.ts`
-  - `personal-cloud-api/src/common/config.ts`
+  - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-front/src/app/core/api`
 - objectif:
   - pousser l'API vers le jalon 2
@@ -447,6 +459,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Prochaine étape recommandée
 
-- Commencer uniquement par le Lot 1:
-  - `personal-cloud-front/src/app/core`
-- Puis mesurer à nouveau avant d'ouvrir le Lot 2.
+- Finir utilement le Lot 2 / Lot 5 côté API sur:
+  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
+  - `personal-cloud-api/src/files/files.service.ts`
+- Rebasculer ensuite sur le front avec:
+  - `personal-cloud-front/src/app/core/api`
