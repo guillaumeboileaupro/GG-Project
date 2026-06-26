@@ -16,10 +16,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `79.98%`
-  - Branches: `63.54%`
-  - Functions: `86.38%`
-  - Lines: `82.92%`
+  - Statements: `81.04%`
+  - Branches: `64.31%`
+  - Functions: `86.63%`
+  - Lines: `84.01%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - `auth.service.ts` poussé au-dessus de `93%` en statements/lines
@@ -31,6 +31,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
     - `monitoring.service.ts` monté au-dessus de `71%` statements
+    - `storage.service.ts` monté au-dessus de `70%` statements
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
@@ -271,7 +272,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `error-log.service.ts` largement couvert
 - reste à faire:
   - arbitrer entre un troisième passage `monitoring.service.ts` et l'ouverture d'un nouveau lot front
-  - refermer les derniers gros trous structurels (`storage.service.ts`, `config.ts`)
+  - refermer les derniers gros trous structurels (`config.ts`)
 
 ### Lot 6 - Front composants complexes
 
@@ -303,7 +304,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - ouvrir le prochain gros levier API après la fin utile du lot 2
 - cible:
   - `personal-cloud-api/src/monitoring/monitoring.service.ts`
-  - `personal-cloud-api/src/storage/storage.service.ts`
+  - `personal-cloud-api/src/common/config.ts`
   - `personal-cloud-front/src/app/core/api`
 - objectif:
   - pousser l'API vers le jalon 2
