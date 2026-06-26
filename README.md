@@ -43,7 +43,8 @@ Shared:
 - `npm test`
 
 Notes:
-- `personal-cloud-shared` n'a pas encore de vraie suite de tests métier
+- `personal-cloud-shared` a maintenant une base de tests runtime légère, centrée sur le code exécutable réel du package
+- une grande partie du package reste purement typée, donc la couverture utile y est mécaniquement plus limitée au runtime exporté
 - lancer les tests depuis le sous-repo concerné pour éviter de mélanger les dépendances et les rapports
 
 ## Share env files between machines (encrypted)

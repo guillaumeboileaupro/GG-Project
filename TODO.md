@@ -16,22 +16,29 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `45.10%`
-  - Branches: `35.16%`
-  - Functions: `45.04%`
-  - Lines: `46.33%`
+  - Statements: `74.27%`
+  - Branches: `59.06%`
+  - Functions: `79.20%`
+  - Lines: `76.99%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
-    - couverture `auth.service.ts` fortement améliorée
+    - `auth.service.ts` poussé au-dessus de `93%` en statements/lines
+    - jalon 1 API atteint sur les `lines` et `functions`
+    - `vault.service.ts` maintenant largement couvert
+    - `monitoring.service.ts` remonté au-dessus de `49%` statements
+    - `vaultwarden-bridge.service.ts` monté au-dessus de `80%` statements/lines
+    - `security-event.service.ts` monté au-dessus de `98%` statements/lines
+    - `ephemeral-state.service.ts` monté à `100%`
 - `personal-cloud-shared`
-  - pas de vraie suite de tests aujourd'hui
-  - lot 3 non commencé
+  - base de tests runtime créée
+  - lot 3 démarré
 
 ## Avancement réel
 
 - terminé:
   - doc de lancement des tests ajoutée au root, au front et à l'API
   - `coverage/` ignoré dans le front et dans l'API
+  - `coverage/` ignoré dans le shared
   - tests front ajoutés sur:
     - `core/auth`
     - `core/config`
@@ -43,12 +50,19 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `mfa.util`
     - `files.controller`
     - `storage.controller`
+    - `files.service`
+    - `storage.service`
+    - `monitoring.service`
+  - base de tests shared ajoutée sur:
+    - `common/errors`
+    - `common/api-response`
+    - `common/json-value`
+    - `common/pagination`
+    - `index`
 - en cours:
   - montée progressive vers le jalon 1
 - non commencé:
-  - vraie base de tests sur `personal-cloud-shared`
-  - modules API restants `users`, `monitoring`, `vault`
-  - features front hors `core`
+  - aucun des gros leviers API prioritaires n'est totalement vierge
 
 ## Périmètre retenu
 
@@ -94,6 +108,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Découpage pas à pas
 
+## Suivi synthétique des lots
+
+- `Lot 0 - Base de référence`: fait
+- `Lot 1 - Front core`: en cours
+- `Lot 2 - API auth + files + storage`: quasi terminé
+- `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
+- `Lot 4 - Front features à fort rendement`: démarré partiellement
+- `Lot 5 - API modules restants`: en cours avancé
+- `Lot 6 - Front composants complexes`: non commencé
+- `Lot 7 - Finition et seuils`: non commencé
+
 ### Lot 0 - Base de référence
 
 - Relever la couverture courante de:
@@ -107,7 +132,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - statut:
   - fait pour `personal-cloud-front`
   - fait pour `personal-cloud-api`
-  - à faire pour `personal-cloud-shared`
+  - fait pour `personal-cloud-shared`
 
 ### Lot 1 - Front `core`
 
@@ -168,10 +193,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `mfa.util.spec.ts`
   - `files.controller.spec.ts`
   - `storage.controller.spec.ts`
+  - `files.service.spec.ts`
+  - `storage.service.spec.ts`
+  - `monitoring.service.spec.ts`
+  - `users.service.spec.ts`
+  - `vault.service.spec.ts`
+  - `vaultwarden-bridge.service.spec.ts`
 - reste à faire:
-  - services `files` et `storage`
-  - branches d'erreur restantes sur `auth`
-  - parties encore faibles avant de passer à `users` / `monitoring` / `vault`
+  - quelques branches secondaires sur `auth`
+  - parties encore faibles dans `storage`
+  - dette résiduelle avant fermeture complète du lot
 
 ### Lot 3 - Shared
 
@@ -185,7 +216,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - première couverture mesurable sur `shared`
   - clarification de ce qui est purement typé vs réellement exécutable
 - statut:
-  - non commencé
+  - démarré
+- réalisé:
+  - vraie base de tests ajoutée
+  - scripts `test` et `test:cov` configurés
+  - validation du runtime exécutable réel du package
+- reste à faire:
+  - identifier s'il faut ajouter d'autres helpers runtime plutôt que surtester des DTO purement typés
 
 ### Lot 4 - Front `features` à fort rendement
 
@@ -203,13 +240,14 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - montée du front vers les jalons 2 puis 3
 - statut:
-  - non commencé
+  - démarré partiellement
 
 ### Lot 5 - API modules restants
 
 - Cible:
-  - `users`
   - `monitoring`
+  - `vaultwarden-bridge`
+  - `users`
   - `vault`
 - Priorité:
   - comportements conditionnels
@@ -220,7 +258,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - couverture API homogène
   - réduction des gros trous actuels
 - statut:
-  - non commencé
+  - en cours avancé
+- réalisé:
+  - `users.service.ts` largement couvert
+  - `vault.service.ts` largement couvert
+  - `vaultwarden-bridge.service.ts` largement couvert
+  - `monitoring.service.ts` sensiblement remonté
+  - `security-event.service.ts` largement couvert
+  - `ephemeral-state.service.ts` couvert
+- reste à faire:
+  - poursuivre `monitoring.service.ts`
+  - traiter les services `common` encore très bas (`error-log`)
 
 ### Lot 6 - Front composants complexes
 
@@ -249,15 +297,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - finir le lot 2 côté API avant d'ouvrir trop de fronts
+  - ouvrir le prochain gros levier API après la fin utile du lot 2
 - cible:
-  - `personal-cloud-api/src/files/files.service.ts`
-  - `personal-cloud-api/src/storage/storage.service.ts`
-  - branches négatives restantes de `auth.service.ts`
+  - services communs encore très bas (`error-log`)
+  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
 - objectif:
-  - pousser l'API vers `55%+` pour valider le jalon 1
+  - pousser l'API vers le jalon 2
+  - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
   - `cd personal-cloud-api && npm test`
+  - `cd personal-cloud-shared && npm test`
   - `cd personal-cloud-api && npm run test:cov`
 - sortie attendue:
   - nouveaux specs ciblés
