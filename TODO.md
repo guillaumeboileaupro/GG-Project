@@ -16,10 +16,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `85.63%`
-  - Branches: `69.18%`
-  - Functions: `89.35%`
-  - Lines: `88.46%`
+  - Statements: `87.04%`
+  - Branches: `70.46%`
+  - Functions: `89.85%`
+  - Lines: `89.80%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
@@ -33,6 +33,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `error-log.service.ts` monté au-dessus de `94%` statements
     - `monitoring.service.ts` monté à `82.8%` statements et `88.5%` lines
     - `files.service.ts` monté à `88.52%` statements et `92.75%` lines
+    - `storage.service.ts` monté à `82.82%` statements et `87.1%` lines
     - `storage.service.ts` monté au-dessus de `70%` statements
     - `config.ts` remonté à `78.62%` statements et `84.34%` lines
 - `personal-cloud-shared`
@@ -215,8 +216,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `vaultwarden-bridge.service.spec.ts`
 - reste à faire:
   - quelques branches secondaires sur `auth`
-  - parties encore faibles dans `storage.service.ts`
   - plus petit reliquat sur `monitoring.service.ts` si on vise les branches
+  - reliquat ciblé sur `storage.service.ts` si on vise encore les branches et les helpers internes
   - dette résiduelle avant fermeture complète du lot
 
 ### Lot 3 - Shared
@@ -284,7 +285,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `error-log.service.ts` largement couvert
   - `config.ts` désormais couvert sur le chargement, le parsing et les garde-fous prod
 - reste à faire:
-  - arbitrer entre un reliquat `monitoring.service.ts` sur les branches et un retour sur `storage.service.ts`
+  - arbitrer entre un reliquat `monitoring.service.ts` sur les branches et un reliquat `storage.service.ts`
   - ouvrir ensuite un nouveau lot front sur `core/api`
 
 ### Lot 6 - Front composants complexes
@@ -316,8 +317,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - finir les gros leviers API encore les moins homogènes
 - cible:
-  - `personal-cloud-api/src/storage/storage.service.ts`
   - `personal-cloud-api/src/monitoring/monitoring.service.ts`
+  - `personal-cloud-api/src/storage/storage.service.ts`
   - `personal-cloud-front/src/app/core/api`
 - objectif:
   - pousser l'API vers le jalon 2
