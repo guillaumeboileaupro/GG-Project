@@ -16,10 +16,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `83.08%`
-  - Branches: `67.07%`
-  - Functions: `88.36%`
-  - Lines: `86.16%`
+  - Statements: `84.71%`
+  - Branches: `67.96%`
+  - Functions: `89.35%`
+  - Lines: `87.61%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
@@ -31,7 +31,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `security-event.service.ts` monté au-dessus de `98%` statements/lines
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
-    - `monitoring.service.ts` monté au-dessus de `71%` statements
+    - `monitoring.service.ts` monté à `82.8%` statements et `88.5%` lines
     - `storage.service.ts` monté au-dessus de `70%` statements
     - `config.ts` remonté à `78.62%` statements et `84.34%` lines
 - `personal-cloud-shared`
@@ -72,7 +72,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `common/pagination`
     - `index`
 - en cours:
-  - montée progressive vers le jalon 1
+  - montée progressive vers le jalon 3 côté API
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -216,6 +216,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - quelques branches secondaires sur `auth`
   - parties encore faibles dans `files.service.ts`
   - parties encore faibles dans `storage.service.ts`
+  - plus petit reliquat sur `monitoring.service.ts` si on vise les branches
   - dette résiduelle avant fermeture complète du lot
 
 ### Lot 3 - Shared
@@ -277,13 +278,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `users.service.ts` largement couvert
   - `vault.service.ts` largement couvert
   - `vaultwarden-bridge.service.ts` largement couvert
-  - `monitoring.service.ts` sensiblement remonté
+  - `monitoring.service.ts` remonté à `82.8%` statements
   - `security-event.service.ts` largement couvert
   - `ephemeral-state.service.ts` couvert
   - `error-log.service.ts` largement couvert
   - `config.ts` désormais couvert sur le chargement, le parsing et les garde-fous prod
 - reste à faire:
-  - arbitrer entre un troisième passage `monitoring.service.ts` et un retour ciblé sur `files.service.ts`
+  - arbitrer entre un reliquat `monitoring.service.ts` sur les branches et un retour ciblé sur `files.service.ts`
   - ouvrir ensuite un nouveau lot front sur `core/api`
 
 ### Lot 6 - Front composants complexes
@@ -315,8 +316,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - finir les gros leviers API encore les moins homogènes
 - cible:
-  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
   - `personal-cloud-api/src/files/files.service.ts`
+  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
   - `personal-cloud-front/src/app/core/api`
 - objectif:
   - pousser l'API vers le jalon 2
