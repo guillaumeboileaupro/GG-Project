@@ -16,10 +16,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
 - `personal-cloud-api`
-  - Statements: `74.27%`
-  - Branches: `59.06%`
-  - Functions: `79.20%`
-  - Lines: `76.99%`
+  - Statements: `76.82%`
+  - Branches: `61.37%`
+  - Functions: `83.91%`
+  - Lines: `79.71%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - `auth.service.ts` poussé au-dessus de `93%` en statements/lines
@@ -29,6 +29,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `vaultwarden-bridge.service.ts` monté au-dessus de `80%` statements/lines
     - `security-event.service.ts` monté au-dessus de `98%` statements/lines
     - `ephemeral-state.service.ts` monté à `100%`
+    - `error-log.service.ts` monté au-dessus de `94%` statements
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
@@ -266,9 +267,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `monitoring.service.ts` sensiblement remonté
   - `security-event.service.ts` largement couvert
   - `ephemeral-state.service.ts` couvert
+  - `error-log.service.ts` largement couvert
 - reste à faire:
   - poursuivre `monitoring.service.ts`
-  - traiter les services `common` encore très bas (`error-log`)
+  - arbitrer entre un second passage `monitoring.service.ts` et l'ouverture d'un nouveau lot front
 
 ### Lot 6 - Front composants complexes
 
@@ -299,8 +301,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - ouvrir le prochain gros levier API après la fin utile du lot 2
 - cible:
-  - services communs encore très bas (`error-log`)
   - `personal-cloud-api/src/monitoring/monitoring.service.ts`
+  - `personal-cloud-front/src/app/core/api`
 - objectif:
   - pousser l'API vers le jalon 2
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
