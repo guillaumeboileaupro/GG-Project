@@ -7,12 +7,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `27.80%`
-  - Branches: `23.46%`
-  - Functions: `18.48%`
-  - Lines: `28.79%`
+  - Statements: `35.21%`
+  - Branches: `32.48%`
+  - Functions: `25.82%`
+  - Lines: `35.92%`
   - statut:
-    - lot 1 partiellement réalisé
+    - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
@@ -77,6 +77,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `index`
 - en cours:
   - montée progressive vers le jalon 3 côté API
+  - remontée du front vers le jalon 1 via `core`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -176,6 +177,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - réalisé:
   - `auth.service.spec.ts`
   - `token-storage.service.spec.ts`
+  - `api.service.spec.ts`
   - `endpoints.spec.ts`
   - `local-proxy.interceptor.spec.ts`
   - `app-config.service.spec.ts`
@@ -185,7 +187,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - wrapper `scripts/run-angular-tests.mjs`
   - config `karma.conf.cjs` avec launcher headless no-sandbox
 - reste à faire:
-  - `api.service.ts`
+  - second passage ciblé sur `api.service.ts`
   - guards
   - interceptors
   - composants simples du layout si le rendement est bon
@@ -318,11 +320,11 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - finir les gros leviers API encore les moins homogènes
+  - continuer le front `core` maintenant que la base Angular est stable
 - cible:
-  - `personal-cloud-api/src/storage/storage.service.ts`
-  - `personal-cloud-front/src/app/core/api`
-  - `personal-cloud-api/src/monitoring/monitoring.service.ts` seulement si on veut encore pousser les branches API avant le front
+  - `personal-cloud-front/src/app/core/api/api.service.ts`
+  - `personal-cloud-front/src/app/core/layout`
+  - `personal-cloud-api/src/storage/storage.service.ts` seulement si on veut encore pousser les branches API avant le front
 - objectif:
   - pousser l'API vers le jalon 2
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
