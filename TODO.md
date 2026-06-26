@@ -15,6 +15,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - lot 1 partiellement réalisé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
+    - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
 - `personal-cloud-api`
   - Statements: `87.83%`
   - Branches: `71.87%`
@@ -48,6 +49,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `coverage/` ignoré dans le shared
   - tests front ajoutés sur:
     - `core/auth`
+    - `core/api`
     - `core/config`
     - `core/theme`
     - `core/utils`
@@ -174,13 +176,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - réalisé:
   - `auth.service.spec.ts`
   - `token-storage.service.spec.ts`
+  - `endpoints.spec.ts`
+  - `local-proxy.interceptor.spec.ts`
   - `app-config.service.spec.ts`
   - `theme.service.spec.ts`
   - `clipboard.util.spec.ts`
   - `i18n.service.spec.ts`
   - wrapper `scripts/run-angular-tests.mjs`
+  - config `karma.conf.cjs` avec launcher headless no-sandbox
 - reste à faire:
-  - `core/api`
+  - `api.service.ts`
   - guards
   - interceptors
   - composants simples du layout si le rendement est bon

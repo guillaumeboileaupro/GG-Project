@@ -26,11 +26,12 @@ You can print effective values used by the API with:
 
 Frontend:
 - `cd personal-cloud-front`
-- `npm run test -- --watch=false --browsers=ChromeHeadless`
-- `npm run test:cov -- --browsers=ChromeHeadless`
+- `npm run test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+- `npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 
 Notes:
 - le front détecte automatiquement `chromium` ou `google-chrome` pour `CHROME_BIN`
+- le front utilise un launcher Karma `ChromeHeadlessNoSandbox` pour rester exécutable dans les environnements sandboxés
 - les rapports de couverture restent locaux et ne doivent pas être commités
 
 API:
