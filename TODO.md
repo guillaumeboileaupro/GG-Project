@@ -21,11 +21,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/ui` monté à `62.16%` statements et `65.62%` lines
     - `core/media` monté à `96.36%` statements et `98.07%` lines
     - `features/auth` monté à `76.17%` statements et `75.91%` lines
+    - lot `features/drive` démarré avec des specs ciblées sur les composants de navigation et d'upload
+    - le global ne bouge pas encore car la couverture front n'est toujours pas collectée de manière exhaustive
 - `personal-cloud-api`
-  - Statements: `87.83%`
-  - Branches: `71.87%`
-  - Functions: `90.34%`
-  - Lines: `90.40%`
+  - Statements: `88.28%`
+  - Branches: `72.06%`
+  - Functions: `90.59%`
+  - Lines: `90.86%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
@@ -39,8 +41,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `error-log.service.ts` monté au-dessus de `94%` statements
     - `monitoring.service.ts` monté à `88.46%` statements et `93.04%` lines
     - `files.service.ts` monté à `88.52%` statements et `92.75%` lines
-    - `storage.service.ts` monté à `82.82%` statements et `87.1%` lines
-    - `storage.service.ts` monté au-dessus de `70%` statements
+    - `storage.service.ts` monté à `86.7%` statements, `73.1%` branches et `91.19%` lines
     - `config.ts` remonté à `78.62%` statements et `84.34%` lines
 - `personal-cloud-shared`
   - base de tests runtime créée
@@ -83,7 +84,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `index`
 - en cours:
   - montée progressive vers le jalon 3 côté API
-  - remontée du front vers le jalon 1 via `core`
+  - remontée du front vers le jalon 1 via `core` puis `features/drive`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -136,9 +137,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: en cours
 - `Lot 2 - API auth + files + storage`: quasi terminé
-  - branches résiduelles surtout sur `files` et `storage`
+  - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
+  - `features/auth` et un premier bloc `features/drive` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: non commencé
 - `Lot 7 - Finition et seuils`: non commencé
@@ -245,8 +247,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `vaultwarden-bridge.service.spec.ts`
 - reste à faire:
   - quelques branches secondaires sur `auth`
-  - reliquat ciblé sur `storage.service.ts` si on vise encore les branches et les helpers internes
-  - dette résiduelle avant fermeture complète du lot
+  - dette résiduelle légère avant fermeture complète du lot
 
 ### Lot 3 - Shared
 
@@ -285,6 +286,21 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - montée du front vers les jalons 2 puis 3
 - statut:
   - démarré partiellement
+- réalisé:
+  - `login.component.spec.ts`
+  - `forgot-password.component.spec.ts`
+  - `register.component.spec.ts`
+  - `reset-password.component.spec.ts`
+  - `google-callback.component.spec.ts`
+  - `upload-dropzone.component.spec.ts`
+  - `folder-tree.component.spec.ts`
+  - `file-grid.component.spec.ts`
+  - `file-table.component.spec.ts`
+- reste à faire:
+  - services et composants métier de `features/drive`
+  - `features/settings`
+  - `features/albums`
+  - `features/notes`
 
 ### Lot 5 - API modules restants
 
@@ -342,11 +358,11 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - continuer le front `core` maintenant que la base Angular est stable
+  - fermer proprement le front `features` maintenant que la base Angular est stable
 - cible:
-  - `personal-cloud-front/src/app/core/ui` pour les composants restants plus couplés
-  - `personal-cloud-front/src/app/features/drive`
-  - `personal-cloud-api/src/storage/storage.service.ts` seulement si on veut encore pousser les branches API avant le front
+  - `personal-cloud-front/src/app/features/drive` pour les services et composants métier restants
+  - `personal-cloud-front/src/app/features/settings`
+  - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser l'API vers le jalon 2
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
@@ -489,7 +505,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Finir utilement le Lot 2 / Lot 5 côté API sur:
-  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
-  - `personal-cloud-api/src/files/files.service.ts`
-- Rebasculer ensuite sur le front avec:
-  - `personal-cloud-front/src/app/core/api`
+  - `personal-cloud-api/src/auth/auth.service.ts`
+- Continuer côté front avec:
+  - `personal-cloud-front/src/app/features/drive`
+  - `personal-cloud-front/src/app/features/settings`
