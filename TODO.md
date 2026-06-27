@@ -7,15 +7,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `35.21%`
-  - Branches: `32.48%`
-  - Functions: `25.82%`
-  - Lines: `35.92%`
+  - Statements: `27.54%`
+  - Branches: `22.85%`
+  - Functions: `21.27%`
+  - Lines: `28.44%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
+    - `layout.service.ts` et `shell.component.ts` maintenant couverts
 - `personal-cloud-api`
   - Statements: `87.83%`
   - Branches: `71.87%`
@@ -51,6 +52,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/auth`
     - `core/api`
     - `core/config`
+    - `core/layout`
     - `core/theme`
     - `core/utils`
   - tests API ajoutés sur:
@@ -181,16 +183,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `endpoints.spec.ts`
   - `local-proxy.interceptor.spec.ts`
   - `app-config.service.spec.ts`
+  - `layout.service.spec.ts`
+  - `shell.component.spec.ts`
   - `theme.service.spec.ts`
   - `clipboard.util.spec.ts`
   - `i18n.service.spec.ts`
   - wrapper `scripts/run-angular-tests.mjs`
   - config `karma.conf.cjs` avec launcher headless no-sandbox
 - reste à faire:
-  - second passage ciblé sur `api.service.ts`
   - guards
   - interceptors
-  - composants simples du layout si le rendement est bon
+  - composants simples restants hors layout
 
 ### Lot 2 - API `auth + files + storage`
 
@@ -322,8 +325,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer le front `core` maintenant que la base Angular est stable
 - cible:
-  - `personal-cloud-front/src/app/core/api/api.service.ts`
-  - `personal-cloud-front/src/app/core/layout`
+  - `personal-cloud-front/src/app/core/auth`
+  - `personal-cloud-front/src/app/core/ui`
   - `personal-cloud-api/src/storage/storage.service.ts` seulement si on veut encore pousser les branches API avant le front
 - objectif:
   - pousser l'API vers le jalon 2
@@ -334,7 +337,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `cd personal-cloud-api && npm run test:cov`
 - sortie attendue:
   - nouveaux specs ciblés
-  - couverture API mise à jour
+  - couverture front mise à jour
   - commit dédié conforme à la convention
 
 ## Front - Détail
@@ -417,8 +420,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Validation
 
 - Front:
-  - `npm run test -- --watch=false --browsers=ChromeHeadless`
-  - `npm run test:cov -- --browsers=ChromeHeadless`
+  - `npm run test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+  - `npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 - API:
   - `npm run test`
   - `npm run test:cov`
