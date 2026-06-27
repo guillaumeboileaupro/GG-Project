@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `33.44%`
-  - Branches: `27.10%`
-  - Functions: `27.48%`
-  - Lines: `34.40%`
+  - Statements: `35.99%`
+  - Branches: `28.72%`
+  - Functions: `30.29%`
+  - Lines: `37.09%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -19,6 +19,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `layout.service.ts` et `shell.component.ts` maintenant couverts
     - `core/auth` monté à `85.71%` statements et `87.56%` lines
     - `core/ui` monté à `62.16%` statements et `65.62%` lines
+    - `core/media` monté à `96.36%` statements et `98.07%` lines
 - `personal-cloud-api`
   - Statements: `87.83%`
   - Branches: `71.87%`
@@ -196,6 +197,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `empty-state.component.spec.ts`
   - `progress-bar.component.spec.ts`
   - `menu.component.spec.ts`
+  - `global-audio-player.service.spec.ts`
   - `layout.service.spec.ts`
   - `shell.component.spec.ts`
   - `theme.service.spec.ts`
@@ -337,8 +339,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer le front `core` maintenant que la base Angular est stable
 - cible:
-  - `personal-cloud-front/src/app/core/media`
   - `personal-cloud-front/src/app/core/ui` pour les composants restants plus couplés
+  - `personal-cloud-front/src/app/features/auth`
   - `personal-cloud-api/src/storage/storage.service.ts` seulement si on veut encore pousser les branches API avant le front
 - objectif:
   - pousser l'API vers le jalon 2
