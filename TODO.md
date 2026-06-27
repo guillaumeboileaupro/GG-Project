@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `30.61%`
-  - Branches: `25.60%`
-  - Functions: `24.46%`
-  - Lines: `31.51%`
+  - Statements: `33.44%`
+  - Branches: `27.10%`
+  - Functions: `27.48%`
+  - Lines: `34.40%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -18,6 +18,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
     - `layout.service.ts` et `shell.component.ts` maintenant couverts
     - `core/auth` monté à `85.71%` statements et `87.56%` lines
+    - `core/ui` monté à `62.16%` statements et `65.62%` lines
 - `personal-cloud-api`
   - Statements: `87.83%`
   - Branches: `71.87%`
@@ -188,6 +189,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `endpoints.spec.ts`
   - `local-proxy.interceptor.spec.ts`
   - `app-config.service.spec.ts`
+  - `dialog.service.spec.ts`
+  - `snackbar.service.spec.ts`
+  - `button.component.spec.ts`
+  - `icon-button.component.spec.ts`
+  - `empty-state.component.spec.ts`
+  - `progress-bar.component.spec.ts`
+  - `menu.component.spec.ts`
   - `layout.service.spec.ts`
   - `shell.component.spec.ts`
   - `theme.service.spec.ts`
@@ -329,8 +337,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer le front `core` maintenant que la base Angular est stable
 - cible:
-  - `personal-cloud-front/src/app/core/auth`
-  - `personal-cloud-front/src/app/core/ui`
+  - `personal-cloud-front/src/app/core/media`
+  - `personal-cloud-front/src/app/core/ui` pour les composants restants plus couplés
   - `personal-cloud-api/src/storage/storage.service.ts` seulement si on veut encore pousser les branches API avant le front
 - objectif:
   - pousser l'API vers le jalon 2
