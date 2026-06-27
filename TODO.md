@@ -7,16 +7,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `27.54%`
-  - Branches: `22.85%`
-  - Functions: `21.27%`
-  - Lines: `28.44%`
+  - Statements: `30.61%`
+  - Branches: `25.60%`
+  - Functions: `24.46%`
+  - Lines: `31.51%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
     - `layout.service.ts` et `shell.component.ts` maintenant couverts
+    - `core/auth` monté à `85.71%` statements et `87.56%` lines
 - `personal-cloud-api`
   - Statements: `87.83%`
   - Branches: `71.87%`
@@ -179,6 +180,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - réalisé:
   - `auth.service.spec.ts`
   - `token-storage.service.spec.ts`
+  - `admin.guard.spec.ts`
+  - `auth.guard.spec.ts`
+  - `feature.guard.spec.ts`
+  - `auth.interceptor.spec.ts`
   - `api.service.spec.ts`
   - `endpoints.spec.ts`
   - `local-proxy.interceptor.spec.ts`
@@ -191,8 +196,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - wrapper `scripts/run-angular-tests.mjs`
   - config `karma.conf.cjs` avec launcher headless no-sandbox
 - reste à faire:
-  - guards
-  - interceptors
+  - guards et interceptors hors `core/auth`
   - composants simples restants hors layout
 
 ### Lot 2 - API `auth + files + storage`
