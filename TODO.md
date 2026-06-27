@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `40.44%`
-  - Branches: `32.25%`
-  - Functions: `32.19%`
-  - Lines: `41.65%`
+  - Statements: `41.07%`
+  - Branches: `33.19%`
+  - Functions: `34.27%`
+  - Lines: `42.11%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -22,7 +22,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/media` monté à `96.36%` statements et `98.07%` lines
     - `features/auth` monté à `76.17%` statements et `75.91%` lines
     - lot `features/drive` démarré avec des specs ciblées sur les composants de navigation et d'upload
-    - le global ne bouge pas encore car la couverture front n'est toujours pas collectée de manière exhaustive
+    - `features/settings/settings.component.ts` couvert à `100%`
+    - `features/settings/services` monté à `93.43%` statements et `93.22%` lines
+    - `settings.service.ts` monté à `89.7%` statements et `89.39%` lines
+    - `user-profile.service.ts` monté à `97.1%` statements et `98.07%` lines
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -140,7 +143,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
-  - `features/auth` et un premier bloc `features/drive` sont couverts
+  - `features/auth`, un premier bloc `features/drive` et `features/settings` services sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: non commencé
 - `Lot 7 - Finition et seuils`: non commencé
@@ -296,9 +299,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `folder-tree.component.spec.ts`
   - `file-grid.component.spec.ts`
   - `file-table.component.spec.ts`
+  - `settings.component.spec.ts`
+  - `settings.service.spec.ts`
+  - `user-profile.service.spec.ts`
 - reste à faire:
   - services et composants métier de `features/drive`
-  - `features/settings`
+  - sections de `features/settings`
   - `features/albums`
   - `features/notes`
 
@@ -361,7 +367,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - fermer proprement le front `features` maintenant que la base Angular est stable
 - cible:
   - `personal-cloud-front/src/app/features/drive` pour les services et composants métier restants
-  - `personal-cloud-front/src/app/features/settings`
+  - `personal-cloud-front/src/app/features/settings/sections`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser l'API vers le jalon 2
@@ -508,4 +514,4 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-api/src/auth/auth.service.ts`
 - Continuer côté front avec:
   - `personal-cloud-front/src/app/features/drive`
-  - `personal-cloud-front/src/app/features/settings`
+  - `personal-cloud-front/src/app/features/settings/sections`
