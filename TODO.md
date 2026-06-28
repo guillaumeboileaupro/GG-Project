@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `73.61%`
-  - Branches: `54.27%`
-  - Functions: `66.96%`
-  - Lines: `76.19%`
+  - Statements: `75.86%`
+  - Branches: `56.96%`
+  - Functions: `70.04%`
+  - Lines: `78.78%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -46,6 +46,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `raw-develop.component.ts` monté à `81.81%` statements, `72.93%` branches, `95.58%` functions et `84.59%` lines
     - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
+    - `features/photos/photos.component.ts` monté à `85.98%` statements, `73.85%` branches, `86.86%` functions et `90.59%` lines
     - jalon 2 front atteint sur statements et lines
 - `personal-cloud-api`
   - Statements: `88.28%`
@@ -108,7 +109,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `index`
 - en cours:
   - montée progressive vers le jalon 3 côté API
-  - remontée du front vers le jalon 3 via `core`, `features/drive`, `features/settings`, `features/albums` et `features/notes`
+  - remontée du front vers le jalon 3 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -164,7 +165,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
-  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes` et `features/photos/raw-develop` sont couverts
+  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
@@ -340,8 +341,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `raw-develop.service.spec.ts`
   - `raw-develop.util.spec.ts`
   - `raw-develop.component.spec.ts`
+  - `photos.component.spec.ts`
 - reste à faire:
-  - `features/photos/photos.component.ts`
+  - reliquats de branches `features/photos/photos.component.ts` si on veut pousser le dossier au-dessus de `90%` statements
   - reliquats `features/drive`
 
 ### Lot 5 - API modules restants
@@ -389,8 +391,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - premier passage sur un composant settings plus couplé via `profile-section.component.spec.ts`
   - `profile-section.component.spec.ts` étendu sur les branches de préparation d'avatar
   - `share-panel.component.spec.ts` ajouté sur les états de partage, expiration, révocation et réactivation
+  - `photos.component.spec.ts` ajouté sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW et édition metadata
 - reste à faire:
-  - poursuivre les composants les plus lourds du front après les gains rapides de `features/settings`
+  - poursuivre les composants lourds restants et les reliquats de branches front après le premier passage `features/photos`
 
 ### Lot 7 - Finition et seuils
 
@@ -408,7 +411,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
 - cible:
-  - `personal-cloud-front/src/app/features/photos/photos.component.ts`
+  - reliquats front à fort rendement, notamment `features/drive` et branches restantes de `features/photos`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front vers le jalon 3 à `80%`
