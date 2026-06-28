@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `46.34%`
-  - Branches: `35.39%`
-  - Functions: `40.64%`
-  - Lines: `47.26%`
+  - Statements: `50.65%`
+  - Branches: `38.82%`
+  - Functions: `45.06%`
+  - Lines: `52.04%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -21,6 +21,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/ui` monté à `62.16%` statements et `65.62%` lines
     - `core/media` monté à `96.36%` statements et `98.07%` lines
     - `features/auth` monté à `76.17%` statements et `75.91%` lines
+    - `features/drive` monté à `82.91%` statements et `87.77%` lines
+    - `drive.component.ts` monté à `82.91%` statements, `58.37%` branches et `87.77%` lines
     - `features/drive/components` monté à `81.38%` statements et `86.97%` lines
     - `drive-tree.component.ts` monté à `79.83%` statements et `85.18%` lines
     - `features/settings/settings.component.ts` couvert à `100%`
@@ -148,7 +150,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
-  - `features/auth`, `features/drive/components`, `features/settings/services` et plusieurs sections `settings` sont couverts
+  - `features/auth`, `features/drive`, `features/settings/services` et plusieurs sections `settings` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: non commencé
 - `Lot 7 - Finition et seuils`: non commencé
