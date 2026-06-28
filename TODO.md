@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `62.38%`
-  - Branches: `47.01%`
-  - Functions: `53.77%`
-  - Lines: `64.43%`
+  - Statements: `69.31%`
+  - Branches: `50.28%`
+  - Functions: `59.86%`
+  - Lines: `71.68%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -37,6 +37,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `privacy-section.component.ts` monté à `89.28%` statements et `100%` lines
     - `profile-section.component.ts` remonté à `56.6%` statements et `59.79%` lines
     - `share-panel.component.ts` monté à `92.66%` statements, `78%` branches, `100%` functions et `100%` lines
+    - `albums.component.ts` monté à `92.68%` statements, `62.88%` branches, `93.97%` functions et `97.4%` lines
+    - jalon 2 front atteint sur statements et lines
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -154,7 +156,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
-  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings` et `share-panel` sont couverts
+  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel` et `features/albums` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
@@ -323,8 +325,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `profile-section.component.spec.ts`
   - `security-section.component.spec.ts`
   - `share-panel.component.spec.ts`
+  - `albums.component.spec.ts` étendu sur les flux liste, détail, panneaux, médias, partage et IA
 - reste à faire:
-  - `features/albums`
   - `features/notes`
   - reliquat de branches et de chemins UI sur `profile-section.component.ts`
 
@@ -392,10 +394,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
 - cible:
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
-  - `personal-cloud-front/src/app/features/albums`
+  - `personal-cloud-front/src/app/features/notes`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
-  - pousser le front au-dessus du jalon 2 à `65%`
+  - pousser le front vers le jalon 3 à `80%`
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
   - `cd personal-cloud-front && npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
