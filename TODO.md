@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `69.31%`
-  - Branches: `50.28%`
-  - Functions: `59.86%`
-  - Lines: `71.68%`
+  - Statements: `70.82%`
+  - Branches: `50.42%`
+  - Functions: `63.3%`
+  - Lines: `73.5%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -38,6 +38,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `profile-section.component.ts` remonté à `56.6%` statements et `59.79%` lines
     - `share-panel.component.ts` monté à `92.66%` statements, `78%` branches, `100%` functions et `100%` lines
     - `albums.component.ts` monté à `92.68%` statements, `62.88%` branches, `93.97%` functions et `97.4%` lines
+    - `features/notes` monté à `87.96%` statements, `52.63%` branches, `94.84%` functions et `94.89%` lines
+    - `notes.component.ts` monté à `87.5%` statements, `50.79%` branches, `93.15%` functions et `95.47%` lines
+    - `notes-api.service.ts` monté à `88.88%` statements, `61.53%` branches, `100%` functions et `90.32%` lines
+    - `notes-state.service.ts` couvert à `100%`
     - jalon 2 front atteint sur statements et lines
 - `personal-cloud-api`
   - Statements: `88.28%`
@@ -100,7 +104,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `index`
 - en cours:
   - montée progressive vers le jalon 3 côté API
-  - remontée du front vers le jalon 2 via `core`, `features/drive` et `features/settings`
+  - remontée du front vers le jalon 3 via `core`, `features/drive`, `features/settings`, `features/albums` et `features/notes`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -155,8 +159,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 2 - API auth + files + storage`: quasi terminé
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
-- `Lot 4 - Front features à fort rendement`: démarré partiellement
-  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel` et `features/albums` sont couverts
+- `Lot 4 - Front features à fort rendement`: bien avancé
+  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums` et `features/notes` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
@@ -301,7 +305,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - montée du front vers les jalons 2 puis 3
 - statut:
-  - démarré partiellement
+  - bien avancé
 - réalisé:
   - `login.component.spec.ts`
   - `forgot-password.component.spec.ts`
@@ -326,9 +330,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `security-section.component.spec.ts`
   - `share-panel.component.spec.ts`
   - `albums.component.spec.ts` étendu sur les flux liste, détail, panneaux, médias, partage et IA
+  - `notes-api.service.spec.ts`
+  - `notes-state.service.spec.ts`
+  - `notes.component.spec.ts` ajouté sur les flux liste, filtres, brouillons, favoris, archives, corbeille, tags, dossiers, partage et historique
 - reste à faire:
-  - `features/notes`
   - reliquat de branches et de chemins UI sur `profile-section.component.ts`
+  - prochains gros leviers front non traités: `features/photos` puis reliquats `features/drive`
 
 ### Lot 5 - API modules restants
 
@@ -394,7 +401,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
 - cible:
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
-  - `personal-cloud-front/src/app/features/notes`
+  - `personal-cloud-front/src/app/features/photos`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front vers le jalon 3 à `80%`
