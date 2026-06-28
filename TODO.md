@@ -7,17 +7,18 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `78.97%`
-  - Branches: `60.19%`
-  - Functions: `73.08%`
-  - Lines: `82.02%`
+  - Statements: `81.05%`
+  - Branches: `62.51%`
+  - Functions: `75.25%`
+  - Lines: `83.86%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
-    - `layout.service.ts`, `shell.component.ts` et `topbar.component.ts` maintenant largement couverts
-    - `core/layout` monté à `54.35%` statements et `58.25%` lines
+    - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
+    - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
+    - `sidebar.component.ts` couvert à `100%` statements/functions/lines et `95.65%` branches
     - `core/auth` monté à `85.71%` statements et `87.56%` lines
     - `core/ui` monté à `86.08%` statements et `90%` lines
     - `dialog-container.component.ts` couvert à `100%`
@@ -51,7 +52,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - `features/photos/photos.component.ts` monté à `85.98%` statements, `73.85%` branches, `86.86%` functions et `90.59%` lines
     - jalon 2 front atteint sur statements et lines
-    - jalon 3 front atteint sur lines
+    - jalon 3 front atteint sur statements et lines
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -113,7 +114,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `index`
 - en cours:
   - montée progressive vers le jalon 3 côté API
-  - remontée du front vers le jalon 3 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
+  - remontée du front vers le jalon 4 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -164,7 +165,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Suivi synthétique des lots
 
 - `Lot 0 - Base de référence`: fait
-- `Lot 1 - Front core`: en cours
+- `Lot 1 - Front core`: bien avancé
 - `Lot 2 - API auth + files + storage`: quasi terminé
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
@@ -210,7 +211,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - front `core` largement couvert
   - premiers gains rapides sur la couverture front globale
 - statut:
-  - partiellement fait
+  - bien avancé
 - réalisé:
   - `auth.service.spec.ts`
   - `token-storage.service.spec.ts`
@@ -238,6 +239,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `reset-password.component.spec.ts`
   - `layout.service.spec.ts`
   - `shell.component.spec.ts`
+  - `sidebar.component.spec.ts`
   - `topbar.component.spec.ts`
   - `theme.service.spec.ts`
   - `clipboard.util.spec.ts`
@@ -416,12 +418,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
+  - conserver l'élan sur le front tout en traitant les branches restantes à fort rendement
 - cible:
   - reliquats front à fort rendement, notamment `features/drive` et branches restantes de `features/photos`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
-  - finir de pousser le front au jalon 3 sur les statements, les lines étant déjà au-dessus de `80%`
+  - pousser le front au-dessus du jalon 3 sur branches/functions
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
   - `cd personal-cloud-front && npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
@@ -560,10 +562,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Prochaine étape recommandée
 
-- Finir utilement le Lot 2 / Lot 5 côté API sur:
-  - `personal-cloud-api/src/auth/auth.service.ts`
 - Continuer côté front avec:
   - `personal-cloud-front/src/app/features/drive/drive.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/advanced-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/google-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
+- Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
+  - `personal-cloud-api/src/auth/auth.service.ts`
