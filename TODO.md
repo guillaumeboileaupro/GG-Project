@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `71.98%`
-  - Branches: `51.27%`
-  - Functions: `64.1%`
-  - Lines: `74.67%`
+  - Statements: `72.68%`
+  - Branches: `52.42%`
+  - Functions: `65.29%`
+  - Lines: `75.26%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -42,6 +42,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `notes.component.ts` monté à `87.5%` statements, `50.79%` branches, `93.15%` functions et `95.47%` lines
     - `notes-api.service.ts` monté à `88.88%` statements, `61.53%` branches, `100%` functions et `90.32%` lines
     - `notes-state.service.ts` couvert à `100%`
+    - `features/photos/raw-develop` couvert à `100%` statements, `86.36%` branches, `100%` functions et `100%` lines
+    - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
+    - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - jalon 2 front atteint sur statements et lines
 - `personal-cloud-api`
   - Statements: `88.28%`
@@ -160,7 +163,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
-  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums` et `features/notes` sont couverts
+  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes` et `features/photos/raw-develop` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
@@ -333,8 +336,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `notes-api.service.spec.ts`
   - `notes-state.service.spec.ts`
   - `notes.component.spec.ts` ajouté sur les flux liste, filtres, brouillons, favoris, archives, corbeille, tags, dossiers, partage et historique
+  - `raw-develop.service.spec.ts`
+  - `raw-develop.util.spec.ts`
 - reste à faire:
-  - prochains gros leviers front non traités: `features/photos` puis reliquats `features/drive`
+  - `features/photos/photos.component.ts`
+  - `features/photos/raw-develop/raw-develop.component.ts`
+  - reliquats `features/drive`
 
 ### Lot 5 - API modules restants
 
@@ -400,7 +407,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
 - cible:
-  - `personal-cloud-front/src/app/features/photos`
+  - `personal-cloud-front/src/app/features/photos/photos.component.ts`
+  - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front vers le jalon 3 à `80%`
