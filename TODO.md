@@ -7,18 +7,21 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `75.86%`
-  - Branches: `56.96%`
-  - Functions: `70.04%`
-  - Lines: `78.78%`
+  - Statements: `78.97%`
+  - Branches: `60.19%`
+  - Functions: `73.08%`
+  - Lines: `82.02%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
-    - `layout.service.ts` et `shell.component.ts` maintenant couverts
+    - `layout.service.ts`, `shell.component.ts` et `topbar.component.ts` maintenant largement couverts
+    - `core/layout` monté à `54.35%` statements et `58.25%` lines
     - `core/auth` monté à `85.71%` statements et `87.56%` lines
-    - `core/ui` monté à `62.16%` statements et `65.62%` lines
+    - `core/ui` monté à `86.08%` statements et `90%` lines
+    - `dialog-container.component.ts` couvert à `100%`
+    - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` monté à `96.36%` statements et `98.07%` lines
     - `features/auth` monté à `76.17%` statements et `75.91%` lines
     - `features/drive` monté à `82.91%` statements et `87.77%` lines
@@ -48,6 +51,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - `features/photos/photos.component.ts` monté à `85.98%` statements, `73.85%` branches, `86.86%` functions et `90.59%` lines
     - jalon 2 front atteint sur statements et lines
+    - jalon 3 front atteint sur lines
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -219,7 +223,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `local-proxy.interceptor.spec.ts`
   - `app-config.service.spec.ts`
   - `dialog.service.spec.ts`
+  - `dialog-container.component.spec.ts`
   - `snackbar.service.spec.ts`
+  - `snackbar-container.component.spec.ts`
   - `button.component.spec.ts`
   - `icon-button.component.spec.ts`
   - `empty-state.component.spec.ts`
@@ -232,6 +238,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `reset-password.component.spec.ts`
   - `layout.service.spec.ts`
   - `shell.component.spec.ts`
+  - `topbar.component.spec.ts`
   - `theme.service.spec.ts`
   - `clipboard.util.spec.ts`
   - `i18n.service.spec.ts`
@@ -414,7 +421,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquats front à fort rendement, notamment `features/drive` et branches restantes de `features/photos`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
-  - pousser le front vers le jalon 3 à `80%`
+  - finir de pousser le front au jalon 3 sur les statements, les lines étant déjà au-dessus de `80%`
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
   - `cd personal-cloud-front && npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
