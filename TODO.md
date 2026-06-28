@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `72.68%`
-  - Branches: `52.42%`
-  - Functions: `65.29%`
-  - Lines: `75.26%`
+  - Statements: `73.61%`
+  - Branches: `54.27%`
+  - Functions: `66.96%`
+  - Lines: `76.19%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -42,7 +42,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `notes.component.ts` monté à `87.5%` statements, `50.79%` branches, `93.15%` functions et `95.47%` lines
     - `notes-api.service.ts` monté à `88.88%` statements, `61.53%` branches, `100%` functions et `90.32%` lines
     - `notes-state.service.ts` couvert à `100%`
-    - `features/photos/raw-develop` couvert à `100%` statements, `86.36%` branches, `100%` functions et `100%` lines
+    - `features/photos/raw-develop` monté à `85.15%` statements, `76.27%` branches, `97.19%` functions et `87.3%` lines
+    - `raw-develop.component.ts` monté à `81.81%` statements, `72.93%` branches, `95.58%` functions et `84.59%` lines
     - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - jalon 2 front atteint sur statements et lines
@@ -338,9 +339,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `notes.component.spec.ts` ajouté sur les flux liste, filtres, brouillons, favoris, archives, corbeille, tags, dossiers, partage et historique
   - `raw-develop.service.spec.ts`
   - `raw-develop.util.spec.ts`
+  - `raw-develop.component.spec.ts`
 - reste à faire:
   - `features/photos/photos.component.ts`
-  - `features/photos/raw-develop/raw-develop.component.ts`
   - reliquats `features/drive`
 
 ### Lot 5 - API modules restants
@@ -408,7 +409,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
 - cible:
   - `personal-cloud-front/src/app/features/photos/photos.component.ts`
-  - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front vers le jalon 3 à `80%`
