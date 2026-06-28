@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `59.4%`
-  - Branches: `43.81%`
-  - Functions: `51.35%`
-  - Lines: `61.2%`
+  - Statements: `62.38%`
+  - Branches: `47.01%`
+  - Functions: `53.77%`
+  - Lines: `64.43%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -36,6 +36,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `google-section.component.ts` monté à `92.95%` statements, `90%` branches et `95.45%` lines
     - `privacy-section.component.ts` monté à `89.28%` statements et `100%` lines
     - `profile-section.component.ts` remonté à `56.6%` statements et `59.79%` lines
+    - `share-panel.component.ts` monté à `92.66%` statements, `78%` branches, `100%` functions et `100%` lines
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -153,7 +154,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
-  - `features/auth`, `features/drive`, `features/settings/services` et plusieurs sections `settings` sont couverts
+  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings` et `share-panel` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
@@ -321,6 +322,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `privacy-section.component.spec.ts`
   - `profile-section.component.spec.ts`
   - `security-section.component.spec.ts`
+  - `share-panel.component.spec.ts`
 - reste à faire:
   - `features/albums`
   - `features/notes`
@@ -369,6 +371,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - démarré
 - réalisé:
   - premier passage sur un composant settings plus couplé via `profile-section.component.spec.ts`
+  - `share-panel.component.spec.ts` ajouté sur les états de partage, expiration, révocation et réactivation
 - reste à faire:
   - poursuivre les composants les plus lourds du front après les gains rapides de `features/settings`
 
@@ -390,15 +393,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - cible:
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
   - `personal-cloud-front/src/app/features/albums`
-  - `personal-cloud-front/src/app/features/share-panel`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
-  - pousser le front au-dessus de `60%` puis vers le jalon 2
+  - pousser le front au-dessus du jalon 2 à `65%`
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
-  - `cd personal-cloud-api && npm test`
-  - `cd personal-cloud-shared && npm test`
-  - `cd personal-cloud-api && npm run test:cov`
+  - `cd personal-cloud-front && npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+  - `cd personal-cloud-front && npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 - sortie attendue:
   - nouveaux specs ciblés
   - couverture front mise à jour
