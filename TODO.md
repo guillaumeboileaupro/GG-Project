@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `50.65%`
-  - Branches: `38.82%`
-  - Functions: `45.06%`
-  - Lines: `52.04%`
+  - Statements: `59.4%`
+  - Branches: `43.81%`
+  - Functions: `51.35%`
+  - Lines: `61.2%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -29,10 +29,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/settings/services` monté à `93.43%` statements et `93.22%` lines
     - `settings.service.ts` monté à `89.7%` statements et `89.39%` lines
     - `user-profile.service.ts` monté à `97.1%` statements et `98.07%` lines
-    - `features/settings/sections` monté à `25.66%` statements et `24.62%` lines
+    - `features/settings/sections` monté à `84.95%` statements, `61.46%` branches et `87.81%` lines
     - `appearance-section.component.ts`, `notifications-section.component.ts` et `security-section.component.ts` couverts à `100%`
     - `account-section.component.ts` monté à `80.48%` statements et `87.09%` lines
+    - `advanced-section.component.ts` monté à `96.02%` statements, `72.97%` branches et `97.84%` lines
+    - `google-section.component.ts` monté à `92.95%` statements, `90%` branches et `95.45%` lines
     - `privacy-section.component.ts` monté à `89.28%` statements et `100%` lines
+    - `profile-section.component.ts` remonté à `56.6%` statements et `59.79%` lines
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -152,7 +155,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 4 - Front features à fort rendement`: démarré partiellement
   - `features/auth`, `features/drive`, `features/settings/services` et plusieurs sections `settings` sont couverts
 - `Lot 5 - API modules restants`: en cours avancé
-- `Lot 6 - Front composants complexes`: non commencé
+- `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
 
 ### Lot 0 - Base de référence
@@ -311,15 +314,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `user-profile.service.spec.ts`
   - `drive-tree.component.spec.ts`
   - `account-section.component.spec.ts`
+  - `advanced-section.component.spec.ts`
   - `appearance-section.component.spec.ts`
+  - `google-section.component.spec.ts`
   - `notifications-section.component.spec.ts`
   - `privacy-section.component.spec.ts`
+  - `profile-section.component.spec.ts`
   - `security-section.component.spec.ts`
 - reste à faire:
-  - `drive.component.ts`
-  - sections `advanced`, `google`, `profile` de `features/settings`
   - `features/albums`
   - `features/notes`
+  - reliquat de branches et de chemins UI sur `profile-section.component.ts`
 
 ### Lot 5 - API modules restants
 
@@ -361,7 +366,11 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - fermeture des trous restants côté front
 - statut:
-  - non commencé
+  - démarré
+- réalisé:
+  - premier passage sur un composant settings plus couplé via `profile-section.component.spec.ts`
+- reste à faire:
+  - poursuivre les composants les plus lourds du front après les gains rapides de `features/settings`
 
 ### Lot 7 - Finition et seuils
 
@@ -377,15 +386,14 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - fermer proprement le front `features` maintenant que la base Angular est stable
+  - conserver l'élan sur le front là où la couverture reste encore massivement gagnable
 - cible:
-  - `personal-cloud-front/src/app/features/drive/drive.component.ts`
-  - `personal-cloud-front/src/app/features/settings/sections/advanced-section.component.ts`
-  - `personal-cloud-front/src/app/features/settings/sections/google-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
+  - `personal-cloud-front/src/app/features/albums`
+  - `personal-cloud-front/src/app/features/share-panel`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
-  - pousser l'API vers le jalon 2
+  - pousser le front au-dessus de `60%` puis vers le jalon 2
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
   - `cd personal-cloud-api && npm test`
