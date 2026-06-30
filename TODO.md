@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `83.36%`
-  - Branches: `68.34%`
-  - Functions: `77.01%`
-  - Lines: `85.28%`
+  - Statements: `83.46%`
+  - Branches: `68.71%`
+  - Functions: `77.07%`
+  - Lines: `85.35%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -33,10 +33,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/settings/services` monté à `93.43%` statements et `93.22%` lines
     - `settings.service.ts` monté à `89.7%` statements et `89.39%` lines
     - `user-profile.service.ts` monté à `97.1%` statements et `98.07%` lines
-    - `features/settings/sections` monté à `95.35%` statements, `78.89%` branches, `93.16%` functions et `97.51%` lines
+    - `features/settings/sections` monté à `96.46%` statements, `85.32%` branches, `94.01%` functions et `98.25%` lines
     - `appearance-section.component.ts`, `notifications-section.component.ts` et `security-section.component.ts` couverts à `100%`
     - `account-section.component.ts` monté à `80.48%` statements et `87.09%` lines
-    - `advanced-section.component.ts` monté à `96.02%` statements, `72.97%` branches et `97.84%` lines
+    - `advanced-section.component.ts` monté à `99.33%` statements, `91.89%` branches, `100%` functions et `100%` lines
     - `google-section.component.ts` monté à `97.18%` statements, `100%` branches, `94.44%` functions et `96.96%` lines
     - `privacy-section.component.ts` monté à `89.28%` statements et `100%` lines
     - `profile-section.component.ts` monté à `98.11%` statements, `96%` branches, `96%` functions et `98.96%` lines
@@ -337,6 +337,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `drive.component.spec.ts` étendu sur annulations, erreurs, drag/drop, volumes, Google Drive et formats limites
   - `account-section.component.spec.ts`
   - `advanced-section.component.spec.ts`
+  - `advanced-section.component.spec.ts` étendu sur préférences inchangées, navigation invalide, reset, parsing de rapports, erreurs doctor et cible de scroll absente
   - `appearance-section.component.spec.ts`
   - `google-section.component.spec.ts`
   - `notifications-section.component.spec.ts`
@@ -355,7 +356,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `raw-develop.component.spec.ts`
   - `photos.component.spec.ts` étendu sur dates, volumes, scan, viewer, carte, partage, move, retry média et branches de garde
 - reste à faire:
-  - reliquats de branches `features/settings/sections/advanced-section.component.ts` si on veut pousser les branches du dossier settings
+  - reliquats `features/settings/sections/account-section.component.ts` et `privacy-section.component.ts` si on veut pousser tout `settings/sections` au-dessus de `95%`
   - reliquats de branches `features/photos/photos.component.ts` si on veut pousser le dossier au-dessus de `95%`
   - reliquats mineurs `features/drive` seulement si on veut pousser les branches au-dessus de `95%`
 
@@ -404,6 +405,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - premier passage sur un composant settings plus couplé via `profile-section.component.spec.ts`
   - `profile-section.component.spec.ts` étendu sur les branches de préparation d'avatar
   - `profile-section.component.spec.ts` et `google-section.component.spec.ts` étendus sur les branches de garde, timers et fallbacks restants
+  - `advanced-section.component.spec.ts` étendu sur les branches de garde, parsing et erreurs HTTP restantes
   - `share-panel.component.spec.ts` ajouté sur les états de partage, expiration, révocation et réactivation
   - `photos.component.spec.ts` ajouté sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW et édition metadata
 - reste à faire:
@@ -425,7 +427,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front tout en traitant les branches restantes à fort rendement
 - cible:
-  - reliquats front à fort rendement, notamment `advanced-section.component.ts` et branches restantes de `features/photos`
+  - reliquats front à fort rendement, notamment `account-section.component.ts`, `privacy-section.component.ts` et branches restantes de `features/photos`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front au-dessus du jalon 3 sur branches/functions
@@ -568,7 +570,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/features/settings/sections/advanced-section.component.ts`
+  - `personal-cloud-front/src/app/features/settings/sections/account-section.component.ts`
+  - `personal-cloud-front/src/app/features/settings/sections/privacy-section.component.ts`
   - `personal-cloud-front/src/app/features/photos/photos.component.ts` seulement pour viser `95%`
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
