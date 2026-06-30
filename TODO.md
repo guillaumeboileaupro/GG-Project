@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `81.05%`
-  - Branches: `62.51%`
-  - Functions: `75.25%`
-  - Lines: `83.86%`
+  - Statements: `82.13%`
+  - Branches: `65.43%`
+  - Functions: `76.26%`
+  - Lines: `84.65%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -25,8 +25,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` monté à `96.36%` statements et `98.07%` lines
     - `features/auth` monté à `76.17%` statements et `75.91%` lines
-    - `features/drive` monté à `82.91%` statements et `87.77%` lines
-    - `drive.component.ts` monté à `82.91%` statements, `58.37%` branches et `87.77%` lines
+    - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
+    - `drive.component.ts` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
     - `features/drive/components` monté à `81.38%` statements et `86.97%` lines
     - `drive-tree.component.ts` monté à `79.83%` statements et `85.18%` lines
     - `features/settings/settings.component.ts` couvert à `100%`
@@ -170,7 +170,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - reliquat surtout sur quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
-  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont couverts
+  - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
 - `Lot 5 - API modules restants`: en cours avancé
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
@@ -334,6 +334,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `settings.service.spec.ts`
   - `user-profile.service.spec.ts`
   - `drive-tree.component.spec.ts`
+  - `drive.component.spec.ts` étendu sur annulations, erreurs, drag/drop, volumes, Google Drive et formats limites
   - `account-section.component.spec.ts`
   - `advanced-section.component.spec.ts`
   - `appearance-section.component.spec.ts`
@@ -353,7 +354,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts`
 - reste à faire:
   - reliquats de branches `features/photos/photos.component.ts` si on veut pousser le dossier au-dessus de `90%` statements
-  - reliquats `features/drive`
+  - reliquats mineurs `features/drive` seulement si on veut pousser les branches au-dessus de `95%`
 
 ### Lot 5 - API modules restants
 
@@ -420,7 +421,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front tout en traitant les branches restantes à fort rendement
 - cible:
-  - reliquats front à fort rendement, notamment `features/drive` et branches restantes de `features/photos`
+  - reliquats front à fort rendement, notamment branches restantes de `features/photos` et sections `features/settings`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front au-dessus du jalon 3 sur branches/functions
@@ -563,9 +564,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/features/drive/drive.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/advanced-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/google-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
+  - `personal-cloud-front/src/app/features/photos/photos.component.ts`
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
