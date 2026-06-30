@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `82.13%`
-  - Branches: `65.43%`
-  - Functions: `76.26%`
-  - Lines: `84.65%`
+  - Statements: `83.26%`
+  - Branches: `67.91%`
+  - Functions: `76.74%`
+  - Lines: `85.26%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -50,7 +50,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `raw-develop.component.ts` monté à `81.81%` statements, `72.93%` branches, `95.58%` functions et `84.59%` lines
     - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
-    - `features/photos/photos.component.ts` monté à `85.98%` statements, `73.85%` branches, `86.86%` functions et `90.59%` lines
+    - `features/photos/photos.component.ts` monté à `92.05%` statements, `86.52%` branches, `89.83%` functions et `93.92%` lines
     - jalon 2 front atteint sur statements et lines
     - jalon 3 front atteint sur statements et lines
 - `personal-cloud-api`
@@ -351,9 +351,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `raw-develop.service.spec.ts`
   - `raw-develop.util.spec.ts`
   - `raw-develop.component.spec.ts`
-  - `photos.component.spec.ts`
+  - `photos.component.spec.ts` étendu sur dates, volumes, scan, viewer, carte, partage, move, retry média et branches de garde
 - reste à faire:
-  - reliquats de branches `features/photos/photos.component.ts` si on veut pousser le dossier au-dessus de `90%` statements
+  - reliquats de branches `features/photos/photos.component.ts` si on veut pousser le dossier au-dessus de `95%`
   - reliquats mineurs `features/drive` seulement si on veut pousser les branches au-dessus de `95%`
 
 ### Lot 5 - API modules restants
@@ -421,7 +421,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front tout en traitant les branches restantes à fort rendement
 - cible:
-  - reliquats front à fort rendement, notamment branches restantes de `features/photos` et sections `features/settings`
+  - reliquats front à fort rendement, notamment sections `features/settings` et branches restantes de `features/photos`
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front au-dessus du jalon 3 sur branches/functions
@@ -567,6 +567,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-front/src/app/features/settings/sections/advanced-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/google-section.component.ts`
   - `personal-cloud-front/src/app/features/settings/sections/profile-section.component.ts`
-  - `personal-cloud-front/src/app/features/photos/photos.component.ts`
+  - `personal-cloud-front/src/app/features/photos/photos.component.ts` seulement pour viser `95%`
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
