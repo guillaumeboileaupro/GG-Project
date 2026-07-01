@@ -149,6 +149,11 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `95%` branches
   - `95%` functions
   - `95%` lines
+- règle pragmatique pour les branches:
+  - `95%` branches reste une cible de finition
+  - ne pas bloquer un lot uniquement sur des branches défensives peu réalistes
+  - prioriser les branches métier, sécurité, permissions, erreurs utilisateur et flux critiques
+  - documenter les branches techniques restantes si les couvrir exige des mocks excessifs ou fragiles
 - niveau d'évaluation:
   - à terme: global par sous-repo
   - idéalement ensuite: garde-fous par dossier critique
@@ -473,17 +478,19 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - fermer les derniers reliquats API à fort rendement avant de revenir au front
+  - revenir au front pour pousser les statements/lines vers `95%`
 - cible:
-  - `personal-cloud-api/src/files/files.service.ts` pour les branches restantes si on veut fermer strictement par branches
-  - `personal-cloud-api/src/storage/storage.service.ts` pour les branches restantes si on veut fermer strictement par branches
+  - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches restantes utiles
+  - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
+  - `personal-cloud-front/src/app/features/notes`
+  - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
 - objectif:
-  - fermer strictement les lots 2 et 5 côté API
-  - pousser l'API au-dessus de `95%` statements/functions
+  - faire passer le front au-dessus de `95%` statements/lines
+  - garder `95%` branches comme cible de finition, sans forcer les branches artificielles
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
-  - `cd personal-cloud-api && npm test -- --runInBand`
-  - `cd personal-cloud-api && npm test -- --runInBand --coverage`
+  - `cd personal-cloud-front && npm run test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+  - `cd personal-cloud-front && npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 - sortie attendue:
   - nouveaux specs ciblés
   - couverture front mise à jour
@@ -619,7 +626,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - le sous-lot `personal-cloud-front/src/app/core/api/api.service.ts` restant: `mail`, `cv`, `admin`, `monitoring`, `weather`
-  - compléter `personal-cloud-front/src/app/core/api/endpoints.ts` si on veut solder le dossier `core/api`
-- Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
-  - `personal-cloud-api/src/auth/auth.service.ts`
+  - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches utiles restantes
+  - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
+  - `personal-cloud-front/src/app/features/notes`
+  - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
+- Revenir côté API seulement si on décide de chasser les branches par fichier:
+  - `personal-cloud-api/src/files/files.service.ts`
+  - `personal-cloud-api/src/storage/storage.service.ts`
