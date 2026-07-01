@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `93.65%`
-  - Branches: `79.14%`
-  - Functions: `95.94%`
-  - Lines: `95.29%`
+  - Statements: `95.1%`
+  - Branches: `83.53%`
+  - Functions: `97.02%`
+  - Lines: `96.91%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -23,11 +23,15 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
     - `sidebar.component.ts` couvert à `100%` statements/functions/lines et `95.65%` branches
     - `core/auth` monté à `85.71%` statements et `87.56%` lines
+    - `core/utils` monté à `92.41%` statements, `79.83%` branches, `96.42%` functions et `96.15%` lines
+    - `asset.util.ts` monté à `90%` statements, `90.9%` branches, `100%` functions et `100%` lines
+    - `date.util.ts` monté à `98.27%` statements, `81.81%` branches, `100%` functions et `100%` lines
     - `core/ui` monté à `86.08%` statements et `90%` lines
     - `dialog-container.component.ts` couvert à `100%`
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` monté à `96.36%` statements et `98.07%` lines
-    - `features/auth` monté à `76.17%` statements et `75.91%` lines
+    - `features/auth` monté à `97.26%` statements, `80%` branches, `100%` functions et `97.95%` lines
+    - `login.component.ts` monté à `98.92%` statements, `94.28%` branches, `100%` functions et `98.92%` lines
     - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
     - `drive.component.ts` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
     - `features/drive/components` monté à `99.27%` statements, `98.26%` branches, `100%` functions et `100%` lines
@@ -58,7 +62,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/photos/photos.component.ts` monté à `98.84%` statements, `97.3%` branches, `99.15%` functions et `99.52%` lines
     - jalon 2 front atteint sur statements et lines
     - jalon 3 front atteint sur statements et lines
-    - jalon 4 front atteint sur functions et lines
+    - jalon 4 front atteint sur statements, functions et lines
 - `personal-cloud-api`
   - Statements: `94.09%`
   - Branches: `79.05%`
@@ -128,7 +132,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - en cours:
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - remontée du front vers le jalon 4 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
-  - le front est désormais au-dessus de `95%` sur `functions` et `lines`
+  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -270,6 +274,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `topbar.component.spec.ts`
   - `theme.service.spec.ts`
   - `clipboard.util.spec.ts`
+  - `asset.util.spec.ts`
+  - `date.util.spec.ts`
   - `i18n.service.spec.ts`
   - wrapper `scripts/run-angular-tests.mjs`
   - config `karma.conf.cjs` avec launcher headless no-sandbox
@@ -360,6 +366,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - bien avancé
 - réalisé:
   - `login.component.spec.ts`
+  - `login.component.spec.ts` étendu sur OTP, erreurs de connexion, inscription, approbation admin, conflit `409` et auto-login
   - `forgot-password.component.spec.ts`
   - `register.component.spec.ts`
   - `reset-password.component.spec.ts`
@@ -458,6 +465,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - démarré
 - réalisé:
   - premier passage sur un composant settings plus couplé via `profile-section.component.spec.ts`
+  - `login.component.spec.ts` finalisé sur les branches métier principales de connexion et d'inscription
   - `profile-section.component.spec.ts` étendu sur les branches de préparation d'avatar
   - `profile-section.component.spec.ts` et `google-section.component.spec.ts` étendus sur les branches de garde, timers et fallbacks restants
   - `advanced-section.component.spec.ts` étendu sur les branches de garde, parsing et erreurs HTTP restantes
@@ -484,14 +492,14 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - revenir au front pour pousser les statements/lines vers `95%`
+  - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches restantes utiles
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/notes`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
 - objectif:
-  - faire passer le front au-dessus de `95%` statements
+  - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
   - garder `95%` branches comme cible de finition, sans forcer les branches artificielles
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
@@ -637,7 +645,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/notes`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
-  - objectif immédiat: dépasser `95%` statements global front, puis documenter ou traiter les branches restantes utiles
+  - objectif immédiat: maintenir `95%` statements global front, puis documenter ou traiter les branches restantes utiles
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-api/src/storage/storage.service.ts`
