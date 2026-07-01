@@ -7,15 +7,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `85.93%`
-  - Branches: `74.43%`
-  - Functions: `79.51%`
-  - Lines: `87.16%`
+  - Statements: `88.1%`
+  - Branches: `75.48%`
+  - Functions: `85.93%`
+  - Lines: `89.57%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
+    - `core/api` monté à `45.62%` statements, `40.64%` branches, `47.75%` functions et `46.28%` lines
+    - `api.service.ts` monté à `42.75%` statements, `40.25%` branches, `44.87%` functions et `43.29%` lines
     - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
     - `sidebar.component.ts` couvert à `100%` statements/functions/lines et `95.65%` branches
@@ -92,6 +94,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/layout`
     - `core/theme`
     - `core/utils`
+    - `core/api`
   - tests API ajoutés sur:
     - `auth.controller`
     - `auth.service`
@@ -366,8 +369,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur groupes disque dupliqués, erreur volumes, branches viewer, RAW en erreur et fallback legacy metadata en échec
   - `photos.component.spec.ts` étendu sur rechargement après scan, viewer RAW avec succès/fallback, erreur générique d'édition metadata, garde de décodage blob et nettoyage de timer thumbnail
   - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
+  - `api.service.spec.ts` étendu sur contrats HTTP auth, contacts, files/storage, drive, photos, raw, albums, shares et welcome
 - reste à faire:
-  - identifier le prochain composant front à fort rendement hors `features/drive/components`
+  - poursuivre `core/api` avec un sous-lot sur `mail`, `cv`, `admin`, `monitoring`, `weather` et les fonctions restantes de `endpoints.ts`
 
 ### Lot 5 - API modules restants
 
@@ -581,6 +585,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - un nouveau lot hors `features/drive/components`, maintenant largement au-dessus de `95%`
+  - le sous-lot `personal-cloud-front/src/app/core/api/api.service.ts` restant: `mail`, `cv`, `admin`, `monitoring`, `weather`
+  - compléter `personal-cloud-front/src/app/core/api/endpoints.ts` si on veut solder le dossier `core/api`
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
