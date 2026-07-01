@@ -8,7 +8,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - `personal-cloud-front`
   - Statements: `84.95%`
-  - Branches: `71.3%`
+  - Branches: `71.46%`
   - Functions: `78.9%`
   - Lines: `86.46%`
   - statut:
@@ -33,9 +33,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/settings/services` monté à `93.43%` statements et `93.22%` lines
     - `settings.service.ts` monté à `89.7%` statements et `89.39%` lines
     - `user-profile.service.ts` monté à `97.1%` statements et `98.07%` lines
-    - `features/settings/sections` monté à `98.89%` statements, `93.57%` branches, `98.29%` functions et `99.25%` lines
+    - `features/settings/sections` monté à `98.89%` statements, `96.33%` branches, `98.29%` functions et `99.25%` lines
     - `appearance-section.component.ts`, `notifications-section.component.ts` et `security-section.component.ts` couverts à `100%`
-    - `account-section.component.ts` monté à `100%` statements/functions/lines et `86.95%` branches
+    - `account-section.component.ts` couvert à `100%`
     - `advanced-section.component.ts` monté à `99.33%` statements, `91.89%` branches, `100%` functions et `100%` lines
     - `google-section.component.ts` monté à `97.18%` statements, `100%` branches, `94.44%` functions et `96.96%` lines
     - `privacy-section.component.ts` couvert à `100%`
@@ -337,6 +337,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `drive.component.spec.ts` étendu sur annulations, erreurs, drag/drop, volumes, Google Drive et formats limites
   - `account-section.component.spec.ts`
   - `account-section.component.spec.ts` étendu sur snapshots absents, rôles non-admin, copy sans ID et fermeture de suppression
+  - `account-section.component.spec.ts` étendu sur champs `role`/`roles` absents et fermeture des branches restantes
   - `advanced-section.component.spec.ts`
   - `advanced-section.component.spec.ts` étendu sur préférences inchangées, navigation invalide, reset, parsing de rapports, erreurs doctor et cible de scroll absente
   - `appearance-section.component.spec.ts`
@@ -361,7 +362,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur rechargement après scan, viewer RAW avec succès/fallback, erreur générique d'édition metadata, garde de décodage blob et nettoyage de timer thumbnail
   - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
 - reste à faire:
-  - reliquats mineurs de branches `features/settings/sections/account-section.component.ts` si on veut pousser tout `settings/sections` au-dessus de `95%` branches
   - reliquats mineurs `features/drive` seulement si on veut pousser les branches au-dessus de `95%`
 
 ### Lot 5 - API modules restants
@@ -411,6 +411,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `profile-section.component.spec.ts` et `google-section.component.spec.ts` étendus sur les branches de garde, timers et fallbacks restants
   - `advanced-section.component.spec.ts` étendu sur les branches de garde, parsing et erreurs HTTP restantes
   - `account-section.component.spec.ts` et `privacy-section.component.spec.ts` étendus sur les fallbacks de compte, timers et export de donnees
+  - `account-section.component.spec.ts` finalisé sur les branches de rôle utilisateur/admin
   - `share-panel.component.spec.ts` ajouté sur les états de partage, expiration, révocation et réactivation
   - `photos.component.spec.ts` ajouté et étendu sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW, fallback legacy, édition metadata, fallback de décodage blob, nettoyage de timer thumbnail, callbacks map et nettoyage `ngOnDestroy`
 - reste à faire:
@@ -575,6 +576,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/features/settings/sections/account-section.component.ts` seulement pour viser `95%` branches sur `settings/sections`
+  - reliquats mineurs `personal-cloud-front/src/app/features/drive` seulement si on veut pousser les branches au-dessus de `95%`
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
