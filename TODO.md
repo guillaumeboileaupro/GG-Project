@@ -60,10 +60,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur functions
 - `personal-cloud-api`
-  - Statements: `88.28%`
-  - Branches: `72.06%`
-  - Functions: `90.59%`
-  - Lines: `90.86%`
+  - Statements: `90.8%`
+  - Branches: `75.14%`
+  - Functions: `91.83%`
+  - Lines: `93.54%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
@@ -75,9 +75,11 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `security-event.service.ts` monté au-dessus de `98%` statements/lines
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
-    - `monitoring.service.ts` monté à `88.46%` statements et `93.04%` lines
+    - `monitoring.service.ts` monté à `92.3%` statements, `66.66%` branches, `93.33%` functions et `97.05%` lines
     - `files.service.ts` monté à `88.52%` statements et `92.75%` lines
-    - `storage.service.ts` monté à `86.7%` statements, `73.1%` branches et `91.19%` lines
+    - `storage.service.ts` monté à `88.64%` statements, `74.48%` branches et `93.39%` lines
+    - `vault` monté à `95.49%` statements et `96.44%` lines
+    - `vaultwarden-bridge.service.ts` monté à `97.31%` statements, `75.45%` branches, `97.29%` functions et `97.51%` lines
     - `config.ts` remonté à `78.62%` statements et `84.34%` lines
 - `personal-cloud-shared`
   - base de tests runtime créée
@@ -173,12 +175,14 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: bien avancé
-- `Lot 2 - API auth + files + storage`: quasi terminé
-  - reliquat surtout sur quelques branches `auth`
+- `Lot 2 - API auth + files + storage`: en finition
+  - reliquat surtout sur `files.service.ts`, `storage.service.ts` et quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
-- `Lot 5 - API modules restants`: en cours avancé
+- `Lot 5 - API modules restants`: quasi terminé
+  - `vault` est au-dessus de `95%` statements/lines
+  - reliquat surtout sur `monitoring.service.ts` statements/functions/branches
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
 
@@ -286,9 +290,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `users.service.spec.ts`
   - `vault.service.spec.ts`
   - `vaultwarden-bridge.service.spec.ts`
+  - `storage.service.spec.ts` étendu sur symlinks, upload inter-device, chemins invalides et erreurs filesystem inattendues
+  - `vaultwarden-bridge.service.spec.ts` étendu sur auto-provision, erreurs de provisioning, parsing CSV, réponses Vaultwarden et helpers privés stables
+  - `monitoring.service.spec.ts` étendu sur fallbacks système, sessions, `df`, absence de disques et helpers numériques
 - reste à faire:
+  - `files.service.ts` reste à `88.52%` statements et `92.75%` lines
+  - `storage.service.ts` reste à `88.64%` statements malgré `93.39%` lines
   - quelques branches secondaires sur `auth`
-  - dette résiduelle légère avant fermeture complète du lot
 
 ### Lot 3 - Shared
 
@@ -398,13 +406,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `users.service.ts` largement couvert
   - `vault.service.ts` largement couvert
   - `vaultwarden-bridge.service.ts` largement couvert
-  - `monitoring.service.ts` remonté à `82.8%` statements
+  - `monitoring.service.ts` remonté à `92.3%` statements et `97.05%` lines
   - `security-event.service.ts` largement couvert
   - `ephemeral-state.service.ts` couvert
   - `error-log.service.ts` largement couvert
   - `config.ts` désormais couvert sur le chargement, le parsing et les garde-fous prod
+  - `vaultwarden-bridge.service.ts` au-dessus de `97%` statements/lines
+  - `vault` au-dessus du seuil `95%` statements/lines
 - reste à faire:
-  - arbitrer entre un reliquat `storage.service.ts` et l'ouverture du front `core/api`
+  - solder le reliquat `monitoring.service.ts` si on veut fermer strictement le lot 5 à `95%`
+  - traiter ensuite les derniers écarts `files.service.ts` / `storage.service.ts` pour fermer strictement le lot 2
 
 ### Lot 6 - Front composants complexes
 
@@ -446,16 +457,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front tout en traitant les derniers reliquats à fort rendement
 - cible:
-  - branches restantes de `personal-cloud-front/src/app/core/api/api.service.ts`
-  - branches globales front encore basses
-  - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
+  - `personal-cloud-api/src/files/files.service.ts`
+  - `personal-cloud-api/src/storage/storage.service.ts`
+  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
+  - `personal-cloud-api/src/auth/auth.service.ts` pour les dernières branches secondaires du lot 2
 - objectif:
-  - pousser le front au-dessus de `95%` statements/lines
-  - remonter les branches front par petits lots ciblés
+  - fermer strictement les lots 2 et 5 côté API
+  - pousser l'API au-dessus de `95%` lines puis statements
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
-  - `cd personal-cloud-front && npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
-  - `cd personal-cloud-front && npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+  - `cd personal-cloud-api && npm test -- --runInBand`
+  - `cd personal-cloud-api && npm test -- --runInBand --coverage`
 - sortie attendue:
   - nouveaux specs ciblés
   - couverture front mise à jour
