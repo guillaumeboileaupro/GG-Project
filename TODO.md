@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `85.4%`
-  - Branches: `72.68%`
-  - Functions: `79.37%`
-  - Lines: `86.81%`
+  - Statements: `85.77%`
+  - Branches: `73.74%`
+  - Functions: `79.44%`
+  - Lines: `87.05%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -27,8 +27,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/auth` monté à `76.17%` statements et `75.91%` lines
     - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
     - `drive.component.ts` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
-    - `features/drive/components` monté à `89.78%` statements, `70.43%` branches, `98.61%` functions et `93.69%` lines
+    - `features/drive/components` monté à `96.35%` statements, `86.95%` branches, `98.61%` functions et `97.89%` lines
     - `drive-tree.component.ts` monté à `98.38%` statements, `95.91%` branches, `100%` functions et `100%` lines
+    - `file-grid.component.ts` couvert à `100%`
     - `features/settings/settings.component.ts` couvert à `100%`
     - `features/settings/services` monté à `93.43%` statements et `93.22%` lines
     - `settings.service.ts` monté à `89.7%` statements et `89.39%` lines
@@ -335,6 +336,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `user-profile.service.spec.ts`
   - `drive-tree.component.spec.ts`
   - `drive-tree.component.spec.ts` étendu sur toggles, actions annulées, erreurs create/upload, réponses sans `items`, volumes sans défaut/erreur et recherche récursive
+  - `file-grid.component.spec.ts` étendu sur rendu template réel, états vide/chargement, CTA, helpers de formatage, icônes, volumes et drag sans `dataTransfer`
   - `drive.component.spec.ts` étendu sur annulations, erreurs, drag/drop, volumes, Google Drive et formats limites
   - `account-section.component.spec.ts`
   - `account-section.component.spec.ts` étendu sur snapshots absents, rôles non-admin, copy sans ID et fermeture de suppression
@@ -363,7 +365,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur rechargement après scan, viewer RAW avec succès/fallback, erreur générique d'édition metadata, garde de décodage blob et nettoyage de timer thumbnail
   - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
 - reste à faire:
-  - reliquats `features/drive/components/file-grid.component.ts` et `file-table.component.ts` si on veut pousser les branches des composants drive au-dessus de `95%`
+  - reliquat `features/drive/components/file-table.component.ts` pour continuer la remontée des branches drive au-dessus de `95%`
 
 ### Lot 5 - API modules restants
 
@@ -577,6 +579,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - reliquats `personal-cloud-front/src/app/features/drive/components/file-grid.component.ts` et `file-table.component.ts` pour continuer la remontée des branches drive
+  - reliquat `personal-cloud-front/src/app/features/drive/components/file-table.component.ts` pour continuer la remontée des branches drive
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
