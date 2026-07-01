@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `84.34%`
-  - Branches: `69.98%`
-  - Functions: `78.29%`
-  - Lines: `86.07%`
+  - Statements: `84.95%`
+  - Branches: `71.3%`
+  - Functions: `78.9%`
+  - Lines: `86.46%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -50,7 +50,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `raw-develop.component.ts` monté à `81.81%` statements, `72.93%` branches, `95.58%` functions et `84.59%` lines
     - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
-    - `features/photos/photos.component.ts` monté à `95.6%` statements, `90.56%` branches, `95.33%` functions et `97.38%` lines
+    - `features/photos/photos.component.ts` monté à `98.84%` statements, `97.3%` branches, `99.15%` functions et `99.52%` lines
     - jalon 2 front atteint sur statements et lines
     - jalon 3 front atteint sur statements et lines
 - `personal-cloud-api`
@@ -359,9 +359,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur dates, volumes, scan, viewer, carte, partage, move, retry média et branches de garde
   - `photos.component.spec.ts` étendu sur groupes disque dupliqués, erreur volumes, branches viewer, RAW en erreur et fallback legacy metadata en échec
   - `photos.component.spec.ts` étendu sur rechargement après scan, viewer RAW avec succès/fallback, erreur générique d'édition metadata, garde de décodage blob et nettoyage de timer thumbnail
+  - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
 - reste à faire:
   - reliquats mineurs de branches `features/settings/sections/account-section.component.ts` si on veut pousser tout `settings/sections` au-dessus de `95%` branches
-  - reliquats `features/photos/photos.component.ts` surtout sur les branches si on veut passer le composant au-dessus de `95%` partout
   - reliquats mineurs `features/drive` seulement si on veut pousser les branches au-dessus de `95%`
 
 ### Lot 5 - API modules restants
@@ -412,7 +412,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `advanced-section.component.spec.ts` étendu sur les branches de garde, parsing et erreurs HTTP restantes
   - `account-section.component.spec.ts` et `privacy-section.component.spec.ts` étendus sur les fallbacks de compte, timers et export de donnees
   - `share-panel.component.spec.ts` ajouté sur les états de partage, expiration, révocation et réactivation
-  - `photos.component.spec.ts` ajouté et étendu sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW, fallback legacy, édition metadata, fallback de décodage blob et nettoyage de timer thumbnail
+  - `photos.component.spec.ts` ajouté et étendu sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW, fallback legacy, édition metadata, fallback de décodage blob, nettoyage de timer thumbnail, callbacks map et nettoyage `ngOnDestroy`
 - reste à faire:
   - poursuivre les composants lourds restants et les reliquats de branches front après le premier passage `features/photos`
 
@@ -432,7 +432,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front tout en traitant les branches restantes à fort rendement
 - cible:
-  - reliquats front à fort rendement, notamment branches restantes de `features/photos` et derniers petits reliquats `settings`
+  - reliquats front à fort rendement, notamment derniers petits reliquats `settings` et branches globales encore basses
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
   - pousser le front au-dessus du jalon 3 sur branches/functions
@@ -575,7 +575,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/features/photos/photos.component.ts` seulement pour finir les branches restantes sous `95%`
   - `personal-cloud-front/src/app/features/settings/sections/account-section.component.ts` seulement pour viser `95%` branches sur `settings/sections`
 - Finir utilement le Lot 2 / Lot 5 côté API si on veut solder les branches restantes:
   - `personal-cloud-api/src/auth/auth.service.ts`
