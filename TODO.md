@@ -7,18 +7,18 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `92.94%`
+  - Statements: `93.02%`
   - Branches: `78.66%`
-  - Functions: `95.6%`
-  - Lines: `94.56%`
+  - Functions: `95.87%`
+  - Lines: `94.65%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
-    - `core/api` monté à `95.92%` statements, `79.35%` branches, `97.23%` functions et `96.06%` lines
+    - `core/api` monté à `96.74%` statements, `79.35%` branches, `98.61%` functions et `96.94%` lines
     - `api.service.ts` monté à `96.26%` statements, `79.22%` branches, `98.29%` functions et `96.45%` lines
-    - `endpoints.ts` monté à `92.72%` statements, `100%` branches, `92.59%` functions et `92.72%` lines
+    - `endpoints.ts` couvert à `100%`
     - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
     - `sidebar.component.ts` couvert à `100%` statements/functions/lines et `95.65%` branches
@@ -373,9 +373,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
   - `api.service.spec.ts` étendu sur contrats HTTP auth, contacts, files/storage, drive, photos, raw, albums, shares et welcome
   - `api.service.spec.ts` étendu sur contrats HTTP monitoring, weather, vault, calendar, mail, CV et admin
+  - `endpoints.spec.ts` étendu sur tous les builders de routes paramétrés restants
 - reste à faire:
   - solder les branches restantes de `api.service.ts`
-  - compléter `endpoints.ts` pour le faire passer au-dessus de `95%` statements/functions/lines
 
 ### Lot 5 - API modules restants
 
@@ -446,7 +446,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - conserver l'élan sur le front tout en traitant les derniers reliquats à fort rendement
 - cible:
-  - `personal-cloud-front/src/app/core/api/endpoints.ts`
   - branches restantes de `personal-cloud-front/src/app/core/api/api.service.ts`
   - branches globales front encore basses
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
