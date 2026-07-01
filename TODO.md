@@ -60,16 +60,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur functions
 - `personal-cloud-api`
-  - Statements: `93.99%`
-  - Branches: `78.53%`
+  - Statements: `94.09%`
+  - Branches: `79.05%`
   - Functions: `94.55%`
-  - Lines: `96.68%`
+  - Lines: `96.75%`
   - statut:
-    - lot 2 en finition sur `auth`, `files`, `storage`
+    - lot 2 terminé sur statements/functions/lines
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
-    - `auth` monté à `98.2%` statements, `88.28%` branches, `100%` functions et `98.82%` lines
+    - `auth` monté à `98.87%` statements, `94.53%` branches, `100%` functions et `99.29%` lines
     - `auth.controller.ts` couvert à `100%`
-    - `auth.service.ts` monté à `98.16%` statements, `87.5%` branches, `100%` functions et `98.5%` lines
+    - `auth.service.ts` monté à `99.26%` statements, `95.83%` branches, `100%` functions et `99.25%` lines
     - jalon 1 API atteint sur les `lines` et `functions`
     - jalon 4 API atteint sur les `lines`
     - `vault.service.ts` couvert à `100%` statements/functions/lines et `98.63%` branches
@@ -178,11 +178,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: bien avancé
-- `Lot 2 - API auth + files + storage`: en finition
+- `Lot 2 - API auth + files + storage`: terminé sur statements/functions/lines
   - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
+  - `auth.service.ts` est au-dessus de `95%` branches
   - `storage.service.ts` est à `100%` functions/lines
-  - reliquat surtout sur quelques branches `auth.service.ts`
+  - reliquat strict uniquement sur des branches faibles de `files.service.ts` / `storage.service.ts`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
@@ -305,12 +306,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `storage.service.spec.ts` étendu sur redondance move/delete, suppression fichier/dossier, EXDEV dossier, listage en race condition et garde anti-évasion
   - `auth.service.spec.ts` étendu sur bootstrap admin, MFA invalide, refresh reuse, reset password incomplet et SMTP sans credentials
   - `auth.controller.spec.ts` étendu sur refresh bearer, cookies sécurisés, erreur service, requestId, mode reset par défaut et helpers privés de refresh
+  - `auth.service.spec.ts` étendu sur helpers défensifs, erreurs bootstrap non-`Error`, displayName par défaut, `safeEmail`/`safeIp`, erreurs `bcrypt.compare` et MFA vide
 - reste à faire:
   - `auth.controller.ts` est désormais couvert à `100%`
-  - `auth.service.ts` est désormais au-dessus du seuil `95%` statements/lines/functions
+  - `auth.service.ts` est désormais au-dessus du seuil `95%` statements/branches/functions/lines
   - `files.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` lines
   - `storage.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` functions/lines
-  - quelques branches secondaires sur `auth.service.ts`
+  - il reste seulement des branches faibles sur `files.service.ts` et `storage.service.ts` si on exige `95%` branches par fichier
 
 ### Lot 3 - Shared
 
@@ -431,7 +433,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - reste à faire:
   - lot 5 considéré terminé pour statements/functions/lines
   - les branches de `monitoring.service.ts` et `vaultwarden-bridge.service.ts` restent basses, mais les statements/functions/lines sont au-dessus du seuil
-  - traiter ensuite les derniers écarts branches `auth.service.ts` pour fermer strictement le lot 2
+  - traiter ensuite les branches faibles `files.service.ts` / `storage.service.ts` seulement si on veut `95%` branches par fichier
 
 ### Lot 6 - Front composants complexes
 
@@ -473,7 +475,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - fermer les derniers reliquats API à fort rendement avant de revenir au front
 - cible:
-  - `personal-cloud-api/src/auth/auth.service.ts` pour les dernières branches secondaires
+  - `personal-cloud-api/src/files/files.service.ts` pour les branches restantes si on veut fermer strictement par branches
+  - `personal-cloud-api/src/storage/storage.service.ts` pour les branches restantes si on veut fermer strictement par branches
 - objectif:
   - fermer strictement les lots 2 et 5 côté API
   - pousser l'API au-dessus de `95%` statements/functions
