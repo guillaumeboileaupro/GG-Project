@@ -60,10 +60,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur functions
 - `personal-cloud-api`
-  - Statements: `93.07%`
-  - Branches: `78.02%`
-  - Functions: `92.57%`
-  - Lines: `95.94%`
+  - Statements: `93.45%`
+  - Branches: `78.15%`
+  - Functions: `93.31%`
+  - Lines: `96.33%`
   - statut:
     - lot 2 en finition sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
@@ -78,7 +78,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `security-event.service.ts` monté au-dessus de `98%` statements/lines
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
-    - `monitoring.service.ts` monté à `92.3%` statements, `66.66%` branches, `93.33%` functions et `97.05%` lines
+    - `monitoring.service.ts` monté à `95.02%` statements, `67.56%` branches, `98.33%` functions et `100%` lines
     - `files.service.ts` monté à `95.08%` statements et `100%` lines
     - `storage.service.ts` monté à `95.01%` statements, `82.06%` branches, `94.11%` functions et `100%` lines
     - `vault` monté à `95.49%` statements et `96.44%` lines
@@ -187,7 +187,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
 - `Lot 5 - API modules restants`: quasi terminé
   - `vault` est au-dessus de `95%` statements/lines
-  - reliquat surtout sur `monitoring.service.ts` statements/functions/branches
+  - `monitoring.service.ts` est au-dessus de `95%` statements/functions/lines
+  - reliquat strict surtout sur `vault.service.ts` et les branches faibles de `vaultwarden-bridge.service.ts` / `monitoring.service.ts`
 - `Lot 6 - Front composants complexes`: démarré
 - `Lot 7 - Finition et seuils`: non commencé
 
@@ -418,15 +419,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `users.service.ts` largement couvert
   - `vault.service.ts` largement couvert
   - `vaultwarden-bridge.service.ts` largement couvert
-  - `monitoring.service.ts` remonté à `92.3%` statements et `97.05%` lines
+  - `monitoring.service.ts` remonté à `95.02%` statements, `67.56%` branches, `98.33%` functions et `100%` lines
   - `security-event.service.ts` largement couvert
   - `ephemeral-state.service.ts` couvert
   - `error-log.service.ts` largement couvert
   - `config.ts` désormais couvert sur le chargement, le parsing et les garde-fous prod
   - `vaultwarden-bridge.service.ts` au-dessus de `97%` statements/lines
   - `vault` au-dessus du seuil `95%` statements/lines
+  - `monitoring.service.ts` au-dessus du seuil `95%` statements/functions/lines
 - reste à faire:
-  - solder le reliquat `monitoring.service.ts` si on veut fermer strictement le lot 5 à `95%`
+  - solder le reliquat `vault.service.ts` si on veut fermer strictement le lot 5 par fichier à `95%`
+  - les branches de `monitoring.service.ts` restent basses, mais les statements/functions/lines sont au-dessus du seuil
   - traiter ensuite les derniers écarts branches `auth.service.ts` / functions `storage.service.ts` pour fermer strictement le lot 2
 
 ### Lot 6 - Front composants complexes
@@ -469,7 +472,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - fermer les derniers reliquats API à fort rendement avant de revenir au front
 - cible:
-  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
+  - `personal-cloud-api/src/vault/vault.service.ts`
   - `personal-cloud-api/src/auth/auth.service.ts` pour les dernières branches secondaires
   - `personal-cloud-api/src/storage/storage.service.ts` pour la dernière fonction non couverte
 - objectif:
