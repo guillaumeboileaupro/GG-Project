@@ -60,14 +60,15 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur functions
 - `personal-cloud-api`
-  - Statements: `92.62%`
-  - Branches: `77.25%`
+  - Statements: `93.07%`
+  - Branches: `78.02%`
   - Functions: `92.57%`
-  - Lines: `95.48%`
+  - Lines: `95.94%`
   - statut:
     - lot 2 en finition sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
-    - `auth` monté à `95.06%` statements, `78.9%` branches, `100%` functions et `95.75%` lines
+    - `auth` monté à `98.2%` statements, `88.28%` branches, `100%` functions et `98.82%` lines
+    - `auth.controller.ts` couvert à `100%`
     - `auth.service.ts` monté à `98.16%` statements, `87.5%` branches, `100%` functions et `98.5%` lines
     - jalon 1 API atteint sur les `lines` et `functions`
     - jalon 4 API atteint sur les `lines`
@@ -178,8 +179,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: bien avancé
 - `Lot 2 - API auth + files + storage`: en finition
+  - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
-  - reliquat surtout sur `auth.controller.ts`, quelques branches `auth` et la fonction coverage résiduelle de `storage.service.ts`
+  - reliquat surtout sur quelques branches `auth.service.ts` et la fonction coverage résiduelle de `storage.service.ts`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
@@ -299,11 +301,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `files.service.spec.ts` étendu sur erreurs ZIP, upload inter-device, flux read stream, suppression/déplacement de dossiers et garde-fous de chemins
   - `storage.service.spec.ts` étendu sur redondance move/delete, suppression fichier/dossier, EXDEV dossier, listage en race condition et garde anti-évasion
   - `auth.service.spec.ts` étendu sur bootstrap admin, MFA invalide, refresh reuse, reset password incomplet et SMTP sans credentials
+  - `auth.controller.spec.ts` étendu sur refresh bearer, cookies sécurisés, erreur service, requestId, mode reset par défaut et helpers privés de refresh
 - reste à faire:
+  - `auth.controller.ts` est désormais couvert à `100%`
   - `auth.service.ts` est désormais au-dessus du seuil `95%` statements/lines/functions
   - `files.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` lines
   - `storage.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` lines
-  - quelques branches secondaires sur `auth.controller.ts` et `auth.service.ts`
+  - quelques branches secondaires sur `auth.service.ts`
   - si on exige `95%` functions par fichier, `storage.service.ts` reste à `94.11%` functions
 
 ### Lot 3 - Shared
@@ -423,7 +427,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `vault` au-dessus du seuil `95%` statements/lines
 - reste à faire:
   - solder le reliquat `monitoring.service.ts` si on veut fermer strictement le lot 5 à `95%`
-  - traiter ensuite les derniers écarts `auth.controller.ts` / branches `auth.service.ts` / functions `storage.service.ts` pour fermer strictement le lot 2
+  - traiter ensuite les derniers écarts branches `auth.service.ts` / functions `storage.service.ts` pour fermer strictement le lot 2
 
 ### Lot 6 - Front composants complexes
 
@@ -466,7 +470,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - fermer les derniers reliquats API à fort rendement avant de revenir au front
 - cible:
   - `personal-cloud-api/src/monitoring/monitoring.service.ts`
-  - `personal-cloud-api/src/auth/auth.controller.ts`
   - `personal-cloud-api/src/auth/auth.service.ts` pour les dernières branches secondaires
   - `personal-cloud-api/src/storage/storage.service.ts` pour la dernière fonction non couverte
 - objectif:
