@@ -60,10 +60,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur functions
 - `personal-cloud-api`
-  - Statements: `90.8%`
-  - Branches: `75.14%`
-  - Functions: `91.83%`
-  - Lines: `93.54%`
+  - Statements: `91.44%`
+  - Branches: `75.84%`
+  - Functions: `92.07%`
+  - Lines: `94.24%`
   - statut:
     - lot 2 bien avancé sur `auth`, `files`, `storage`
     - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
@@ -76,7 +76,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
     - `monitoring.service.ts` monté à `92.3%` statements, `66.66%` branches, `93.33%` functions et `97.05%` lines
-    - `files.service.ts` monté à `88.52%` statements et `92.75%` lines
+    - `files.service.ts` monté à `95.08%` statements et `100%` lines
     - `storage.service.ts` monté à `88.64%` statements, `74.48%` branches et `93.39%` lines
     - `vault` monté à `95.49%` statements et `96.44%` lines
     - `vaultwarden-bridge.service.ts` monté à `97.31%` statements, `75.45%` branches, `97.29%` functions et `97.51%` lines
@@ -176,7 +176,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: bien avancé
 - `Lot 2 - API auth + files + storage`: en finition
-  - reliquat surtout sur `files.service.ts`, `storage.service.ts` et quelques branches `auth`
+  - reliquat surtout sur `storage.service.ts` et quelques branches `auth`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
@@ -293,8 +293,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `storage.service.spec.ts` étendu sur symlinks, upload inter-device, chemins invalides et erreurs filesystem inattendues
   - `vaultwarden-bridge.service.spec.ts` étendu sur auto-provision, erreurs de provisioning, parsing CSV, réponses Vaultwarden et helpers privés stables
   - `monitoring.service.spec.ts` étendu sur fallbacks système, sessions, `df`, absence de disques et helpers numériques
+  - `files.service.spec.ts` étendu sur erreurs ZIP, upload inter-device, flux read stream, suppression/déplacement de dossiers et garde-fous de chemins
 - reste à faire:
-  - `files.service.ts` reste à `88.52%` statements et `92.75%` lines
+  - `files.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` lines
   - `storage.service.ts` reste à `88.64%` statements malgré `93.39%` lines
   - quelques branches secondaires sur `auth`
 
