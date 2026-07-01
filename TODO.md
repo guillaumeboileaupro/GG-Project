@@ -7,17 +7,18 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `88.1%`
-  - Branches: `75.48%`
-  - Functions: `85.93%`
-  - Lines: `89.57%`
+  - Statements: `92.94%`
+  - Branches: `78.66%`
+  - Functions: `95.6%`
+  - Lines: `94.56%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
-    - `core/api` monté à `45.62%` statements, `40.64%` branches, `47.75%` functions et `46.28%` lines
-    - `api.service.ts` monté à `42.75%` statements, `40.25%` branches, `44.87%` functions et `43.29%` lines
+    - `core/api` monté à `95.92%` statements, `79.35%` branches, `97.23%` functions et `96.06%` lines
+    - `api.service.ts` monté à `96.26%` statements, `79.22%` branches, `98.29%` functions et `96.45%` lines
+    - `endpoints.ts` monté à `92.72%` statements, `100%` branches, `92.59%` functions et `92.72%` lines
     - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
     - `sidebar.component.ts` couvert à `100%` statements/functions/lines et `95.65%` branches
@@ -57,6 +58,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/photos/photos.component.ts` monté à `98.84%` statements, `97.3%` branches, `99.15%` functions et `99.52%` lines
     - jalon 2 front atteint sur statements et lines
     - jalon 3 front atteint sur statements et lines
+    - jalon 4 front atteint sur functions
 - `personal-cloud-api`
   - Statements: `88.28%`
   - Branches: `72.06%`
@@ -370,8 +372,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur rechargement après scan, viewer RAW avec succès/fallback, erreur générique d'édition metadata, garde de décodage blob et nettoyage de timer thumbnail
   - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
   - `api.service.spec.ts` étendu sur contrats HTTP auth, contacts, files/storage, drive, photos, raw, albums, shares et welcome
+  - `api.service.spec.ts` étendu sur contrats HTTP monitoring, weather, vault, calendar, mail, CV et admin
 - reste à faire:
-  - poursuivre `core/api` avec un sous-lot sur `mail`, `cv`, `admin`, `monitoring`, `weather` et les fonctions restantes de `endpoints.ts`
+  - solder les branches restantes de `api.service.ts`
+  - compléter `endpoints.ts` pour le faire passer au-dessus de `95%` statements/functions/lines
 
 ### Lot 5 - API modules restants
 
@@ -440,12 +444,15 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochain lot recommandé
 
 - priorité immédiate:
-  - conserver l'élan sur le front tout en traitant les branches restantes à fort rendement
+  - conserver l'élan sur le front tout en traitant les derniers reliquats à fort rendement
 - cible:
-  - reliquats front à fort rendement, notamment derniers petits reliquats `settings` et branches globales encore basses
+  - `personal-cloud-front/src/app/core/api/endpoints.ts`
+  - branches restantes de `personal-cloud-front/src/app/core/api/api.service.ts`
+  - branches globales front encore basses
   - `personal-cloud-api/src/auth/auth.service.ts` seulement si on veut solder les dernières branches du lot 2
 - objectif:
-  - pousser le front au-dessus du jalon 3 sur branches/functions
+  - pousser le front au-dessus de `95%` statements/lines
+  - remonter les branches front par petits lots ciblés
   - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
 - validation:
   - `cd personal-cloud-front && npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
