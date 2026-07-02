@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `97.31%`
-  - Branches: `87.73%`
-  - Functions: `98.58%`
-  - Lines: `98.2%`
+  - Statements: `97.43%`
+  - Branches: `88.04%`
+  - Functions: `98.64%`
+  - Lines: `98.29%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -22,9 +22,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
     - `sidebar.component.ts` couvert à `100%` statements/functions/lines et `95.65%` branches
-    - `core/auth` monté à `93.8%` statements, `80.82%` branches, `97.61%` functions et `95.33%` lines
-    - `auth.service.ts` monté à `92.3%` statements, `72.72%` branches, `96%` functions et `93.93%` lines
-    - `auth.interceptor.ts` monté à `91.66%` statements, `83.33%` branches, `100%` functions et `94.44%` lines
+    - `core/auth` monté à `96.66%` statements, `89.04%` branches, `98.8%` functions et `97.4%` lines
+    - `auth.service.ts` monté à `97.11%` statements, `90.9%` branches, `98%` functions et `97.97%` lines
+    - `auth.interceptor.ts` monté à `93.33%` statements, `83.33%` branches, `100%` functions et `94.44%` lines
     - `core/utils` monté à `92.41%` statements, `79.83%` branches, `96.42%` functions et `96.15%` lines
     - `asset.util.ts` monté à `90%` statements, `90.9%` branches, `100%` functions et `100%` lines
     - `date.util.ts` monté à `98.27%` statements, `81.81%` branches, `100%` functions et `100%` lines
@@ -249,6 +249,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - réalisé:
   - `auth.service.spec.ts`
   - `auth.service.spec.ts` étendu sur état initial, init déjà chargée, init concurrente, restauration par refresh et échec complet de restauration
+  - `auth.service.spec.ts` finalisé sur session sans token, refresh sans access token, logout distant en erreur, cookie CSRF invalide/manquant et rôle admin via `role`
   - `token-storage.service.spec.ts`
   - `admin.guard.spec.ts`
   - `auth.guard.spec.ts`
@@ -509,7 +510,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
-  - `personal-cloud-front/src/app/core/auth/auth.service.ts`
+  - `personal-cloud-front/src/app/core/config`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -653,8 +654,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/core/auth/auth.service.ts`
-  - objectif immédiat: solder les derniers statements/lines utiles de `core/auth`, puis documenter les branches défensives restantes
+  - `personal-cloud-front/src/app/core/config`
+  - objectif immédiat: remonter ce dossier core sous-couvert, puis documenter les branches défensives restantes
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-api/src/storage/storage.service.ts`
