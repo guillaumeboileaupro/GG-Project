@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `95.1%`
-  - Branches: `83.53%`
-  - Functions: `97.02%`
-  - Lines: `96.91%`
+  - Statements: `95.63%`
+  - Branches: `84.59%`
+  - Functions: `97.29%`
+  - Lines: `97.1%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -51,8 +51,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `profile-section.component.ts` monté à `98.11%` statements, `96%` branches, `96%` functions et `98.96%` lines
     - `share-panel.component.ts` monté à `92.66%` statements, `78%` branches, `100%` functions et `100%` lines
     - `albums.component.ts` monté à `92.68%` statements, `62.88%` branches, `93.97%` functions et `97.4%` lines
-    - `features/notes` monté à `87.96%` statements, `52.63%` branches, `94.84%` functions et `94.89%` lines
-    - `notes.component.ts` monté à `87.5%` statements, `50.79%` branches, `93.15%` functions et `95.47%` lines
+    - `features/notes` monté à `98.12%` statements, `78.94%` branches, `98.96%` functions et `98.72%` lines
+    - `notes.component.ts` monté à `99.55%` statements, `82.53%` branches, `98.63%` functions et `100%` lines
     - `notes-api.service.ts` monté à `88.88%` statements, `61.53%` branches, `100%` functions et `90.32%` lines
     - `notes-state.service.ts` couvert à `100%`
     - `features/photos/raw-develop` monté à `91.4%` statements, `81.35%` branches, `98.13%` functions et `93.76%` lines
@@ -403,6 +403,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `notes-api.service.spec.ts`
   - `notes-state.service.spec.ts`
   - `notes.component.spec.ts` ajouté sur les flux liste, filtres, brouillons, favoris, archives, corbeille, tags, dossiers, partage et historique
+  - `notes.component.spec.ts` étendu sur sélection par route/liste, erreurs éditeur/création, refresh de note sélectionnée, guards sans note sélectionnée et valeurs vides
   - `raw-develop.service.spec.ts`
   - `raw-develop.util.spec.ts`
   - `raw-develop.component.spec.ts`
@@ -496,8 +497,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - cible:
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches restantes utiles
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
-  - `personal-cloud-front/src/app/features/notes`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
+  - `personal-cloud-front/src/app/features/albums`
+  - `personal-cloud-front/src/app/features/share-panel`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -643,8 +645,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Continuer côté front avec:
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches utiles restantes
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
-  - `personal-cloud-front/src/app/features/notes`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
+  - `personal-cloud-front/src/app/features/albums`
+  - `personal-cloud-front/src/app/features/share-panel`
   - objectif immédiat: maintenir `95%` statements global front, puis documenter ou traiter les branches restantes utiles
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
