@@ -2,9 +2,11 @@
 
 ## Objectif
 
-Renforcer la sécurité et la couverture de tests du projet `personal-cloud-api`, en priorité sur les zones liées à l'authentification, aux autorisations, aux données sensibles et aux services exposant des informations utilisateur.
+Renforcer la sécurité réelle de `GG-Project`, en priorité sur les zones liées à l'authentification, aux autorisations, aux fichiers utilisateur, aux secrets, aux intégrations externes et à l'exposition réseau.
 
 Ce TODO est destiné à être donné à Codex comme feuille de route. Codex doit avancer par petits lots, produire des tests utiles, ne pas modifier l'architecture sans justification, et toujours expliquer les risques couverts.
+
+Le but n'est pas seulement d'augmenter la couverture Jest. Le but est de verrouiller les zones où une régression peut provoquer une fuite de données, une perte de fichiers, un accès non autorisé, une exposition de secret ou une mauvaise exposition réseau.
 
 ---
 
@@ -86,18 +88,625 @@ Commencer par les zones qui peuvent provoquer :
 - une élévation de privilège ;
 - une exposition de secrets ;
 - une erreur serveur exploitable ;
-- une régression sur l'authentification.
+- une régression sur l'authentification ;
+- une lecture, suppression ou modification de fichiers hors périmètre ;
+- une perte de données lors d'un backup / restore.
 
 Ordre recommandé :
 
-1. Sécurité / auth / accès ;
-2. Services sensibles ;
-3. Fonctionnel produit ;
-4. Amélioration globale de la couverture Jest.
+1. Fichiers / stockage / path traversal / isolation utilisateur ;
+2. Secrets / environnement / garde-fous production ;
+3. Authentification / sessions / refresh / cookies / CSRF ;
+4. Autorisations / admin / rôles ;
+5. Services sensibles : vault, mail, Google, public contact ;
+6. Uploads dangereux ;
+7. Exposition réseau : Traefik, ports, Swagger, HTTPS ;
+8. Backup / restore non destructif ;
+9. Amélioration progressive de la couverture Jest.
 
 ---
 
-## Shortlist des 5 fichiers à tester en premier
+## Sécurité applicative complète
+
+Cette section complète le backlog initial orienté tests API. Elle fixe les phases des prochaines sessions de travail.
+
+### Phase 0 — Cartographie de sécurité
+
+Objectif : savoir précisément où sont les risques avant de coder.
+
+Tâches :
+
+- [ ] Lister les routes API exposées.
+- [ ] Lister les controllers publics et privés.
+- [ ] Lister les guards et stratégies auth.
+- [ ] Lister les services qui manipulent des fichiers.
+- [ ] Lister les services qui manipulent des secrets, tokens ou données personnelles.
+- [ ] Lister les fichiers de configuration env / prod / Docker / Traefik.
+- [ ] Identifier les routes admin.
+- [ ] Identifier les routes accessibles sans authentification.
+- [ ] Identifier les services optionnels exposables : Google, Vaultwarden, Mailu, Photo AI, monitoring.
+
+Livrable :
+
+- une liste courte des zones critiques ;
+- les fichiers à tester en premier ;
+- les commandes de validation disponibles.
+
+Critère de sortie :
+
+- la session suivante peut commencer sans chercher quoi tester.
+
+---
+
+### Phase 1 — Fichiers / NAS / path traversal
+
+Objectif : empêcher tout accès hors racine et toute fuite entre utilisateurs.
+
+Risques couverts :
+
+- lecture hors dossier autorisé ;
+- écriture hors dossier autorisé ;
+- suppression hors dossier autorisé ;
+- accès croisé entre utilisateurs ;
+- chemins `../` ;
+- chemins absolus ;
+- noms de fichiers ambigus ;
+- symlinks dangereux si le code les suit.
+
+Tâches :
+
+- [ ] Lire les services fichiers / storage / drive / shares.
+- [ ] Identifier la fonction qui résout les chemins disque.
+- [ ] Ajouter tests sur refus de `../`.
+- [ ] Ajouter tests sur refus de chemin absolu.
+- [ ] Ajouter tests sur tentative de sortir de la racine utilisateur.
+- [ ] Ajouter tests sur isolation entre deux utilisateurs.
+- [ ] Ajouter tests sur download hors périmètre.
+- [ ] Ajouter tests sur rename / move hors périmètre.
+- [ ] Ajouter tests sur suppression hors périmètre.
+- [ ] Documenter la règle de résolution de chemin.
+
+Fichiers probables :
+
+```text
+personal-cloud-api/src/files/*
+personal-cloud-api/src/storage/*
+personal-cloud-api/src/drive/*
+personal-cloud-api/src/shares/*
+```
+
+Validation :
+
+```bash
+cd personal-cloud-api
+npm test -- --runInBand
+```
+
+Critère de sortie :
+
+- les opérations fichier critiques rejettent `../`, chemins absolus et accès croisés ;
+- la suite complète passe.
+
+---
+
+### Phase 2 — Secrets / env / garde-fous production
+
+Objectif : empêcher une configuration faible ou dangereuse en production.
+
+Risques couverts :
+
+- secrets faibles ;
+- secrets manquants ;
+- tokens ou clés dans le dépôt ;
+- confusion local / prod ;
+- `FORCE_HTTPS` absent en production ;
+- Swagger exposé en production ;
+- CORS trop permissif.
+
+Tâches :
+
+- [ ] Lire la config API.
+- [ ] Lire les scripts `env-audit` / `security-audit` s'ils existent.
+- [ ] Vérifier que les secrets critiques sont obligatoires en prod.
+- [ ] Vérifier que les secrets critiques ont une longueur minimale.
+- [ ] Vérifier que `FORCE_HTTPS=true` est obligatoire en prod.
+- [ ] Vérifier que Swagger n'est pas exposé en prod par défaut.
+- [ ] Vérifier que CORS est strict en prod.
+- [ ] Ajouter tests ou checks de config prod faible.
+- [ ] Scanner le repo pour `.env`, tokens, clés privées, secrets Google, JWT, refresh tokens.
+
+Fichiers probables :
+
+```text
+personal-cloud-api/src/config*
+personal-cloud-api/src/main.ts
+personal-cloud-api/.env.example
+scripts/**
+Makefile
+```
+
+Validation :
+
+```bash
+make env-audit
+make security-audit
+cd personal-cloud-api && npm test -- --runInBand
+```
+
+Critère de sortie :
+
+- une config prod faible échoue explicitement ;
+- aucun secret réel n'est présent dans le dépôt ;
+- les audits donnent des messages actionnables.
+
+---
+
+### Phase 3 — Auth / refresh / cookies / CSRF
+
+Objectif : verrouiller l'authentification et les sessions.
+
+Risques couverts :
+
+- refresh token réutilisable après logout ;
+- session trop longue ;
+- cookie non `httpOnly` ;
+- cookie non `secure` en prod ;
+- CSRF si cookies utilisés ;
+- accès avec token expiré ;
+- erreur auth qui fuit trop d'information.
+
+Tâches :
+
+- [ ] Lire auth service / controller / guards / strategies.
+- [ ] Vérifier login / register / refresh / logout.
+- [ ] Tester token expiré.
+- [ ] Tester refresh invalide.
+- [ ] Tester logout puis refresh.
+- [ ] Tester utilisateur supprimé ou désactivé si applicable.
+- [ ] Tester cookie flags si l'API utilise des cookies.
+- [ ] Tester CSRF si la protection existe.
+- [ ] Vérifier que les erreurs auth ne donnent pas d'information excessive.
+
+Fichiers probables :
+
+```text
+personal-cloud-api/src/auth/*
+personal-cloud-api/src/common/*guard*
+personal-cloud-api/src/common/*strategy*
+personal-cloud-front/src/app/core/auth/*
+```
+
+Validation :
+
+```bash
+cd personal-cloud-api
+npm test -- --runInBand
+```
+
+Critère de sortie :
+
+- login / refresh / logout ont des tests sécurité ;
+- les cas invalides sont couverts ;
+- la suite complète passe.
+
+---
+
+### Phase 4 — Autorisations / admin / rôles
+
+Objectif : empêcher l'élévation de privilège et l'accès admin non autorisé.
+
+Risques couverts :
+
+- route admin accessible sans auth ;
+- route admin accessible à un utilisateur normal ;
+- action destructive accessible sans rôle admin ;
+- auto-promotion utilisateur ;
+- modification de rôle non contrôlée ;
+- fuite d'informations admin.
+
+Tâches :
+
+- [ ] Lire `admin.controller.ts`.
+- [ ] Lire les guards admin.
+- [ ] Tester non authentifié refusé.
+- [ ] Tester authentifié non admin refusé.
+- [ ] Tester admin autorisé.
+- [ ] Vérifier les actions destructrices.
+- [ ] Vérifier les réponses en cas d'erreur service.
+- [ ] Vérifier que les routes admin ne renvoient pas de secrets.
+
+Fichiers probables :
+
+```text
+personal-cloud-api/src/admin/*
+personal-cloud-api/src/users/*
+personal-cloud-api/src/auth/*guard*
+```
+
+Validation :
+
+```bash
+cd personal-cloud-api
+npm test -- --runInBand
+```
+
+---
+
+### Phase 5 — Services sensibles : Vault / Google / Mail / Public contact
+
+Objectif : empêcher la fuite de secrets, tokens et données personnelles.
+
+Risques couverts :
+
+- token Google dans une erreur ;
+- contenu email dans un log ;
+- secret vault dans une erreur ;
+- accès vault croisé entre utilisateurs ;
+- appel réseau réel dans un test ;
+- dépendance externe indisponible qui casse l'API ;
+- public contact utilisé comme canal d'abus.
+
+Tâches :
+
+- [ ] Tester `vault.service.ts`.
+- [ ] Tester `vaultwarden-bridge.service.ts`.
+- [ ] Tester `mail/google.service.ts`.
+- [ ] Tester `public-contact.service.ts`.
+- [ ] Vérifier absence de token / secret / payload sensible dans erreurs et logs.
+- [ ] Mock complet des dépendances externes.
+- [ ] Tester timeouts / réponses invalides si mockable.
+- [ ] Tester accès croisés entre utilisateurs.
+
+Validation :
+
+```bash
+cd personal-cloud-api
+npm test -- --runInBand
+```
+
+---
+
+### Phase 6 — Uploads dangereux
+
+Objectif : éviter l'écriture dangereuse ou l'abus de stockage.
+
+Risques couverts :
+
+- upload trop gros ;
+- double extension ;
+- MIME inattendu ;
+- nom de fichier dangereux ;
+- fichier vide ;
+- archive piégée ;
+- écriture hors dossier ;
+- exécution indirecte d'un fichier uploadé.
+
+Tâches :
+
+- [ ] Lire upload controller / service.
+- [ ] Identifier limite de taille.
+- [ ] Identifier validation MIME si présente.
+- [ ] Tester nom de fichier avec `../`.
+- [ ] Tester nom de fichier absolu.
+- [ ] Tester double extension.
+- [ ] Tester fichier vide.
+- [ ] Tester fichier au-dessus de la limite si possible.
+- [ ] Vérifier que l'upload ne contourne pas l'isolation utilisateur.
+
+Validation :
+
+```bash
+cd personal-cloud-api
+npm test -- --runInBand
+```
+
+---
+
+### Phase 7 — Exposition réseau / Traefik / prod
+
+Objectif : empêcher une exposition publique accidentelle.
+
+Risques couverts :
+
+- dashboard Traefik public ;
+- Swagger public en prod ;
+- ports inutiles exposés ;
+- services optionnels exposés par défaut ;
+- `photo-ai`, Vaultwarden ou Mailu bloquants ou exposés sans activation explicite ;
+- CORS trop large ;
+- absence de HTTPS forcé.
+
+Tâches :
+
+- [ ] Lire les fichiers Compose.
+- [ ] Lire la config Traefik.
+- [ ] Lister les ports exposés.
+- [ ] Vérifier que le core démarre sans modules optionnels.
+- [ ] Vérifier que les modules optionnels sont activables explicitement.
+- [ ] Vérifier dashboard Traefik non public sans protection.
+- [ ] Vérifier Swagger désactivé en prod.
+- [ ] Vérifier `FORCE_HTTPS=true` en prod.
+
+Fichiers probables :
+
+```text
+personal-cloud-infra/**
+docker-compose*.yml
+traefik/**
+Makefile
+scripts/docker/**
+```
+
+Validation :
+
+```bash
+make doctor
+make security-audit
+make env-audit
+```
+
+---
+
+### Phase 8 — Backup / restore non destructif
+
+Objectif : protéger les données avant toute opération de maintenance.
+
+Risques couverts :
+
+- restauration destructive ;
+- perte Mongo ;
+- perte fichiers ;
+- backup incomplet ;
+- volume écrasé ;
+- restauration non testée.
+
+Tâches :
+
+- [ ] Documenter ce qui est sauvegardé.
+- [ ] Documenter ce qui n'est pas sauvegardé.
+- [ ] Tester sauvegarde Mongo.
+- [ ] Tester sauvegarde fichiers.
+- [ ] Tester sauvegarde Vaultwarden si module activé.
+- [ ] Tester restauration dans un volume séparé.
+- [ ] Interdire toute restauration destructive sans confirmation explicite.
+- [ ] Ajouter une commande `backup-restore-test` si absente.
+
+Validation :
+
+```bash
+make backup-create
+make backup-restore-test
+```
+
+Critère de sortie :
+
+- une restauration peut être testée sans écraser les données existantes.
+
+---
+
+## Sessions de travail préparées
+
+### Session 1 — Cartographie + fichiers/path traversal
+
+Objectif : cartographier les services fichiers et commencer par le risque le plus important pour un cloud personnel.
+
+Tâches Codex :
+
+1. Lire `AGENT.md`, ce fichier, puis les services `files`, `storage`, `drive` et `shares`.
+2. Identifier où les chemins sont résolus.
+3. Lister les risques exacts : `../`, chemin absolu, accès croisé utilisateur, suppression hors racine.
+4. Ajouter les premiers tests sur la fonction ou le service le plus central.
+5. Lancer la suite API complète.
+
+Prompt direct :
+
+```text
+Tu travailles sur GG-Project, dans personal-cloud-api.
+Lis AGENT.md puis TODO_SECURITE_GG_PROJECT.md.
+
+Session 1 : sécurité fichiers / path traversal.
+
+Objectif : empêcher toute lecture, écriture, suppression ou déplacement hors racine utilisateur.
+
+Commence par lire les services files/storage/drive/shares et identifie le point central de résolution de chemin.
+Avant de coder, réponds avec :
+1. les fichiers lus ;
+2. la fonction ou classe qui résout les chemins ;
+3. les risques sécurité ;
+4. les tests que tu vas ajouter ;
+5. les fichiers que tu vas modifier.
+
+Tests attendus :
+- refus de ../ ;
+- refus de chemin absolu ;
+- refus d'accès croisé entre utilisateurs ;
+- refus de move/rename hors racine ;
+- refus de delete hors racine si le service le permet.
+
+Ne fais aucun reset, aucune suppression de données, aucun appel réseau réel.
+Lance ensuite : cd personal-cloud-api && npm test -- --runInBand.
+```
+
+Critère de sortie : suite API complète verte et tests sécurité ajoutés sur un flux fichier central.
+
+---
+
+### Session 2 — Secrets / env / prod guard
+
+Objectif : empêcher une configuration dangereuse en production.
+
+Prompt direct :
+
+```text
+Tu travailles sur GG-Project.
+Session 2 : secrets / env / garde-fous production.
+
+Lis la config API, les scripts env-audit/security-audit, Makefile et les fichiers .env.example.
+Objectif : vérifier qu'une configuration prod faible échoue explicitement.
+
+À couvrir :
+- secrets JWT/session/refresh absents ou trop courts ;
+- FORCE_HTTPS obligatoire en prod ;
+- Swagger désactivé en prod ;
+- CORS strict en prod ;
+- absence de secrets réels dans les fichiers suivis.
+
+Avant de coder, donne les risques, les fichiers ciblés et les tests/checks prévus.
+Après modification, lance les tests pertinents et indique ce qui n'a pas pu être validé.
+```
+
+---
+
+### Session 3 — Auth / refresh / logout / CSRF
+
+Objectif : verrouiller les flux auth.
+
+Prompt direct :
+
+```text
+Tu travailles dans personal-cloud-api.
+Session 3 : auth / refresh / logout / cookies / CSRF.
+
+Lis auth.service, auth.controller, guards et stratégies.
+Ajoute ou complète les tests pour :
+- login nominal ;
+- token expiré ;
+- refresh invalide ;
+- logout puis tentative de refresh ;
+- utilisateur non trouvé ;
+- cookie flags si cookies utilisés ;
+- CSRF si protection présente.
+
+Ne change pas l'architecture sauf nécessité claire.
+Lance npm test -- --runInBand.
+```
+
+---
+
+### Session 4 — Admin / rôles / permissions
+
+Objectif : empêcher l'accès admin non autorisé.
+
+Prompt direct :
+
+```text
+Tu travailles dans personal-cloud-api.
+Session 4 : admin / rôles / permissions.
+
+Lis admin.controller, users.service et les guards de rôle.
+Ajoute des tests pour :
+- utilisateur non authentifié refusé ;
+- utilisateur non admin refusé ;
+- admin autorisé ;
+- action destructive protégée ;
+- absence de fuite de secrets dans les réponses d'erreur.
+
+Lance la suite API complète.
+```
+
+---
+
+### Session 5 — Vault / Google / Mail / logs sensibles
+
+Objectif : empêcher la fuite de secrets et tokens.
+
+Prompt direct :
+
+```text
+Tu travailles dans personal-cloud-api.
+Session 5 : services sensibles Vault / Google / Mail.
+
+Lis vault.service, vaultwarden-bridge.service, mail/google.service et public-contact.service.
+Ajoute ou complète les tests pour :
+- token absent/invalide ;
+- erreur API externe mockée ;
+- aucune fuite de token dans les erreurs ;
+- aucun contenu email sensible dans les logs ;
+- accès vault limité à l'utilisateur ;
+- dépendance externe indisponible.
+
+Aucun appel réseau réel. Mocks obligatoires. Suite complète obligatoire.
+```
+
+---
+
+### Session 6 — Uploads dangereux
+
+Objectif : limiter les risques d'abus et d'écriture dangereuse.
+
+Prompt direct :
+
+```text
+Tu travailles dans personal-cloud-api.
+Session 6 : upload sécurisé.
+
+Lis les controllers/services d'upload.
+Ajoute des tests pour :
+- nom avec ../ ;
+- chemin absolu ;
+- double extension ;
+- fichier vide ;
+- dépassement de taille si le code le permet ;
+- MIME interdit si restriction présente ;
+- isolation utilisateur.
+
+Ne change pas la politique produit sans validation ; teste d'abord le comportement existant.
+```
+
+---
+
+### Session 7 — Traefik / exposition réseau / modules optionnels
+
+Objectif : éviter l'exposition accidentelle en prod.
+
+Prompt direct :
+
+```text
+Tu travailles sur l'infra GG-Project.
+Session 7 : exposition réseau / Traefik / modules optionnels.
+
+Lis docker-compose, personal-cloud-infra, traefik et Makefile.
+Vérifie :
+- ports exposés ;
+- Swagger non public en prod ;
+- dashboard Traefik non public sans protection ;
+- modules optionnels non lancés par défaut ;
+- core lançable sans Vaultwarden/Mailu/Google/Photo-AI ;
+- FORCE_HTTPS en prod.
+
+Ne lance pas de commande destructive. Propose les changements minimaux.
+```
+
+---
+
+### Session 8 — Backup / restore testable
+
+Objectif : empêcher la perte de données.
+
+Prompt direct :
+
+```text
+Tu travailles sur GG-Project.
+Session 8 : backup / restore non destructif.
+
+Lis les scripts backup/restore, Makefile et docs.
+Objectif : documenter et tester une restauration dans un volume séparé, jamais sur les données existantes.
+
+À vérifier :
+- Mongo sauvegardé ;
+- fichiers utilisateur sauvegardés ;
+- Vaultwarden sauvegardé si activé ;
+- restauration test dans volume séparé ;
+- confirmation explicite avant toute action destructive.
+
+Interdit : reset DB, suppression volume, prune destructif, restauration écrasante sans accord.
+```
+
+---
+
+## Shortlist historique des 5 fichiers à tester en premier
+
+Cette shortlist reste utile, mais elle passe après la phase fichiers/path traversal si le service fichier central n'est pas encore verrouillé.
 
 ### 1. `security.middleware.ts`
 
@@ -105,9 +714,7 @@ Ordre recommandé :
 /home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts
 ```
 
-Priorité maximale.
-
-Objectif : vérifier que les protections de base HTTP et sécurité applicative sont bien présentes et ne régressent pas.
+Priorité maximale pour les headers et protections HTTP.
 
 Tests attendus :
 
@@ -118,13 +725,7 @@ Tests attendus :
 - ne loggue pas de données sensibles ;
 - ne dépend pas d'un état global fragile.
 
----
-
 ### 2. `users.service.ts`
-
-```text
-/home/gboileau/GG-Project/personal-cloud-api/src/users/users.service.ts
-```
 
 Objectif : protéger la gestion des utilisateurs.
 
@@ -138,13 +739,7 @@ Tests attendus :
 - erreurs repository / base de données correctement gérées ;
 - comportement clair si doublon utilisateur.
 
----
-
 ### 3. `admin.controller.ts`
-
-```text
-/home/gboileau/GG-Project/personal-cloud-api/src/admin/admin.controller.ts
-```
 
 Objectif : vérifier que les actions admin ne sont pas exposées à des utilisateurs non autorisés.
 
@@ -157,13 +752,7 @@ Tests attendus :
 - pas d'action destructive accessible sans rôle admin ;
 - réponse propre en cas d'erreur de service.
 
----
-
 ### 4. `vault.service.ts`
-
-```text
-/home/gboileau/GG-Project/personal-cloud-api/src/vault/vault.service.ts
-```
 
 Objectif : sécuriser le service le plus sensible côté secrets / coffre.
 
@@ -177,13 +766,7 @@ Tests attendus :
 - comportement propre si dépendance externe indisponible ;
 - cas vide / null / identifiant invalide.
 
----
-
 ### 5. `mail/google.service.ts`
-
-```text
-/home/gboileau/GG-Project/personal-cloud-api/src/mail/google.service.ts
-```
 
 Objectif : sécuriser l'intégration Google / mail, qui peut exposer tokens, emails et données personnelles.
 
@@ -249,7 +832,11 @@ Codex doit respecter ces règles :
 - éviter les tests dépendants de l'ordre d'exécution ;
 - éviter les appels réseau réels ;
 - éviter les accès réels à des services externes ;
-- conserver des tests lisibles et maintenables.
+- conserver des tests lisibles et maintenables ;
+- ne pas faire de reset DB ;
+- ne pas supprimer de volume ;
+- ne pas lancer de commande destructive ;
+- ne pas modifier l'exposition réseau sans justification.
 
 ### Après modification
 
@@ -266,31 +853,60 @@ Codex doit fournir :
 
 ## Commandes de validation
 
-Commande minimum à lancer après chaque ajout de tests :
+Commande minimum à lancer après chaque ajout de tests API :
 
 ```bash
+cd personal-cloud-api
 npm test -- --runInBand
 ```
 
 Si un seul fichier de test est ajouté, lancer aussi un test ciblé quand possible, par exemple :
 
 ```bash
+cd personal-cloud-api
 npm test -- security.middleware.spec.ts --runInBand
 ```
 
 ou :
 
 ```bash
+cd personal-cloud-api
 npm test -- users.service.spec.ts --runInBand
 ```
 
-Ne pas considérer le travail comme terminé si la suite complète ne passe pas.
+Pour les audits repo / infra :
+
+```bash
+make doctor
+make env-audit
+make security-audit
+```
+
+Pour backup / restore :
+
+```bash
+make backup-create
+make backup-restore-test
+```
+
+Ne pas considérer le travail comme terminé si la suite complète pertinente ne passe pas.
 
 ---
 
 ## TODO détaillé pour Codex
 
-### Bloc 1 — Sécurité / auth / accès
+### Bloc 1 — Fichiers / path traversal / isolation utilisateur
+
+- [ ] Identifier le service central de résolution de chemin.
+- [ ] Ajouter des tests sur refus de `../`.
+- [ ] Ajouter des tests sur refus de chemins absolus.
+- [ ] Ajouter des tests sur refus de sortie de racine utilisateur.
+- [ ] Ajouter des tests sur accès croisé entre utilisateurs.
+- [ ] Ajouter des tests sur rename / move hors périmètre.
+- [ ] Ajouter des tests sur delete hors périmètre.
+- [ ] Ajouter des tests sur download hors périmètre.
+
+### Bloc 2 — Sécurité / auth / accès
 
 - [ ] Ajouter ou compléter les tests de `src/common/security.middleware.ts`.
 - [ ] Identifier les guards / strategies auth non testés.
@@ -299,7 +915,7 @@ Ne pas considérer le travail comme terminé si la suite complète ne passe pas.
 - [ ] Ajouter ou compléter les tests de `src/admin/admin.controller.ts`.
 - [ ] Vérifier que les tests couvrent utilisateur non connecté, utilisateur non autorisé et utilisateur autorisé.
 
-### Bloc 2 — Services sensibles
+### Bloc 3 — Services sensibles
 
 - [ ] Ajouter ou compléter les tests de `src/vault/vault.service.ts`.
 - [ ] Ajouter ou compléter les tests de `src/vault/vaultwarden-bridge.service.ts`.
@@ -307,78 +923,42 @@ Ne pas considérer le travail comme terminé si la suite complète ne passe pas.
 - [ ] Ajouter ou compléter les tests de `src/public-contact/public-contact.service.ts`.
 - [ ] Vérifier qu'aucun secret, token ou contenu sensible ne peut apparaître dans les erreurs ou les logs.
 
-### Bloc 3 — Fonctionnel produit
+### Bloc 4 — Uploads dangereux
 
-- [ ] Ajouter ou compléter les tests de `src/notes/notes.service.ts`.
-- [ ] Ajouter ou compléter les tests de `src/photos/photos.service.ts`.
-- [ ] Ajouter ou compléter les tests de `src/drive/drive.service.ts`.
-- [ ] Ajouter ou compléter les tests de `src/shares/shares.service.ts`.
-- [ ] Vérifier les accès croisés entre utilisateurs.
+- [ ] Identifier les contrôleurs / services d'upload.
+- [ ] Tester noms dangereux.
+- [ ] Tester chemins dangereux.
+- [ ] Tester taille maximale.
+- [ ] Tester MIME si restriction présente.
+- [ ] Tester isolation utilisateur.
 
-### Bloc 4 — Couverture globale
+### Bloc 5 — Exposition réseau / prod
+
+- [ ] Vérifier `FORCE_HTTPS=true` en prod.
+- [ ] Vérifier Swagger non exposé en prod.
+- [ ] Vérifier CORS stricte en prod.
+- [ ] Vérifier rate-limit.
+- [ ] Vérifier Traefik dashboard non public.
+- [ ] Vérifier ports exposés.
+- [ ] Vérifier modules optionnels non lancés par défaut.
+
+### Bloc 6 — Backup / restore
+
+- [ ] Documenter ce qui est sauvegardé.
+- [ ] Documenter ce qui n'est pas sauvegardé.
+- [ ] Tester sauvegarde Mongo.
+- [ ] Tester sauvegarde fichiers.
+- [ ] Tester sauvegarde Vaultwarden si module activé.
+- [ ] Tester restauration dans un volume séparé.
+- [ ] Interdire toute restauration destructive sans confirmation explicite.
+
+### Bloc 7 — Couverture globale
 
 - [ ] Étudier l'ajout de `collectCoverageFrom` dans `jest.config.js`.
 - [ ] Ne pas l'ajouter brutalement si cela rend le rapport inutilisable immédiatement.
 - [ ] Proposer une configuration progressive.
 - [ ] Identifier les fichiers critiques toujours à zéro couverture.
 - [ ] Créer une liste priorisée des prochains fichiers à tester.
-
----
-
-## Instruction directe à donner à Codex
-
-```text
-Tu travailles sur GG-project, dans le backend personal-cloud-api.
-
-Objectif immédiat : améliorer les tests de sécurité sans casser la suite existante.
-
-Contexte :
-- Il n'y a pas de TODO/FIXME utile dans les tests.
-- Il n'y a pas de tests désactivés.
-- La suite actuelle passe : 15 suites, 85 tests, avec `npm test -- --runInBand`.
-- Le fichier `src/common/current-user.decorator.spec.ts` est déjà couvert et vert.
-- Le vrai backlog est dans les fichiers importants sans `*.spec.ts` adjacent.
-- Environ 110 fichiers importants existent, seulement 10 ont un spec adjacent.
-- Les domaines les moins couverts sont `mail`, `notes`, `settings`, `common`, `admin`, `photos`.
-- `jest.config.js` n'a pas encore de `collectCoverageFrom`, donc la couverture actuelle ne reflète pas toute la surface réelle.
-
-Ordre de priorité :
-1. `src/common/security.middleware.ts`
-2. `src/users/users.service.ts`
-3. `src/admin/admin.controller.ts`
-4. `src/vault/vault.service.ts`
-5. `src/mail/google.service.ts`
-
-Règles :
-- Commence par lire le fichier ciblé et les tests similaires existants.
-- N'ajoute pas de `skip`, pas de `todo`, pas de test vide.
-- Ne supprime aucun test existant.
-- Ne fais aucun appel réseau réel.
-- Mocke les dépendances externes.
-- Couvre le happy path, les cas limites et les cas sécurité.
-- Vérifie les accès non authentifiés, non autorisés et autorisés quand c'est pertinent.
-- Vérifie qu'aucun secret, token ou payload sensible n'est exposé dans les erreurs ou les logs quand c'est pertinent.
-- Ne modifie pas l'architecture applicative sauf si c'est strictement nécessaire pour tester correctement.
-
-Première tâche :
-Ajoute un fichier de test pour `src/common/security.middleware.ts` ou complète le test existant s'il existe.
-
-Avant de coder, réponds avec :
-1. les risques sécurité du fichier ;
-2. les cas de test que tu vas créer ;
-3. les mocks nécessaires ;
-4. les fichiers que tu vas modifier.
-
-Après avoir codé, lance :
-
-`npm test -- --runInBand`
-
-Puis donne :
-1. le résumé des changements ;
-2. la liste des tests ajoutés ;
-3. le résultat exact de la commande ;
-4. les risques restants.
-```
 
 ---
 
@@ -393,7 +973,9 @@ Un bloc est considéré comme terminé seulement si :
 - les mocks sont propres ;
 - aucune donnée sensible n'est logguée dans les tests ;
 - aucune dépendance externe réelle n'est appelée ;
-- la suite complète passe avec `npm test -- --runInBand`.
+- aucun secret réel n'est ajouté ;
+- aucun changement destructif n'est introduit ;
+- la suite complète pertinente passe.
 
 ---
 
@@ -401,4 +983,4 @@ Un bloc est considéré comme terminé seulement si :
 
 Le but n'est pas de gonfler artificiellement la couverture.
 
-Le but est de verrouiller les zones où une régression peut avoir un impact réel : auth, accès, données personnelles, secrets, intégrations externes, coffre, mail, partage et stockage.
+Le but est de sécuriser l'application complète : fichiers, auth, accès, données personnelles, secrets, intégrations externes, coffre, mail, partage, stockage, exposition réseau et sauvegarde.
