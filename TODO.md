@@ -7,17 +7,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `96.63%`
-  - Branches: `86.77%`
-  - Functions: `97.76%`
-  - Lines: `97.54%`
+  - Statements: `96.92%`
+  - Branches: `86.99%`
+  - Functions: `98.03%`
+  - Lines: `97.83%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
-    - `core/api` monté à `96.74%` statements, `79.35%` branches, `98.61%` functions et `96.94%` lines
-    - `api.service.ts` monté à `96.26%` statements, `79.22%` branches, `98.29%` functions et `96.45%` lines
+    - `core/api` monté à `99.79%` statements, `81.93%` branches, `100%` functions et `99.78%` lines
+    - `api.service.ts` monté à `99.76%` statements, `81.81%` branches, `100%` functions et `99.74%` lines
     - `endpoints.ts` couvert à `100%`
     - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
@@ -419,9 +419,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` étendu sur listes API sans `items`, query par `id`, callbacks map, fallbacks move, décodage `createImageBitmap`/`Image`, erreurs média async et nettoyage `ngOnDestroy`
   - `api.service.spec.ts` étendu sur contrats HTTP auth, contacts, files/storage, drive, photos, raw, albums, shares et welcome
   - `api.service.spec.ts` étendu sur contrats HTTP monitoring, weather, vault, calendar, mail, CV et admin
+  - `api.service.spec.ts` étendu sur proxy Angular sans `apiUrl`, upload drive, upload photos et téléchargement photo
   - `endpoints.spec.ts` étendu sur tous les builders de routes paramétrés restants
 - reste à faire:
-  - solder les branches restantes de `api.service.ts`
+  - documenter ou traiter les branches techniques restantes de `api.service.ts` seulement si elles correspondent à un risque réel
 
 ### Lot 5 - API modules restants
 
@@ -503,7 +504,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
-  - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches restantes utiles
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
@@ -648,7 +648,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches utiles restantes
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
   - objectif immédiat: maintenir `95%` statements global front, puis documenter ou traiter les branches restantes utiles
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
