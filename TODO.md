@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `95.78%`
-  - Branches: `85.01%`
-  - Functions: `97.29%`
-  - Lines: `97.1%`
+  - Statements: `96.33%`
+  - Branches: `86.23%`
+  - Functions: `97.63%`
+  - Lines: `97.3%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -50,7 +50,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `privacy-section.component.ts` couvert à `100%`
     - `profile-section.component.ts` monté à `98.11%` statements, `96%` branches, `96%` functions et `98.96%` lines
     - `share-panel.component.ts` monté à `100%` statements, `94%` branches, `100%` functions et `100%` lines
-    - `albums.component.ts` monté à `92.68%` statements, `62.88%` branches, `93.97%` functions et `97.4%` lines
+    - `features/albums` monté à `100%` statements, `86.59%` branches, `100%` functions et `100%` lines
+    - `albums.component.ts` couvert à `100%` statements/functions/lines et `86.59%` branches
     - `features/notes` monté à `98.12%` statements, `78.94%` branches, `98.96%` functions et `98.72%` lines
     - `notes.component.ts` monté à `99.55%` statements, `82.53%` branches, `98.63%` functions et `100%` lines
     - `notes-api.service.ts` monté à `88.88%` statements, `61.53%` branches, `100%` functions et `90.32%` lines
@@ -401,6 +402,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `share-panel.component.spec.ts`
   - `share-panel.component.spec.ts` étendu sur les guards sans cible/partage et liens absents
   - `albums.component.spec.ts` étendu sur les flux liste, détail, panneaux, médias, partage et IA
+  - `albums.component.spec.ts` finalisé sur initialisation, erreurs de détail, guards sans album actif, toggles UI, URLs candidates, viewer vide et drag/swipe IA
   - `notes-api.service.spec.ts`
   - `notes-state.service.spec.ts`
   - `notes.component.spec.ts` ajouté sur les flux liste, filtres, brouillons, favoris, archives, corbeille, tags, dossiers, partage et historique
@@ -477,6 +479,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` ajouté et étendu sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW, fallback legacy, édition metadata, fallback de décodage blob, nettoyage de timer thumbnail, callbacks map et nettoyage `ngOnDestroy`
   - `raw-develop.component.spec.ts` étendu sur export PNG, suppression du dernier preset, fallback thumbnail, remplacement d'URL preview et rendu local sans overlay
   - `settings.service.spec.ts` étendu sur les defaults et les fallbacks storage/document, sans forcer `resetApp` car `window.location.reload` n'est pas espionnable proprement sous Karma/Chrome
+  - `albums.component.spec.ts` finalisé sur les branches de garde, toggles, viewer vide, URLs candidates et drag/swipe IA
 - reste à faire:
   - poursuivre les composants lourds restants et les reliquats de branches front après le premier passage `features/photos`
 
@@ -499,7 +502,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches restantes utiles
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
-  - `personal-cloud-front/src/app/features/albums`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -646,7 +648,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches utiles restantes
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
-  - `personal-cloud-front/src/app/features/albums`
   - objectif immédiat: maintenir `95%` statements global front, puis documenter ou traiter les branches restantes utiles
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
