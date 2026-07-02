@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `97.98%`
-  - Branches: `89.61%`
-  - Functions: `98.98%`
-  - Lines: `98.7%`
+  - Statements: `98%`
+  - Branches: `89.87%`
+  - Functions: `99.12%`
+  - Lines: `98.73%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -37,7 +37,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `menu.component.ts` monté à `98.18%` statements, `94.11%` branches, `100%` functions et `100%` lines
     - `dialog-container.component.ts` couvert à `100%`
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
-    - `core/media` monté à `96.36%` statements et `98.07%` lines
+    - `core/media` et `global-audio-player.service.ts` couverts à `100%`
     - `features/auth` monté à `97.26%` statements, `80%` branches, `100%` functions et `97.95%` lines
     - `login.component.ts` monté à `98.92%` statements, `94.28%` branches, `100%` functions et `98.92%` lines
     - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
@@ -200,6 +200,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 1 - Front core`: bien avancé
   - `core/utils` est repassé au-dessus de `95%` statements/functions/lines avec `filename.util.ts`, `i18n.service.ts` et `user-name.util.ts` couverts à `100%`
   - `core/ui` est repassé au-dessus de `95%` statements/functions/lines avec `breadcrumbs.component.ts` couvert à `100%`
+  - `core/media` est couvert à `100%`
 - `Lot 2 - API auth + files + storage`: terminé sur statements/functions/lines
   - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
@@ -523,7 +524,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
-  - `personal-cloud-front/src/app/core/media`
+  - `personal-cloud-front/src/app/features/photos/raw-develop`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -667,8 +668,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/core/media`
-  - objectif immédiat: vérifier les derniers écarts front core hors `auth/api/config/utils/ui`
+  - `personal-cloud-front/src/app/features/photos/raw-develop`
+  - objectif immédiat: remonter ce dossier au-dessus de `95%` statements/lines
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-api/src/storage/storage.service.ts`
