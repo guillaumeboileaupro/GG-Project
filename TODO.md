@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `96.33%`
-  - Branches: `86.23%`
-  - Functions: `97.63%`
-  - Lines: `97.3%`
+  - Statements: `96.45%`
+  - Branches: `86.46%`
+  - Functions: `97.7%`
+  - Lines: `97.43%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -39,8 +39,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `file-grid.component.ts` couvert à `100%`
     - `file-table.component.ts` couvert à `100%`
     - `features/settings/settings.component.ts` couvert à `100%`
-    - `features/settings/services` monté à `93.43%` statements et `93.22%` lines
-    - `settings.service.ts` monté à `89.7%` statements et `89.39%` lines
+    - `features/settings/services` monté à `97.82%` statements, `74%` branches, `97.36%` functions et `98.31%` lines
+    - `settings.service.ts` monté à `98.55%` statements, `86.66%` branches, `100%` functions et `98.5%` lines
     - `user-profile.service.ts` monté à `97.1%` statements et `98.07%` lines
     - `features/settings/sections` monté à `98.89%` statements, `96.33%` branches, `98.29%` functions et `99.25%` lines
     - `appearance-section.component.ts`, `notifications-section.component.ts` et `security-section.component.ts` couverts à `100%`
@@ -379,6 +379,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `settings.component.spec.ts`
   - `settings.service.spec.ts`
   - `settings.service.spec.ts` étendu sur les préférences par défaut, les flags UI désactivés et les erreurs storage/document
+  - `settings.service.spec.ts` étendu sur `resetApp`, suppression ciblée du storage applicatif, garde des clés externes et erreur d'énumération storage
   - `user-profile.service.spec.ts`
   - `drive-tree.component.spec.ts`
   - `drive-tree.component.spec.ts` étendu sur toggles, actions annulées, erreurs create/upload, réponses sans `items`, volumes sans défaut/erreur et recherche récursive
@@ -479,6 +480,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `photos.component.spec.ts` ajouté et étendu sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW, fallback legacy, édition metadata, fallback de décodage blob, nettoyage de timer thumbnail, callbacks map et nettoyage `ngOnDestroy`
   - `raw-develop.component.spec.ts` étendu sur export PNG, suppression du dernier preset, fallback thumbnail, remplacement d'URL preview et rendu local sans overlay
   - `settings.service.spec.ts` étendu sur les defaults et les fallbacks storage/document, sans forcer `resetApp` car `window.location.reload` n'est pas espionnable proprement sous Karma/Chrome
+  - `settings.service.spec.ts` étendu sur `resetApp` via une option de non-reload pour couvrir la suppression de storage sans recharger Karma/Chrome
   - `albums.component.spec.ts` finalisé sur les branches de garde, toggles, viewer vide, URLs candidates et drag/swipe IA
 - reste à faire:
   - poursuivre les composants lourds restants et les reliquats de branches front après le premier passage `features/photos`
@@ -500,7 +502,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches restantes utiles
-  - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
@@ -646,7 +647,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - Continuer côté front avec:
   - `personal-cloud-front/src/app/core/api/api.service.ts` pour les branches utiles restantes
-  - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
   - objectif immédiat: maintenir `95%` statements global front, puis documenter ou traiter les branches restantes utiles
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
