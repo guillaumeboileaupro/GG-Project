@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `97.68%`
-  - Branches: `89.13%`
-  - Functions: `98.71%`
-  - Lines: `98.51%`
+  - Statements: `97.98%`
+  - Branches: `89.61%`
+  - Functions: `98.98%`
+  - Lines: `98.7%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -32,7 +32,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `filename.util.ts` couvert à `100%`
     - `i18n.service.ts` couvert à `100%`
     - `user-name.util.ts` couvert à `100%`
-    - `core/ui` monté à `86.08%` statements et `90%` lines
+    - `core/ui` monté à `99.13%` statements, `94.44%` branches, `100%` functions et `100%` lines
+    - `breadcrumbs.component.ts` couvert à `100%`
+    - `menu.component.ts` monté à `98.18%` statements, `94.11%` branches, `100%` functions et `100%` lines
     - `dialog-container.component.ts` couvert à `100%`
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` monté à `96.36%` statements et `98.07%` lines
@@ -197,6 +199,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: bien avancé
   - `core/utils` est repassé au-dessus de `95%` statements/functions/lines avec `filename.util.ts`, `i18n.service.ts` et `user-name.util.ts` couverts à `100%`
+  - `core/ui` est repassé au-dessus de `95%` statements/functions/lines avec `breadcrumbs.component.ts` couvert à `100%`
 - `Lot 2 - API auth + files + storage`: terminé sur statements/functions/lines
   - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
@@ -275,6 +278,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `empty-state.component.spec.ts`
   - `progress-bar.component.spec.ts`
   - `menu.component.spec.ts`
+  - `menu.component.spec.ts` étendu sur retours anticipés, resize/scroll et repositionnement viewport
+  - `breadcrumbs.component.spec.ts`
   - `global-audio-player.service.spec.ts`
   - `forgot-password.component.spec.ts`
   - `google-callback.component.spec.ts`
@@ -518,7 +523,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
-  - `personal-cloud-front/src/app/core/ui`
+  - `personal-cloud-front/src/app/core/media`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -662,8 +667,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/core/ui`
-  - objectif immédiat: remonter les composants UI simples encore sous `95%` statements/lines
+  - `personal-cloud-front/src/app/core/media`
+  - objectif immédiat: vérifier les derniers écarts front core hors `auth/api/config/utils/ui`
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-api/src/storage/storage.service.ts`
