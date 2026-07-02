@@ -7,8 +7,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `95.63%`
-  - Branches: `84.59%`
+  - Statements: `95.78%`
+  - Branches: `85.01%`
   - Functions: `97.29%`
   - Lines: `97.1%`
   - statut:
@@ -49,7 +49,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `google-section.component.ts` monté à `97.18%` statements, `100%` branches, `94.44%` functions et `96.96%` lines
     - `privacy-section.component.ts` couvert à `100%`
     - `profile-section.component.ts` monté à `98.11%` statements, `96%` branches, `96%` functions et `98.96%` lines
-    - `share-panel.component.ts` monté à `92.66%` statements, `78%` branches, `100%` functions et `100%` lines
+    - `share-panel.component.ts` monté à `100%` statements, `94%` branches, `100%` functions et `100%` lines
     - `albums.component.ts` monté à `92.68%` statements, `62.88%` branches, `93.97%` functions et `97.4%` lines
     - `features/notes` monté à `98.12%` statements, `78.94%` branches, `98.96%` functions et `98.72%` lines
     - `notes.component.ts` monté à `99.55%` statements, `82.53%` branches, `98.63%` functions et `100%` lines
@@ -399,6 +399,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `profile-section.component.spec.ts` étendu sur initiales vides, timers de statut, erreurs avatar non typées et compression à dimensions nulles
   - `security-section.component.spec.ts`
   - `share-panel.component.spec.ts`
+  - `share-panel.component.spec.ts` étendu sur les guards sans cible/partage et liens absents
   - `albums.component.spec.ts` étendu sur les flux liste, détail, panneaux, médias, partage et IA
   - `notes-api.service.spec.ts`
   - `notes-state.service.spec.ts`
@@ -499,7 +500,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
   - `personal-cloud-front/src/app/features/albums`
-  - `personal-cloud-front/src/app/features/share-panel`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -647,7 +647,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `personal-cloud-front/src/app/features/settings/services/settings.service.ts`
   - `personal-cloud-front/src/app/features/photos/raw-develop/raw-develop.component.ts`
   - `personal-cloud-front/src/app/features/albums`
-  - `personal-cloud-front/src/app/features/share-panel`
   - objectif immédiat: maintenir `95%` statements global front, puis documenter ou traiter les branches restantes utiles
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
