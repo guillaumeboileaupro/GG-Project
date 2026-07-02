@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `97.43%`
-  - Branches: `88.04%`
+  - Statements: `97.51%`
+  - Branches: `88.35%`
   - Functions: `98.64%`
-  - Lines: `98.29%`
+  - Lines: `98.4%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -25,6 +25,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `core/auth` monté à `96.66%` statements, `89.04%` branches, `98.8%` functions et `97.4%` lines
     - `auth.service.ts` monté à `97.11%` statements, `90.9%` branches, `98%` functions et `97.97%` lines
     - `auth.interceptor.ts` monté à `93.33%` statements, `83.33%` branches, `100%` functions et `94.44%` lines
+    - `core/config` et `app-config.service.ts` montés à `100%` statements, `95.23%` branches, `100%` functions et `100%` lines
     - `core/utils` monté à `92.41%` statements, `79.83%` branches, `96.42%` functions et `96.15%` lines
     - `asset.util.ts` monté à `90%` statements, `90.9%` branches, `100%` functions et `100%` lines
     - `date.util.ts` monté à `98.27%` statements, `81.81%` branches, `100%` functions et `100%` lines
@@ -260,6 +261,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `endpoints.spec.ts`
   - `local-proxy.interceptor.spec.ts`
   - `app-config.service.spec.ts`
+  - `app-config.service.spec.ts` étendu sur les URLs hors localhost, les fallbacks de clé Maps et les URLs Vaultwarden dérivées du hostname runtime
   - `dialog.service.spec.ts`
   - `dialog-container.component.spec.ts`
   - `snackbar.service.spec.ts`
@@ -510,7 +512,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
-  - `personal-cloud-front/src/app/core/config`
+  - `personal-cloud-front/src/app/core/utils`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
@@ -654,8 +656,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaine étape recommandée
 
 - Continuer côté front avec:
-  - `personal-cloud-front/src/app/core/config`
-  - objectif immédiat: remonter ce dossier core sous-couvert, puis documenter les branches défensives restantes
+  - `personal-cloud-front/src/app/core/utils`
+  - objectif immédiat: remonter ce dossier core sous `95%` statements, puis documenter les branches défensives restantes
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-api/src/storage/storage.service.ts`
