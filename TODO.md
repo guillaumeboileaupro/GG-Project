@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `97.59%`
-  - Branches: `88.51%`
-  - Functions: `98.64%`
-  - Lines: `98.44%`
+  - Statements: `97.7%`
+  - Branches: `88.83%`
+  - Functions: `98.71%`
+  - Lines: `98.51%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -26,10 +26,11 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `auth.service.ts` monté à `97.11%` statements, `90.9%` branches, `98%` functions et `97.97%` lines
     - `auth.interceptor.ts` monté à `93.33%` statements, `83.33%` branches, `100%` functions et `94.44%` lines
     - `core/config` et `app-config.service.ts` montés à `100%` statements, `95.23%` branches, `100%` functions et `100%` lines
-    - `core/utils` monté à `95.17%` statements, `82.25%` branches, `96.42%` functions et `97.69%` lines
+    - `core/utils` monté à `98.62%` statements, `87.09%` branches, `100%` functions et `100%` lines
     - `asset.util.ts` monté à `90%` statements, `90.9%` branches, `100%` functions et `100%` lines
     - `date.util.ts` monté à `98.27%` statements, `81.81%` branches, `100%` functions et `100%` lines
     - `filename.util.ts` couvert à `100%`
+    - `i18n.service.ts` couvert à `100%`
     - `core/ui` monté à `86.08%` statements et `90%` lines
     - `dialog-container.component.ts` couvert à `100%`
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
@@ -194,7 +195,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - `Lot 0 - Base de référence`: fait
 - `Lot 1 - Front core`: bien avancé
-  - `core/utils` est repassé au-dessus de `95%` statements/lines avec `filename.util.ts` couvert à `100%`
+  - `core/utils` est repassé au-dessus de `95%` statements/functions/lines avec `filename.util.ts` et `i18n.service.ts` couverts à `100%`
 - `Lot 2 - API auth + files + storage`: terminé sur statements/functions/lines
   - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
@@ -660,7 +661,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - Continuer côté front avec:
   - `personal-cloud-front/src/app/core/utils`
-  - objectif immédiat: consolider `i18n.service.ts`, puis documenter les branches défensives restantes
+  - objectif immédiat: documenter ou traiter les branches défensives restantes, surtout `user-name.util.ts`
 - Revenir côté API seulement si on décide de chasser les branches par fichier:
   - `personal-cloud-api/src/files/files.service.ts`
   - `personal-cloud-api/src/storage/storage.service.ts`
