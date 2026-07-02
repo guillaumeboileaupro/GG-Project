@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `98%`
-  - Branches: `89.87%`
+  - Statements: `98.45%`
+  - Branches: `90.3%`
   - Functions: `99.12%`
-  - Lines: `98.73%`
+  - Lines: `99.16%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -64,8 +64,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `notes.component.ts` monté à `99.55%` statements, `82.53%` branches, `98.63%` functions et `100%` lines
     - `notes-api.service.ts` monté à `97.22%` statements, `92.3%` branches, `100%` functions et `96.77%` lines
     - `notes-state.service.ts` couvert à `100%`
-    - `features/photos/raw-develop` monté à `93.16%` statements, `84.74%` branches, `99.06%` functions et `94.87%` lines
-    - `raw-develop.component.ts` monté à `91.62%` statements, `84.21%` branches, `98.52%` functions et `93.78%` lines
+    - `features/photos/raw-develop` monté à `97.46%` statements, `89.26%` branches, `99.06%` functions et `99.33%` lines
+    - `raw-develop.component.ts` monté à `96.88%` statements, `90.22%` branches, `98.52%` functions et `99.18%` lines
     - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - `features/photos/photos.component.ts` monté à `98.84%` statements, `97.3%` branches, `99.15%` functions et `99.52%` lines
@@ -141,7 +141,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - en cours:
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - remontée du front vers le jalon 4 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
-  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`
+  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`, et au-dessus de `90%` sur `branches`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -210,6 +210,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
+  - `raw-develop.component.spec.ts` couvre maintenant les ajustements locaux masqués, l'overlay et les guards de preview
 - `Lot 5 - API modules restants`: terminé sur statements/functions/lines
   - `vault` est au-dessus de `95%` statements/lines
   - `monitoring.service.ts` est au-dessus de `95%` statements/functions/lines
