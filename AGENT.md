@@ -57,6 +57,24 @@ Le dépôt racine agit comme point d'entrée opérationnel. Les commandes doiven
   - mise à jour des variables d'environnement documentées si leur sens ou leur usage change
 - Ne pas ajouter de commentaire décoratif ou redondant.
 
+## Skills agents
+
+Les règles globales restent dans ce fichier. Les règles spécialisées sont rangées dans `.agents/skills/`.
+
+Avant une tâche, un agent doit lire `AGENT.md`, puis charger uniquement les skills pertinents:
+
+- `.agents/skills/architecture/SKILL.md` pour l'organisation du monorepo et les frontières entre services
+- `.agents/skills/security/SKILL.md` pour les secrets, variables d'environnement, ports, permissions et durcissement
+- `.agents/skills/git/SKILL.md` pour branches, commits, historique, tags et discipline Git
+- `.agents/skills/python/SKILL.md` pour Python, scripts, backend, dépendances et `uv`
+- `.agents/skills/docker/SKILL.md` pour Docker, Compose, daemon, volumes, réseaux et démarrage local
+- `.agents/skills/testing/SKILL.md` pour tests, validation minimale et non-régression
+- `.agents/skills/documentation/SKILL.md` pour README, commentaires utiles et documentation de workflow
+- `.agents/skills/code-review/SKILL.md` pour revue avant livraison
+- `.agents/skills/release/SKILL.md` pour préparation de livraison ou déploiement
+
+Un skill ne remplace jamais les priorités de ce fichier. En cas de conflit, appliquer la règle la plus sûre et la plus restrictive.
+
 ## Workflow recommandé
 
 Avant toute modification:
