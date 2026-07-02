@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `96.45%`
-  - Branches: `86.46%`
-  - Functions: `97.7%`
-  - Lines: `97.43%`
+  - Statements: `96.63%`
+  - Branches: `86.77%`
+  - Functions: `97.76%`
+  - Lines: `97.54%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -56,8 +56,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `notes.component.ts` monté à `99.55%` statements, `82.53%` branches, `98.63%` functions et `100%` lines
     - `notes-api.service.ts` monté à `88.88%` statements, `61.53%` branches, `100%` functions et `90.32%` lines
     - `notes-state.service.ts` couvert à `100%`
-    - `features/photos/raw-develop` monté à `91.4%` statements, `81.35%` branches, `98.13%` functions et `93.76%` lines
-    - `raw-develop.component.ts` monté à `89.47%` statements, `79.69%` branches, `97.05%` functions et `92.43%` lines
+    - `features/photos/raw-develop` monté à `93.16%` statements, `84.74%` branches, `99.06%` functions et `94.87%` lines
+    - `raw-develop.component.ts` monté à `91.62%` statements, `84.21%` branches, `98.52%` functions et `93.78%` lines
     - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - `features/photos/photos.component.ts` monté à `98.84%` statements, `97.3%` branches, `99.15%` functions et `99.52%` lines
@@ -412,6 +412,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `raw-develop.util.spec.ts`
   - `raw-develop.component.spec.ts`
   - `raw-develop.component.spec.ts` étendu sur export PNG, suppression du dernier preset, fallback thumbnail, remplacement d'URL preview et rendu local sans overlay
+  - `raw-develop.component.spec.ts` étendu sur blobs de rendu non exploitables, fallback thumbnail invalide et guards de rendu local/pointeurs sans canvas valide
   - `photos.component.spec.ts` étendu sur dates, volumes, scan, viewer, carte, partage, move, retry média et branches de garde
   - `photos.component.spec.ts` étendu sur groupes disque dupliqués, erreur volumes, branches viewer, RAW en erreur et fallback legacy metadata en échec
   - `photos.component.spec.ts` étendu sur rechargement après scan, viewer RAW avec succès/fallback, erreur générique d'édition metadata, garde de décodage blob et nettoyage de timer thumbnail
@@ -479,6 +480,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `share-panel.component.spec.ts` ajouté sur les états de partage, expiration, révocation et réactivation
   - `photos.component.spec.ts` ajouté et étendu sur filtres/groupes, import, scan, viewer, carte, médias, partage, suppression, déplacement, RAW, fallback legacy, édition metadata, fallback de décodage blob, nettoyage de timer thumbnail, callbacks map et nettoyage `ngOnDestroy`
   - `raw-develop.component.spec.ts` étendu sur export PNG, suppression du dernier preset, fallback thumbnail, remplacement d'URL preview et rendu local sans overlay
+  - `raw-develop.component.spec.ts` étendu sur les branches d'erreur de blob non rendable et les guards de rendu local/pointeur
   - `settings.service.spec.ts` étendu sur les defaults et les fallbacks storage/document, sans forcer `resetApp` car `window.location.reload` n'est pas espionnable proprement sous Karma/Chrome
   - `settings.service.spec.ts` étendu sur `resetApp` via une option de non-reload pour couvrir la suppression de storage sans recharger Karma/Chrome
   - `albums.component.spec.ts` finalisé sur les branches de garde, toggles, viewer vide, URLs candidates et drag/swipe IA
