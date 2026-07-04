@@ -1,3 +1,8 @@
+---
+name: release
+description: Guidance for preparing releases, deployments, and delivery reports.
+---
+
 # Skill Release
 
 Utiliser ce skill pour préparer une livraison, une version, un déploiement ou une modification qui doit être communiquée proprement.
