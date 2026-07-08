@@ -37,6 +37,36 @@ Le fichier ouvert actuellement est déjà couvert et vert :
 /home/gboileau/GG-Project/personal-cloud-api/src/common/current-user.decorator.spec.ts
 ```
 
+### État réel observé au 2026-07-08
+
+Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
+
+- Suite backend réellement verte : `24` suites, `310` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
+- `jest.config.js` n'a toujours pas de `collectCoverageFrom`.
+- Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
+
+Statut synthétique par bloc :
+
+| Bloc | Statut observé | Commentaire court |
+|---|---|---|
+| Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files` et `storage` sont deja tres testes, avec refus de `../`, chemins absolus, symlinks, conflits move/delete, ZIP dangereux et plusieurs cas d'isolation utilisateur. `drive` et `shares` restent sans spec adjacente. |
+| Bloc 2 — Securite / auth / acces | `partiel` | `auth.service`, `auth.controller`, `users.service` et la config prod sont testes. En revanche `security.middleware.ts`, `admin.controller.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts` et `refresh-auth.guard.ts` n'ont pas encore leur spec adjacente. |
+| Bloc 3 — Services sensibles | `partiel` | `vault.service.ts` et `vaultwarden-bridge.service.ts` sont couverts. `mail/google.service.ts` et `public-contact.service.ts` restent sans spec adjacente. |
+| Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
+| Bloc 5 — Exposition reseau / prod | `partiel` | Il existe des garde-fous config (`FORCE_HTTPS`, CORS, CSRF, Swagger) et des scripts `env-audit`, `security-audit`, `doctor`, `network-exposure-check`. Il manque encore une validation lot complete et centralisee cote TODO. |
+| Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test. La documentation est presente, mais le lot n'est pas encore clos formellement ici. |
+| Bloc 7 — Couverture globale | `a faire` | Toujours pas de `collectCoverageFrom`, donc pas de vue coverage globale fiable sur tous les fichiers critiques. |
+
+Conclusion operationnelle :
+
+- Le prochain travail ne doit pas repartir de zero.
+- Les prochains lots les plus rentables restent :
+  1. `src/common/security.middleware.ts`
+  2. guards / strategies auth non testes
+  3. `src/admin/admin.controller.ts`
+  4. `src/mail/google.service.ts`
+  5. `src/public-contact/public-contact.service.ts`
+
 ---
 
 ## Problème principal

@@ -1,10 +1,14 @@
 # TODO sécurité
 
+> Note de suivi:
+> ce fichier reste un résumé court.
+> L'état réel prioritaire est désormais maintenu dans `TODO_SECURITE_GG_PROJECT.md`, section `État réel observé au 2026-07-08`.
+
 ## Etat actuel
 
 Il n'y a pas de vrai `TODO`/`FIXME` dans les tests du `personal-cloud-api`. J'ai aussi vérifié qu'il n'y a pas de tests désactivés (`it.skip`, `test.todo`, etc.).
 
-La suite actuelle est saine: `15` suites, `85` tests, tout passe avec `npm test -- --runInBand`.
+La suite actuelle est saine: `24` suites, `310` tests, tout passe avec `npm test -- --runInBand`.
 
 Le fichier ouvert [current-user.decorator.spec.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/current-user.decorator.spec.ts) est déjà couvert et vert.
 
