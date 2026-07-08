@@ -75,10 +75,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `98.27%`
-  - Branches: `90.9%`
+  - Statements: `98.72%`
+  - Branches: `92.63%`
   - Functions: `98.01%`
-  - Lines: `99.57%`
+  - Lines: `99.64%`
   - statut:
     - lot 2 terminé sur statements/functions/lines
     - lot 5 terminé sur statements/functions/lines
@@ -100,15 +100,17 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `80.9%` branches, `97.29%` functions et `100%` lines
     - `admin/acl-rules.service.ts` monté à `97.33%` statements, `94.11%` branches, `100%` functions et `96.36%` lines
     - `config.ts` remonté à `92.36%` statements, `93.8%` branches, `100%` functions et `100%` lines
-    - `error-log.service.ts` remonté à `98.9%` statements, `85.41%` branches, `100%` functions et `98.82%` lines
+    - `error-log.service.ts` couvert à `100%` statements/functions/lines et `87.5%` branches
     - `storage-volumes.ts` couvert à `100%` statements/functions/lines et `90.32%` branches
     - `upload-temp.ts` couvert à `100%`
     - `security-event.service.ts` monté à `100%` statements/functions/lines et `97.5%` branches
     - `multer-exception.filter.ts` couvert à `100%`
-    - `files.controller.ts` monté à `100%` statements/functions/lines et `85.71%` branches
+    - `files.controller.ts` monté à `100%` statements/functions/lines et `92.85%` branches
     - `storage.controller.ts` monté à `100%` statements/functions/lines et `97.72%` branches
-    - `monitoring.service.ts` remonté à `96.15%` statements, `77.92%` branches, `98.33%` functions et `100%` lines
+    - `monitoring.service.ts` remonté à `98.64%` statements, `87.83%` branches, `98.33%` functions et `100%` lines
     - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `90.45%` branches, `97.29%` functions et `100%` lines
+    - `config.validation.ts` couvert à `100%` statements/functions/lines et `92.3%` branches
+    - `users.service.ts` couvert à `100%` statements/functions/lines et `94.28%` branches
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
@@ -155,7 +157,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
   - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
-  - l'API est remontée à `98.27%` statements, `90.9%` branches, `98.01%` functions et `99.57%` lines
+  - l'API est remontée à `98.72%` statements, `92.63%` branches, `98.01%` functions et `99.64%` lines
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -694,12 +696,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Prochaines étapes
 
-- `Étape 1`
-  - reprendre `personal-cloud-api/src/monitoring/monitoring.service.ts`
-  - viser les branches restantes qui remontent encore vraiment le global API
-- `Étape 2`
-  - refaire un point global de couverture API après ce lot
-  - décider ensuite s'il faut pousser encore les branches API globales ou fermer les derniers reliquats front ciblés
-- `Étape 3`
-  - ne toucher au `shared` que si du runtime supplémentaire apparaît
-  - éviter de surtester des DTO purement typés
+- pousser un dernier lot API centré sur les branches à meilleur rendement:
+  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
+  - `personal-cloud-api/src/vault/vaultwarden-bridge.service.ts`
+  - `personal-cloud-api/src/common/error-log.service.ts`
+- objectif du prochain point:
+  - rapprocher l'API de `95%` branches sans rouvrir des lots front déjà stabilisés
+- ne relancer un chantier `shared` que si du runtime exécutable supplémentaire apparaît
