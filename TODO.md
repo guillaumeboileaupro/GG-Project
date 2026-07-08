@@ -75,10 +75,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `97.57%`
-  - Branches: `86.61%`
-  - Functions: `97.52%`
-  - Lines: `99.22%`
+  - Statements: `97.95%`
+  - Branches: `87.63%`
+  - Functions: `98.01%`
+  - Lines: `99.4%`
   - statut:
     - lot 2 terminé sur statements/functions/lines
     - lot 5 terminé sur statements/functions/lines
@@ -100,6 +100,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `80.9%` branches, `97.29%` functions et `100%` lines
     - `admin/acl-rules.service.ts` monté à `97.33%` statements, `94.11%` branches, `100%` functions et `96.36%` lines
     - `config.ts` remonté à `92.36%` statements, `93.8%` branches, `100%` functions et `100%` lines
+    - `error-log.service.ts` remonté à `98.9%` statements, `85.41%` branches, `100%` functions et `98.82%` lines
+    - `storage-volumes.ts` couvert à `100%` statements/functions/lines et `90.32%` branches
+    - `upload-temp.ts` couvert à `100%`
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
@@ -146,7 +149,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
   - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
-  - l'API est remontée à `97.57%` statements, `86.61%` branches, `97.52%` functions et `99.22%` lines
+  - l'API est remontée à `97.95%` statements, `87.63%` branches, `98.01%` functions et `99.4%` lines
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -494,7 +497,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - lot 5 considéré terminé pour statements/functions/lines
   - les branches de `monitoring.service.ts` et de quelques helpers `common` restent les reliquats les plus visibles côté API
   - `files.service.ts` et `storage.service.ts` ne sont plus prioritaires
-  - traiter ensuite `common/error-log.service.ts`, `common/storage-volumes.ts` ou `common/upload-temp.ts` pour chercher le prochain gain API de branches
+  - traiter ensuite `common/security-event.service.ts`, `files/filters/multer-exception.filter.ts` ou `storage/storage.controller.ts` pour chercher le prochain gain API de branches
 
 ### Lot 6 - Front composants complexes
 
@@ -686,8 +689,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## Prochaines étapes
 
 - `Étape 1`
-  - reprendre `personal-cloud-api/src/common/error-log.service.ts`, `src/common/storage-volumes.ts` ou `src/common/upload-temp.ts`
-  - viser les branches simples encore basses côté `common`
+  - reprendre `personal-cloud-api/src/common/security-event.service.ts`, `src/files/filters/multer-exception.filter.ts` ou `src/storage/storage.controller.ts`
+  - viser les branches simples encore basses avec fort rendement global
 - `Étape 2`
   - refaire un point global de couverture API après ce lot
   - décider ensuite s'il faut pousser encore les branches API globales ou fermer les derniers reliquats front ciblés
