@@ -75,8 +75,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `98.24%`
-  - Branches: `90.83%`
+  - Statements: `98.27%`
+  - Branches: `90.9%`
   - Functions: `98.01%`
   - Lines: `99.57%`
   - statut:
@@ -107,7 +107,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `multer-exception.filter.ts` couvert à `100%`
     - `files.controller.ts` monté à `100%` statements/functions/lines et `85.71%` branches
     - `storage.controller.ts` monté à `100%` statements/functions/lines et `97.72%` branches
-    - `monitoring.service.ts` remonté à `95.92%` statements, `77.47%` branches, `98.33%` functions et `100%` lines
+    - `monitoring.service.ts` remonté à `96.15%` statements, `77.92%` branches, `98.33%` functions et `100%` lines
     - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `90.45%` branches, `97.29%` functions et `100%` lines
 - `personal-cloud-shared`
   - base de tests runtime créée
@@ -155,7 +155,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
   - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
-  - l'API est remontée à `98.24%` statements, `90.83%` branches, `98.01%` functions et `99.57%` lines
+  - l'API est remontée à `98.27%` statements, `90.9%` branches, `98.01%` functions et `99.57%` lines
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
