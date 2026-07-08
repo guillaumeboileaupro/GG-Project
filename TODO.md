@@ -75,8 +75,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `98.72%`
-  - Branches: `92.63%`
+  - Statements: `98.62%`
+  - Branches: `93.01%`
   - Functions: `98.01%`
   - Lines: `99.64%`
   - statut:
@@ -97,18 +97,18 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `files.service.ts` monté à `97.7%` statements, `92.1%` branches, `97.29%` functions et `100%` lines
     - `storage.service.ts` monté à `98.89%` statements, `94.48%` branches, `100%` functions et `100%` lines
     - `vault` monté à `99.81%` statements, `85.32%` branches, `98.38%` functions et `100%` lines
-    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `80.9%` branches, `97.29%` functions et `100%` lines
+    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `91.36%` branches, `97.29%` functions et `100%` lines
     - `admin/acl-rules.service.ts` monté à `97.33%` statements, `94.11%` branches, `100%` functions et `96.36%` lines
     - `config.ts` remonté à `92.36%` statements, `93.8%` branches, `100%` functions et `100%` lines
-    - `error-log.service.ts` couvert à `100%` statements/functions/lines et `87.5%` branches
+    - `error-log.service.ts` couvert à `100%` statements/functions/lines et `93.75%` branches
     - `storage-volumes.ts` couvert à `100%` statements/functions/lines et `90.32%` branches
     - `upload-temp.ts` couvert à `100%`
     - `security-event.service.ts` monté à `100%` statements/functions/lines et `97.5%` branches
     - `multer-exception.filter.ts` couvert à `100%`
     - `files.controller.ts` monté à `100%` statements/functions/lines et `92.85%` branches
     - `storage.controller.ts` monté à `100%` statements/functions/lines et `97.72%` branches
-    - `monitoring.service.ts` remonté à `98.64%` statements, `87.83%` branches, `98.33%` functions et `100%` lines
-    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `90.45%` branches, `97.29%` functions et `100%` lines
+    - `monitoring.service.ts` remonté à `97.96%` statements, `88.28%` branches, `98.33%` functions et `100%` lines
+    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `91.36%` branches, `97.29%` functions et `100%` lines
     - `config.validation.ts` couvert à `100%` statements/functions/lines et `92.3%` branches
     - `users.service.ts` couvert à `100%` statements/functions/lines et `94.28%` branches
 - `personal-cloud-shared`
@@ -157,7 +157,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
   - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
-  - l'API est remontée à `98.72%` statements, `92.63%` branches, `98.01%` functions et `99.64%` lines
+  - l'API est remontée à `98.62%` statements, `93.01%` branches, `98.01%` functions et `99.64%` lines
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -696,10 +696,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Prochaines étapes
 
-- pousser un dernier lot API centré sur les branches à meilleur rendement:
-  - `personal-cloud-api/src/monitoring/monitoring.service.ts`
-  - `personal-cloud-api/src/vault/vaultwarden-bridge.service.ts`
-  - `personal-cloud-api/src/common/error-log.service.ts`
+- pousser un lot API quasi exclusif sur `personal-cloud-api/src/monitoring/monitoring.service.ts`
+- garder `vaultwarden-bridge.service.ts` en second levier seulement si le gain sur `monitoring` se tasse
 - objectif du prochain point:
-  - rapprocher l'API de `95%` branches sans rouvrir des lots front déjà stabilisés
+  - franchir le plus vite possible la zone `94%+` branches côté API avant toute autre reprise
 - ne relancer un chantier `shared` que si du runtime exécutable supplémentaire apparaît
