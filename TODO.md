@@ -75,13 +75,13 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `94.73%`
-  - Branches: `81.22%`
+  - Statements: `94.76%`
+  - Branches: `82.44%`
   - Functions: `94.55%`
   - Lines: `96.75%`
   - statut:
     - lot 2 terminé sur statements/functions/lines
-    - lot 5 avancé sur `common`, `vault`, `users`, `monitoring`
+    - lot 5 terminé sur statements/functions/lines
     - `auth` monté à `98.87%` statements, `94.53%` branches, `100%` functions et `99.29%` lines
     - `auth.controller.ts` couvert à `100%`
     - `auth.service.ts` monté à `99.26%` statements, `95.83%` branches, `100%` functions et `99.25%` lines
@@ -93,7 +93,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `security-event.service.ts` monté au-dessus de `98%` statements/lines
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
-    - `monitoring.service.ts` monté à `95.02%` statements, `67.56%` branches, `98.33%` functions et `100%` lines
+    - `monitoring.service.ts` monté à `95.24%` statements, `76.12%` branches, `98.33%` functions et `100%` lines
     - `files.service.ts` monté à `97.7%` statements, `92.1%` branches, `97.29%` functions et `100%` lines
     - `storage.service.ts` monté à `98.89%` statements, `94.48%` branches, `100%` functions et `100%` lines
     - `vault` monté à `98.31%` statements, `81.22%` branches, `98.38%` functions et `98.42%` lines
@@ -102,22 +102,6 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
-
-## Prochaines étapes immédiates
-
-- `Étape 1`
-  - terminé sur `files.service.ts` et `storage.service.ts`
-  - helpers privés, fallbacks `||`/`??`, tris, MIME et cas `EXDEV` couverts en priorité
-- `Étape 2`
-  - en cours
-  - reprendre `monitoring.service.ts` et `vaultwarden-bridge.service.ts` seulement sur les branches défensives à faible coût
-  - éviter tout refactor lourd tant que le gain vient encore de tests ciblés
-- `Étape 3`
-  - faire un nouveau point global de couverture API
-  - décider ensuite si on pousse vers `95%` branches global API ou si on ferme d'abord quelques reliquats front par fichier
-- `Étape 4`
-  - ne toucher au `shared` que si du runtime exécutable supplémentaire apparaît
-  - éviter de surtester des DTO purement typés
 
 ## Avancement réel
 
@@ -160,7 +144,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
   - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
-  - l'API est remontée à `94.73%` statements et `81.22%` branches, avec `files.service.ts` et `storage.service.ts` désormais au-dessus de `92%` branches
+  - l'API est remontée à `94.76%` statements et `82.44%` branches, avec `files.service.ts`, `storage.service.ts` et `monitoring.service.ts` désormais nettement renforcés sur les branches
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -491,12 +475,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - couverture API homogène
   - réduction des gros trous actuels
 - statut:
-  - en cours avancé
+  - terminé sur statements/functions/lines
 - réalisé:
   - `users.service.ts` largement couvert
   - `vault.service.ts` couvert à `100%` statements/functions/lines et `98.63%` branches
   - `vaultwarden-bridge.service.ts` largement couvert
-  - `monitoring.service.ts` remonté à `95.02%` statements, `67.56%` branches, `98.33%` functions et `100%` lines
+  - `monitoring.service.ts` remonté à `95.24%` statements, `76.12%` branches, `98.33%` functions et `100%` lines
   - `security-event.service.ts` largement couvert
   - `ephemeral-state.service.ts` couvert
   - `error-log.service.ts` largement couvert
@@ -506,9 +490,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `monitoring.service.ts` au-dessus du seuil `95%` statements/functions/lines
 - reste à faire:
   - lot 5 considéré terminé pour statements/functions/lines
-  - les branches de `monitoring.service.ts` et `vaultwarden-bridge.service.ts` restent basses, mais les statements/functions/lines sont au-dessus du seuil
+  - les branches de `vaultwarden-bridge.service.ts` restent le principal reliquat rentable du lot
   - `files.service.ts` et `storage.service.ts` ne sont plus prioritaires
-  - traiter ensuite `monitoring.service.ts` / `vaultwarden-bridge.service.ts` pour le prochain gain API de branches
+  - traiter ensuite `vaultwarden-bridge.service.ts` pour le prochain gain API de branches
 
 ### Lot 6 - Front composants complexes
 
@@ -697,11 +681,14 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Un objectif global sans périmètre clair peut mener à beaucoup de tests fragiles ou peu utiles.
 - Viser les composants UI complexes trop tôt ralentira fortement la progression.
 
-## Prochaine étape recommandée
+## Prochaines étapes
 
-- Continuer côté front avec:
-  - `personal-cloud-front/src/app/features/photos/raw-develop`
-  - objectif immédiat: remonter ce dossier au-dessus de `95%` statements/lines
-- Revenir côté API seulement si on décide de chasser les branches par fichier:
-  - `personal-cloud-api/src/files/files.service.ts`
-  - `personal-cloud-api/src/storage/storage.service.ts`
+- `Étape 1`
+  - reprendre `personal-cloud-api/src/vault/vaultwarden-bridge.service.ts`
+  - cibler les branches rentables restantes sans refactor lourd
+- `Étape 2`
+  - refaire un point global de couverture API après ce lot
+  - décider ensuite s'il faut pousser encore les branches API globales ou fermer quelques reliquats front ciblés
+- `Étape 3`
+  - ne toucher au `shared` que si du runtime supplémentaire apparaît
+  - éviter de surtester des DTO purement typés
