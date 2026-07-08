@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `98.49%`
-  - Branches: `90.98%`
+  - Statements: `98.64%`
+  - Branches: `91.45%`
   - Functions: `99.18%`
-  - Lines: `99.21%`
+  - Lines: `99.29%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -38,6 +38,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `dialog-container.component.ts` couvert à `100%`
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` et `global-audio-player.service.ts` couverts à `100%`
+    - `core/theme` et `theme.service.ts` couverts à `100%`
     - `features/auth` monté à `97.26%` statements, `80%` branches, `100%` functions et `97.95%` lines
     - `login.component.ts` monté à `98.92%` statements, `94.28%` branches, `100%` functions et `98.92%` lines
     - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
@@ -141,7 +142,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - en cours:
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - remontée du front vers le jalon 4 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
-  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`, et à `90.98%` sur `branches`
+  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`, et à `91.45%` sur `branches`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -201,6 +202,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `core/utils` est repassé au-dessus de `95%` statements/functions/lines avec `filename.util.ts`, `i18n.service.ts` et `user-name.util.ts` couverts à `100%`
   - `core/ui` est repassé au-dessus de `95%` statements/functions/lines avec `breadcrumbs.component.ts` couvert à `100%`
   - `core/media` est couvert à `100%`
+  - `core/theme` est couvert à `100%`
 - `Lot 2 - API auth + files + storage`: terminé sur statements/functions/lines
   - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
