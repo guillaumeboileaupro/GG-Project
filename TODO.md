@@ -75,8 +75,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `94.09%`
-  - Branches: `79.05%`
+  - Statements: `94.73%`
+  - Branches: `81.22%`
   - Functions: `94.55%`
   - Lines: `96.75%`
   - statut:
@@ -94,14 +94,30 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `ephemeral-state.service.ts` monté à `100%`
     - `error-log.service.ts` monté au-dessus de `94%` statements
     - `monitoring.service.ts` monté à `95.02%` statements, `67.56%` branches, `98.33%` functions et `100%` lines
-    - `files.service.ts` monté à `95.08%` statements et `100%` lines
-    - `storage.service.ts` monté à `95.56%` statements, `82.06%` branches, `100%` functions et `100%` lines
+    - `files.service.ts` monté à `97.7%` statements, `92.1%` branches, `97.29%` functions et `100%` lines
+    - `storage.service.ts` monté à `98.89%` statements, `94.48%` branches, `100%` functions et `100%` lines
     - `vault` monté à `98.31%` statements, `81.22%` branches, `98.38%` functions et `98.42%` lines
     - `vaultwarden-bridge.service.ts` monté à `97.31%` statements, `75.45%` branches, `97.29%` functions et `97.51%` lines
     - `config.ts` remonté à `78.62%` statements et `84.34%` lines
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
+
+## Prochaines étapes immédiates
+
+- `Étape 1`
+  - terminé sur `files.service.ts` et `storage.service.ts`
+  - helpers privés, fallbacks `||`/`??`, tris, MIME et cas `EXDEV` couverts en priorité
+- `Étape 2`
+  - en cours
+  - reprendre `monitoring.service.ts` et `vaultwarden-bridge.service.ts` seulement sur les branches défensives à faible coût
+  - éviter tout refactor lourd tant que le gain vient encore de tests ciblés
+- `Étape 3`
+  - faire un nouveau point global de couverture API
+  - décider ensuite si on pousse vers `95%` branches global API ou si on ferme d'abord quelques reliquats front par fichier
+- `Étape 4`
+  - ne toucher au `shared` que si du runtime exécutable supplémentaire apparaît
+  - éviter de surtester des DTO purement typés
 
 ## Avancement réel
 
@@ -144,6 +160,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
   - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
+  - l'API est remontée à `94.73%` statements et `81.22%` branches, avec `files.service.ts` et `storage.service.ts` désormais au-dessus de `92%` branches
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -209,6 +226,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
   - `auth.service.ts` est au-dessus de `95%` branches
   - `storage.service.ts` est à `100%` functions/lines
+  - `files.service.ts` est remonté à `92.1%` branches
+  - `storage.service.ts` est remonté à `94.48%` branches
   - reliquat strict uniquement sur des branches faibles de `files.service.ts` / `storage.service.ts`
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
@@ -347,14 +366,16 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `monitoring.service.spec.ts` étendu sur fallbacks système, sessions, `df`, absence de disques et helpers numériques
   - `files.service.spec.ts` étendu sur erreurs ZIP, upload inter-device, flux read stream, suppression/déplacement de dossiers et garde-fous de chemins
   - `storage.service.spec.ts` étendu sur redondance move/delete, suppression fichier/dossier, EXDEV dossier, listage en race condition et garde anti-évasion
+  - `files.service.spec.ts` étendu sur tri dossier/fichier, defaults de config, extraction ZIP complète, MIME additionnels et helpers privés de fallback
+  - `storage.service.spec.ts` étendu sur volumes non par défaut, helpers MIME/path/name, fallbacks de propriétaire et erreurs rename non-`EXDEV`
   - `auth.service.spec.ts` étendu sur bootstrap admin, MFA invalide, refresh reuse, reset password incomplet et SMTP sans credentials
   - `auth.controller.spec.ts` étendu sur refresh bearer, cookies sécurisés, erreur service, requestId, mode reset par défaut et helpers privés de refresh
   - `auth.service.spec.ts` étendu sur helpers défensifs, erreurs bootstrap non-`Error`, displayName par défaut, `safeEmail`/`safeIp`, erreurs `bcrypt.compare` et MFA vide
 - reste à faire:
   - `auth.controller.ts` est désormais couvert à `100%`
   - `auth.service.ts` est désormais au-dessus du seuil `95%` statements/branches/functions/lines
-  - `files.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` lines
-  - `storage.service.ts` est désormais au-dessus du seuil `95%` statements et `100%` functions/lines
+  - `files.service.ts` est désormais au-dessus de `97%` statements et `92%` branches
+  - `storage.service.ts` est désormais au-dessus de `98%` statements et `94%` branches
   - il reste seulement des branches faibles sur `files.service.ts` et `storage.service.ts` si on exige `95%` branches par fichier
 
 ### Lot 3 - Shared
@@ -486,7 +507,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - reste à faire:
   - lot 5 considéré terminé pour statements/functions/lines
   - les branches de `monitoring.service.ts` et `vaultwarden-bridge.service.ts` restent basses, mais les statements/functions/lines sont au-dessus du seuil
-  - traiter ensuite les branches faibles `files.service.ts` / `storage.service.ts` seulement si on veut `95%` branches par fichier
+  - `files.service.ts` et `storage.service.ts` ne sont plus prioritaires
+  - traiter ensuite `monitoring.service.ts` / `vaultwarden-bridge.service.ts` pour le prochain gain API de branches
 
 ### Lot 6 - Front composants complexes
 
