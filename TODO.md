@@ -75,42 +75,37 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
-  - Statements: `98.62%`
-  - Branches: `93.01%`
+  - Statements: `99.04%`
+  - Branches: `95.32%`
   - Functions: `98.01%`
-  - Lines: `99.64%`
+  - Lines: `99.68%`
   - statut:
-    - lot 2 terminé sur statements/functions/lines
-    - lot 5 terminé sur statements/functions/lines
-    - `auth` monté à `98.87%` statements, `94.53%` branches, `100%` functions et `99.29%` lines
+    - lot 2 terminé sur les quatre métriques
+    - lot 5 terminé sur les quatre métriques globales
+    - `auth` monté à `99.1%` statements, `95.31%` branches, `100%` functions et `99.52%` lines
     - `auth.controller.ts` couvert à `100%`
     - `auth.service.ts` monté à `99.26%` statements, `95.83%` branches, `100%` functions et `99.25%` lines
-    - jalon 1 API atteint sur les `lines` et `functions`
-    - jalon 4 API atteint sur les `statements`, `functions` et `lines`
+    - jalon 1 API atteint
+    - jalon 4 API atteint sur les `statements`, `branches`, `functions` et `lines`
     - `vault.service.ts` couvert à `100%` statements/functions/lines et `98.63%` branches
-    - `monitoring.service.ts` remonté au-dessus de `49%` statements
-    - `vaultwarden-bridge.service.ts` monté au-dessus de `80%` statements/lines
-    - `security-event.service.ts` monté au-dessus de `98%` statements/lines
     - `ephemeral-state.service.ts` monté à `100%`
-    - `error-log.service.ts` monté au-dessus de `94%` statements
-    - `monitoring.service.ts` monté à `95.24%` statements, `76.12%` branches, `98.33%` functions et `100%` lines
-    - `files.service.ts` monté à `97.7%` statements, `92.1%` branches, `97.29%` functions et `100%` lines
-    - `storage.service.ts` monté à `98.89%` statements, `94.48%` branches, `100%` functions et `100%` lines
-    - `vault` monté à `99.81%` statements, `85.32%` branches, `98.38%` functions et `100%` lines
-    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `91.36%` branches, `97.29%` functions et `100%` lines
+    - `files.service.ts` monté à `99.01%` statements, `98.24%` branches, `97.29%` functions et `100%` lines
+    - `storage.service.ts` monté à `99.16%` statements, `96.55%` branches, `100%` functions et `100%` lines
+    - `vault` monté à `99.81%` statements, `95.22%` branches, `98.38%` functions et `100%` lines
+    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `94.09%` branches, `97.29%` functions et `100%` lines
     - `admin/acl-rules.service.ts` monté à `97.33%` statements, `94.11%` branches, `100%` functions et `96.36%` lines
     - `config.ts` remonté à `92.36%` statements, `93.8%` branches, `100%` functions et `100%` lines
-    - `error-log.service.ts` couvert à `100%` statements/functions/lines et `93.75%` branches
-    - `storage-volumes.ts` couvert à `100%` statements/functions/lines et `90.32%` branches
+    - `error-log.service.ts` couvert à `100%` sur les quatre métriques
+    - `storage-volumes.ts` couvert à `100%` statements/functions/lines et `96.77%` branches
     - `upload-temp.ts` couvert à `100%`
     - `security-event.service.ts` monté à `100%` statements/functions/lines et `97.5%` branches
     - `multer-exception.filter.ts` couvert à `100%`
     - `files.controller.ts` monté à `100%` statements/functions/lines et `92.85%` branches
     - `storage.controller.ts` monté à `100%` statements/functions/lines et `97.72%` branches
-    - `monitoring.service.ts` remonté à `97.96%` statements, `88.28%` branches, `98.33%` functions et `100%` lines
-    - `vaultwarden-bridge.service.ts` monté à `99.7%` statements, `91.36%` branches, `97.29%` functions et `100%` lines
+    - `monitoring.service.ts` remonté à `99.54%` statements, `94.14%` branches, `98.33%` functions et `100%` lines
     - `config.validation.ts` couvert à `100%` statements/functions/lines et `92.3%` branches
-    - `users.service.ts` couvert à `100%` statements/functions/lines et `94.28%` branches
+    - `users.service.ts` couvert à `100%` statements/functions/lines et `97.14%` branches
+    - `mfa.util.ts` monté à `97.29%` statements, `71.42%` branches, `100%` functions et `100%` lines
 - `personal-cloud-shared`
   - base de tests runtime créée
   - lot 3 démarré
@@ -154,10 +149,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `common/pagination`
     - `index`
 - en cours:
-  - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
-  - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
-  - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
-  - l'API est remontée à `98.62%` statements, `93.01%` branches, `98.01%` functions et `99.64%` lines
+  - rien de bloquant sur `front` ou `api`: les seuils globaux `95%` sont atteints
+  - `shared` reste à surveiller seulement si du runtime exécutable supplémentaire apparaît
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -218,31 +211,31 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `core/ui` est repassé au-dessus de `95%` statements/functions/lines avec `breadcrumbs.component.ts` couvert à `100%`
   - `core/media` est couvert à `100%`
   - `core/theme` est couvert à `100%`
-- `Lot 2 - API auth + files + storage`: terminé sur statements/functions/lines
+- `Lot 2 - API auth + files + storage`: terminé
   - `auth.controller.ts` est à `100%`
   - `auth.service.ts`, `files.service.ts` et `storage.service.ts` sont au-dessus de `95%` statements/lines
   - `auth.service.ts` est au-dessus de `95%` branches
   - `storage.service.ts` est à `100%` functions/lines
-  - `files.service.ts` est remonté à `92.1%` branches
-  - `storage.service.ts` est remonté à `94.48%` branches
-  - reliquat strict uniquement sur des branches faibles de `files.service.ts` / `storage.service.ts`
+  - `files.service.ts` est remonté à `98.24%` branches
+  - `storage.service.ts` est remonté à `96.55%` branches
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
   - `google-callback.component.ts`, `register.component.ts`, `forgot-password.component.ts` et `reset-password.component.ts` sont couverts à `100%`, ce qui remonte `features/auth`
   - `raw-develop.component.spec.ts` couvre maintenant les ajustements locaux masqués, l'overlay et les guards de preview
   - `settings.service.ts` et `user-profile.service.ts` sont couverts à `100%`, ce qui remonte `features/settings/services` à `100%`
-- `Lot 5 - API modules restants`: terminé sur statements/functions/lines
+- `Lot 5 - API modules restants`: terminé
   - `vault` est au-dessus de `95%` statements/lines
   - `monitoring.service.ts` est au-dessus de `95%` statements/functions/lines
   - `vault.service.ts` est à `100%` statements/functions/lines et `98.63%` branches
-  - reliquat strict uniquement sur les branches faibles de `vaultwarden-bridge.service.ts` / `monitoring.service.ts`
+  - `monitoring.service.ts` et `vaultwarden-bridge.service.ts` sont désormais tous les deux au-dessus de `94%` branches
 - `Lot 6 - Front composants complexes`: bien avancé
   - `albums.component.ts` est couvert à `100%`
   - `notes.component.ts` est remonté au-dessus de `92%` branches
   - `share-panel.component.ts`, `advanced-section.component.ts` et `raw-develop.service.ts` ont reçu des tests de branches ciblés
-- `Lot 7 - Finition et seuils`: démarré
+- `Lot 7 - Finition et seuils`: terminé
   - seuil global front `95%` atteint sur les quatre métriques
+  - seuil global API `95%` atteint sur les quatre métriques
 
 ### Lot 0 - Base de référence
 
@@ -696,8 +689,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Prochaines étapes
 
-- pousser un lot API quasi exclusif sur `personal-cloud-api/src/monitoring/monitoring.service.ts`
-- garder `vaultwarden-bridge.service.ts` en second levier seulement si le gain sur `monitoring` se tasse
-- objectif du prochain point:
-  - franchir le plus vite possible la zone `94%+` branches côté API avant toute autre reprise
-- ne relancer un chantier `shared` que si du runtime exécutable supplémentaire apparaît
+- aucun lot obligatoire restant sur `front` ou `api` pour l'objectif `95%`
+- conserver seulement des reprises optionnelles:
+  - durcir quelques branches défensives résiduelles si elles ont une vraie valeur métier
+  - élargir `shared` uniquement si du runtime exécutable supplémentaire apparaît
