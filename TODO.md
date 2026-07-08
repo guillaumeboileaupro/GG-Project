@@ -7,8 +7,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `98.76%`
-  - Branches: `91.77%`
+  - Statements: `98.74%`
+  - Branches: `95.01%`
   - Functions: `99.18%`
   - Lines: `99.38%`
   - statut:
@@ -16,8 +16,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - base de tests front stabilisée
     - détection automatique de `CHROME_BIN` ajoutée
     - launcher Karma `ChromeHeadlessNoSandbox` ajouté pour fiabiliser les runs locaux/sandboxés
-    - `core/api` monté à `99.79%` statements, `81.93%` branches, `100%` functions et `99.78%` lines
-    - `api.service.ts` monté à `99.76%` statements, `81.81%` branches, `100%` functions et `99.74%` lines
+    - `core/api` monté à `99.79%` statements, `96.12%` branches, `100%` functions et `99.78%` lines
+    - `api.service.ts` monté à `99.76%` statements, `96.1%` branches, `100%` functions et `99.74%` lines
     - `endpoints.ts` couvert à `100%`
     - `layout.service.ts`, `shell.component.ts`, `topbar.component.ts` et `sidebar.component.ts` maintenant largement couverts
     - `core/layout` monté à `98.34%` statements, `93.33%` branches, `96.1%` functions et `99.02%` lines
@@ -39,8 +39,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` et `global-audio-player.service.ts` couverts à `100%`
     - `core/theme` et `theme.service.ts` couverts à `100%`
-    - `features/auth` monté à `99.6%` statements, `86%` branches, `100%` functions et `99.59%` lines
-    - `google-callback.component.ts` couvert à `100%`
+    - `features/auth` monté à `99.6%` statements, `98%` branches, `100%` functions et `99.59%` lines
+    - `google-callback.component.ts`, `register.component.ts`, `forgot-password.component.ts` et `reset-password.component.ts` couverts à `100%`
     - `login.component.ts` monté à `98.92%` statements, `94.28%` branches, `100%` functions et `98.92%` lines
     - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
     - `drive.component.ts` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
@@ -52,28 +52,28 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `features/settings/services` couvert à `100%`
     - `settings.service.ts` couvert à `100%`
     - `user-profile.service.ts` couvert à `100%`
-    - `features/settings/sections` monté à `98.89%` statements, `96.33%` branches, `98.29%` functions et `99.25%` lines
+    - `features/settings/sections` monté à `98.89%` statements, `98.16%` branches, `98.29%` functions et `99.25%` lines
     - `appearance-section.component.ts`, `notifications-section.component.ts` et `security-section.component.ts` couverts à `100%`
     - `account-section.component.ts` couvert à `100%`
-    - `advanced-section.component.ts` monté à `99.33%` statements, `91.89%` branches, `100%` functions et `100%` lines
+    - `advanced-section.component.ts` monté à `99.33%` statements, `97.29%` branches, `100%` functions et `100%` lines
     - `google-section.component.ts` monté à `97.18%` statements, `100%` branches, `94.44%` functions et `96.96%` lines
     - `privacy-section.component.ts` couvert à `100%`
     - `profile-section.component.ts` monté à `98.11%` statements, `96%` branches, `96%` functions et `98.96%` lines
-    - `share-panel.component.ts` monté à `100%` statements, `94%` branches, `100%` functions et `100%` lines
-    - `features/albums` monté à `100%` statements, `86.59%` branches, `100%` functions et `100%` lines
-    - `albums.component.ts` couvert à `100%` statements/functions/lines et `86.59%` branches
-    - `features/notes` monté à `99.24%` statements, `84.21%` branches, `98.96%` functions et `99.57%` lines
-    - `notes.component.ts` monté à `99.55%` statements, `82.53%` branches, `98.63%` functions et `100%` lines
+    - `share-panel.component.ts` monté à `100%` statements, `98%` branches, `100%` functions et `100%` lines
+    - `features/albums` monté à `100%` statements, `100%` branches, `100%` functions et `100%` lines
+    - `albums.component.ts` couvert à `100%`
+    - `features/notes` monté à `99.24%` statements, `92.1%` branches, `98.96%` functions et `99.57%` lines
+    - `notes.component.ts` monté à `99.55%` statements, `92.06%` branches, `98.63%` functions et `100%` lines
     - `notes-api.service.ts` monté à `97.22%` statements, `92.3%` branches, `100%` functions et `96.77%` lines
     - `notes-state.service.ts` couvert à `100%`
     - `features/photos/raw-develop` monté à `97.46%` statements, `89.26%` branches, `99.06%` functions et `99.33%` lines
     - `raw-develop.component.ts` monté à `96.88%` statements, `90.22%` branches, `98.52%` functions et `99.18%` lines
-    - `raw-develop.service.ts` couvert à `100%` statements, `72.22%` branches, `100%` functions et `100%` lines
+    - `raw-develop.service.ts` couvert à `100%` statements, `94.44%` branches, `100%` functions et `100%` lines
     - `raw-develop.util.ts` couvert à `100%` statements, `96.15%` branches, `100%` functions et `100%` lines
     - `features/photos/photos.component.ts` monté à `98.84%` statements, `97.3%` branches, `99.15%` functions et `99.52%` lines
     - jalon 2 front atteint sur statements et lines
     - jalon 3 front atteint sur statements et lines
-    - jalon 4 front atteint sur statements, functions et lines
+    - jalon 4 front atteint sur statements, branches, functions et lines
 - `personal-cloud-api`
   - Statements: `94.09%`
   - Branches: `79.05%`
@@ -142,8 +142,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `index`
 - en cours:
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
-  - remontée du front vers le jalon 4 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
-  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`, et à `91.77%` sur `branches`
+  - finition côté front sur quelques branches résiduelles ciblées malgré le seuil global atteint
+  - le front est désormais au-dessus de `95%` sur `statements`, `branches`, `functions` et `lines`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -213,7 +213,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
-  - `google-callback.component.ts` est couvert à `100%`, ce qui remonte `features/auth`
+  - `google-callback.component.ts`, `register.component.ts`, `forgot-password.component.ts` et `reset-password.component.ts` sont couverts à `100%`, ce qui remonte `features/auth`
   - `raw-develop.component.spec.ts` couvre maintenant les ajustements locaux masqués, l'overlay et les guards de preview
   - `settings.service.ts` et `user-profile.service.ts` sont couverts à `100%`, ce qui remonte `features/settings/services` à `100%`
 - `Lot 5 - API modules restants`: terminé sur statements/functions/lines
@@ -221,8 +221,12 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `monitoring.service.ts` est au-dessus de `95%` statements/functions/lines
   - `vault.service.ts` est à `100%` statements/functions/lines et `98.63%` branches
   - reliquat strict uniquement sur les branches faibles de `vaultwarden-bridge.service.ts` / `monitoring.service.ts`
-- `Lot 6 - Front composants complexes`: démarré
-- `Lot 7 - Finition et seuils`: non commencé
+- `Lot 6 - Front composants complexes`: bien avancé
+  - `albums.component.ts` est couvert à `100%`
+  - `notes.component.ts` est remonté au-dessus de `92%` branches
+  - `share-panel.component.ts`, `advanced-section.component.ts` et `raw-develop.service.ts` ont reçu des tests de branches ciblés
+- `Lot 7 - Finition et seuils`: démarré
+  - seuil global front `95%` atteint sur les quatre métriques
 
 ### Lot 0 - Base de référence
 
