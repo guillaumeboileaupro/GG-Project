@@ -7,10 +7,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ## État actuel
 
 - `personal-cloud-front`
-  - Statements: `98.64%`
-  - Branches: `91.45%`
+  - Statements: `98.76%`
+  - Branches: `91.77%`
   - Functions: `99.18%`
-  - Lines: `99.29%`
+  - Lines: `99.38%`
   - statut:
     - lot 1 bien relancé
     - base de tests front stabilisée
@@ -39,7 +39,8 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `snackbar-container.component.ts` couvert à `100%` statements/functions/lines
     - `core/media` et `global-audio-player.service.ts` couverts à `100%`
     - `core/theme` et `theme.service.ts` couverts à `100%`
-    - `features/auth` monté à `97.26%` statements, `80%` branches, `100%` functions et `97.95%` lines
+    - `features/auth` monté à `99.6%` statements, `86%` branches, `100%` functions et `99.59%` lines
+    - `google-callback.component.ts` couvert à `100%`
     - `login.component.ts` monté à `98.92%` statements, `94.28%` branches, `100%` functions et `98.92%` lines
     - `features/drive` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
     - `drive.component.ts` monté à `96.48%` statements, `87.56%` branches, `98.13%` functions et `97.77%` lines
@@ -142,7 +143,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - en cours:
   - finition côté API vers le jalon 4, avec reliquats surtout sur les branches
   - remontée du front vers le jalon 4 via `core`, `features/drive`, `features/settings`, `features/albums`, `features/notes` et `features/photos`
-  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`, et à `91.45%` sur `branches`
+  - le front est désormais au-dessus de `95%` sur `statements`, `functions` et `lines`, et à `91.77%` sur `branches`
 - non commencé:
   - aucun des gros leviers API prioritaires n'est totalement vierge
 
@@ -212,6 +213,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - `Lot 3 - Shared`: base faite, à compléter seulement si du vrai runtime apparaît
 - `Lot 4 - Front features à fort rendement`: bien avancé
   - `features/auth`, `features/drive`, `features/settings/services`, plusieurs sections `settings`, `share-panel`, `features/albums`, `features/notes`, `features/photos/raw-develop` et `features/photos/photos.component.ts` sont largement couverts
+  - `google-callback.component.ts` est couvert à `100%`, ce qui remonte `features/auth`
   - `raw-develop.component.spec.ts` couvre maintenant les ajustements locaux masqués, l'overlay et les guards de preview
   - `settings.service.ts` et `user-profile.service.ts` sont couverts à `100%`, ce qui remonte `features/settings/services` à `100%`
 - `Lot 5 - API modules restants`: terminé sur statements/functions/lines
