@@ -41,7 +41,7 @@ Le fichier ouvert actuellement est déjà couvert et vert :
 
 Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
 
-- Suite backend réellement verte : `35` suites, `358` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
+- Suite backend réellement verte : `35` suites, `361` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
 - `jest.config.js` n'a toujours pas de `collectCoverageFrom`.
 - Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
 
@@ -51,7 +51,7 @@ Statut synthétique par bloc :
 |---|---|---|
 | Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files`, `storage`, `shares` et `drive` sont maintenant testes sur plusieurs garde-fous critiques. Le principal reste la documentation explicite de la regle de resolution de chemin. |
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts`, `refresh-auth.guard.ts` et `admin.controller.ts` sont testes. Les points restants sont surtout des validations de couverture fonctionnelle complete et quelques cas limites auth. |
-| Bloc 3 — Services sensibles | `partiel avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts. Le principal reste a verifier ici est l'absence de fuite de secrets/contenus sensibles dans toutes les erreurs et logs. |
+| Bloc 3 — Services sensibles | `avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts, y compris sur plusieurs cas de redaction d'erreurs/logs sensibles. Le reste releve surtout d'un durcissement complementaire si de nouveaux connecteurs apparaissent. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
 | Bloc 5 — Exposition reseau / prod | `partiel` | Il existe des garde-fous config (`FORCE_HTTPS`, CORS, CSRF, Swagger) et des scripts `env-audit`, `security-audit`, `doctor`, `network-exposure-check`. Il manque encore une validation lot complete et centralisee cote TODO. |
 | Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test. La documentation est presente, mais le lot n'est pas encore clos formellement ici. |
@@ -945,7 +945,7 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 - [x] Ajouter ou compléter les tests de `src/vault/vaultwarden-bridge.service.ts`.
 - [x] Ajouter ou compléter les tests de `src/mail/google.service.ts`.
 - [x] Ajouter ou compléter les tests de `src/public-contact/public-contact.service.ts`.
-- [ ] Vérifier qu'aucun secret, token ou contenu sensible ne peut apparaître dans les erreurs ou les logs.
+- [x] Vérifier qu'aucun secret, token ou contenu sensible ne peut apparaître dans les erreurs ou les logs.
 
 ### Bloc 4 — Uploads dangereux
 
