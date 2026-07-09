@@ -86,7 +86,7 @@ down-front:
 	$(call run_logged,env COMPOSE_PROFILES=front $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) rm -f -s front down)
 
 down-prod:
-	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down)
+	$(call run_logged,env COMPOSE_PROFILES=mail,ops,vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down)
 
 restart: down up
 
@@ -113,16 +113,16 @@ password-manager-logs:
 	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 vaultwarden)
 
 logs-prod:
-	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s))
+	$(call run_logged,env COMPOSE_PROFILES=mail,ops,vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s))
 
 password-manager-up-prod:
-	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; docker network inspect "$${PROJECT}_vault" >/dev/null 2>&1 || docker network create "$${PROJECT}_vault" >/dev/null; docker volume inspect "$${PROJECT}_vaultwarden_data" >/dev/null 2>&1 || docker volume create "$${PROJECT}_vaultwarden_data" >/dev/null; $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d vaultwarden')
+	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; docker network inspect "$${PROJECT}_vault" >/dev/null 2>&1 || docker network create "$${PROJECT}_vault" >/dev/null; docker volume inspect "$${PROJECT}_vaultwarden_data" >/dev/null 2>&1 || docker volume create "$${PROJECT}_vaultwarden_data" >/dev/null; COMPOSE_PROFILES=vault $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d vaultwarden')
 
 password-manager-down-prod:
-	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop vaultwarden)
+	$(call run_logged,env COMPOSE_PROFILES=vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop vaultwarden)
 
 password-manager-logs-prod:
-	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 vaultwarden)
+	$(call run_logged,env COMPOSE_PROFILES=vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 vaultwarden)
 
 password-manager-backup-key-init:
 	$(call run_logged,bash scripts/security/password_manager_init_backup_key.sh)

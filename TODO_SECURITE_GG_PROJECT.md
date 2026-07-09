@@ -53,14 +53,14 @@ Statut synthétique par bloc :
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts`, `refresh-auth.guard.ts` et `admin.controller.ts` sont testes. Les points restants sont surtout des validations de couverture fonctionnelle complete et quelques cas limites auth. |
 | Bloc 3 — Services sensibles | `avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts, y compris sur plusieurs cas de redaction d'erreurs/logs sensibles. Le reste releve surtout d'un durcissement complementaire si de nouveaux connecteurs apparaissent. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
-| Bloc 5 — Exposition reseau / prod | `partiel avance` | La config prod et Traefik ont ete verifies, `env_audit`, `network_exposure_check` et `security_audit` passent, et la synthese est documentee dans `docs/security/NETWORK_PROD_VERIFICATION.md`. Le point restant est de figer explicitement quels modules restent optionnels par defaut en prod, en particulier Vaultwarden. |
+| Bloc 5 — Exposition reseau / prod | `avance` | La config prod et Traefik ont ete verifies, `env_audit`, `network_exposure_check` et `security_audit` passent, et la synthese est documentee dans `docs/security/NETWORK_PROD_VERIFICATION.md`. Mailu, Dozzle et maintenant Vaultwarden sont explicites via des profils/commandes dedies en production. |
 | Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` ont ete valides en runtime le `2026-07-09` avec dump Mongo, archives `storage_*`, archive `vaultwarden_data`, checksums et restauration Mongo dans une base temporaire supprimee ensuite. Il reste a valider une restauration volume sur emplacement separe. |
 | Bloc 7 — Couverture globale | `partiel avance` | `collectCoverageFrom` progressif est actif sur les fichiers executables critiques. Le rapport met maintenant en evidence les zones encore a `0%`, notamment `calendar`, `contacts`, `cv`, `settings`, `weather`, `welcome` et plusieurs controllers non testes. |
 
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
-- Prochaine cible la plus rentable : formaliser le statut des modules optionnels en production, surtout Vaultwarden, pour savoir s'il doit rester dans le socle prod ou passer derriere une activation explicite.
+- Prochaine cible la plus rentable : scanner le repo pour secrets versionnes, cles ou tokens encore presents dans les fichiers de configuration.
 
 ---
 
@@ -955,7 +955,7 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 - [x] Vérifier Traefik dashboard non public.
 - [x] Vérifier ports exposés.
 - [x] Vérifier `security_audit.sh` avec accès Docker.
-- [ ] Vérifier modules optionnels non lancés par défaut.
+- [x] Vérifier modules optionnels non lancés par défaut.
 
 ### Bloc 6 — Backup / restore
 

@@ -44,6 +44,7 @@ echo "ENV=production"
 echo "Env file source: $ENV_FILE"
 echo "Compose files: $COMPOSE_FILE_BASE + $COMPOSE_FILE_PROD"
 echo "DOMAIN_BASE=${DOMAIN_BASE:-unset}"
+echo "Optional profiles: ${COMPOSE_PROFILES:-none} (Vaultwarden stays disabled unless profile 'vault' is enabled or password-manager-up-prod is used)"
 
 echo "Running env security audit..."
 bash scripts/security/env_audit.sh "$ENV_FILE"

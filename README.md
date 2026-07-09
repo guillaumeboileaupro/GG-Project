@@ -199,6 +199,8 @@ Production start:
 1. Create `personal-cloud-infra/.env.prod` with production values.
 2. Fill production values and strong secrets.
 3. `make up-prod`
+4. Enable optional prod modules only when needed:
+   - Vaultwarden: `make password-manager-up-prod` or `COMPOSE_PROFILES=vault make up-prod`
 
 Production routing policy:
 - frontend: `https://${DOMAIN_BASE}` via `Host(\`${DOMAIN_BASE}\`)`
@@ -210,6 +212,7 @@ Production HTTPS:
 - HTTP automatically redirects to HTTPS
 - Let's Encrypt certificates are auto-issued and renewed
 - ACME state is persisted at `personal-cloud-infra/traefik/acme/acme.json`
+- Vaultwarden is no longer started by default in prod; it is behind the Compose profile `vault`
 
 Local behavior remains unchanged:
 - `make up` keeps local HTTP workflow for `localhost` development

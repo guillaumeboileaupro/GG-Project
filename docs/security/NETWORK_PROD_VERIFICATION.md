@@ -67,8 +67,8 @@ Le contrôle a bien été relancé avec accès Docker dans cette session.
 
 - Mailu est bien derrière le profil Compose `mail` et n'est donc pas lancé par défaut.
 - Dozzle est bien derrière le profil `ops` et n'est donc pas lancé par défaut.
-- Vaultwarden n'est pas derrière un profil Compose en prod : il est actuellement traité comme composant du socle prod, pas comme module optionnel.
+- Vaultwarden est maintenant derrière le profil Compose `vault` en prod et n'est donc plus lancé par défaut par `make up-prod`.
 
 ## Points encore ouverts
 
-1. Décider si Vaultwarden doit rester dans le socle prod ou passer derrière une activation explicite.
+1. Scanner le repo pour secrets versionnés, clés ou tokens encore présents dans les fichiers de configuration.
