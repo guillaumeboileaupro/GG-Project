@@ -185,15 +185,15 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Lire les services fichiers / storage / drive / shares.
-- [ ] Identifier la fonction qui résout les chemins disque.
-- [ ] Ajouter tests sur refus de `../`.
-- [ ] Ajouter tests sur refus de chemin absolu.
-- [ ] Ajouter tests sur tentative de sortir de la racine utilisateur.
-- [ ] Ajouter tests sur isolation entre deux utilisateurs.
-- [ ] Ajouter tests sur download hors périmètre.
-- [ ] Ajouter tests sur rename / move hors périmètre.
-- [ ] Ajouter tests sur suppression hors périmètre.
+- [x] Lire les services fichiers / storage / drive / shares.
+- [x] Identifier la fonction qui résout les chemins disque.
+- [x] Ajouter tests sur refus de `../`.
+- [x] Ajouter tests sur refus de chemin absolu.
+- [x] Ajouter tests sur tentative de sortir de la racine utilisateur.
+- [x] Ajouter tests sur isolation entre deux utilisateurs.
+- [x] Ajouter tests sur download hors périmètre.
+- [x] Ajouter tests sur rename / move hors périmètre.
+- [x] Ajouter tests sur suppression hors périmètre.
 - [ ] Documenter la règle de résolution de chemin.
 
 Fichiers probables :
@@ -235,14 +235,14 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Lire la config API.
-- [ ] Lire les scripts `env-audit` / `security-audit` s'ils existent.
-- [ ] Vérifier que les secrets critiques sont obligatoires en prod.
-- [ ] Vérifier que les secrets critiques ont une longueur minimale.
-- [ ] Vérifier que `FORCE_HTTPS=true` est obligatoire en prod.
-- [ ] Vérifier que Swagger n'est pas exposé en prod par défaut.
-- [ ] Vérifier que CORS est strict en prod.
-- [ ] Ajouter tests ou checks de config prod faible.
+- [x] Lire la config API.
+- [x] Lire les scripts `env-audit` / `security-audit` s'ils existent.
+- [x] Vérifier que les secrets critiques sont obligatoires en prod.
+- [x] Vérifier que les secrets critiques ont une longueur minimale.
+- [x] Vérifier que `FORCE_HTTPS=true` est obligatoire en prod.
+- [x] Vérifier que Swagger n'est pas exposé en prod par défaut.
+- [x] Vérifier que CORS est strict en prod.
+- [x] Ajouter tests ou checks de config prod faible.
 - [ ] Scanner le repo pour `.env`, tokens, clés privées, secrets Google, JWT, refresh tokens.
 
 Fichiers probables :
@@ -287,15 +287,15 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Lire auth service / controller / guards / strategies.
-- [ ] Vérifier login / register / refresh / logout.
+- [x] Lire auth service / controller / guards / strategies.
+- [x] Vérifier login / register / refresh / logout.
 - [ ] Tester token expiré.
-- [ ] Tester refresh invalide.
-- [ ] Tester logout puis refresh.
-- [ ] Tester utilisateur supprimé ou désactivé si applicable.
-- [ ] Tester cookie flags si l'API utilise des cookies.
-- [ ] Tester CSRF si la protection existe.
-- [ ] Vérifier que les erreurs auth ne donnent pas d'information excessive.
+- [x] Tester refresh invalide.
+- [x] Tester logout puis refresh.
+- [x] Tester utilisateur supprimé ou désactivé si applicable.
+- [x] Tester cookie flags si l'API utilise des cookies.
+- [x] Tester CSRF si la protection existe.
+- [x] Vérifier que les erreurs auth ne donnent pas d'information excessive.
 
 Fichiers probables :
 
@@ -336,12 +336,12 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Lire `admin.controller.ts`.
-- [ ] Lire les guards admin.
-- [ ] Tester non authentifié refusé.
-- [ ] Tester authentifié non admin refusé.
-- [ ] Tester admin autorisé.
-- [ ] Vérifier les actions destructrices.
+- [x] Lire `admin.controller.ts`.
+- [x] Lire les guards admin.
+- [x] Tester non authentifié refusé.
+- [x] Tester authentifié non admin refusé.
+- [x] Tester admin autorisé.
+- [x] Vérifier les actions destructrices.
 - [ ] Vérifier les réponses en cas d'erreur service.
 - [ ] Vérifier que les routes admin ne renvoient pas de secrets.
 
@@ -378,10 +378,10 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Tester `vault.service.ts`.
-- [ ] Tester `vaultwarden-bridge.service.ts`.
+- [x] Tester `vault.service.ts`.
+- [x] Tester `vaultwarden-bridge.service.ts`.
 - [ ] Tester `mail/google.service.ts`.
-- [ ] Tester `public-contact.service.ts`.
+- [x] Tester `public-contact.service.ts`.
 - [ ] Vérifier absence de token / secret / payload sensible dans erreurs et logs.
 - [ ] Mock complet des dépendances externes.
 - [ ] Tester timeouts / réponses invalides si mockable.
@@ -927,47 +927,47 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 
 ### Bloc 1 — Fichiers / path traversal / isolation utilisateur
 
-- [ ] Identifier le service central de résolution de chemin.
-- [ ] Ajouter des tests sur refus de `../`.
-- [ ] Ajouter des tests sur refus de chemins absolus.
-- [ ] Ajouter des tests sur refus de sortie de racine utilisateur.
-- [ ] Ajouter des tests sur accès croisé entre utilisateurs.
-- [ ] Ajouter des tests sur rename / move hors périmètre.
-- [ ] Ajouter des tests sur delete hors périmètre.
-- [ ] Ajouter des tests sur download hors périmètre.
+- [x] Identifier le service central de résolution de chemin.
+- [x] Ajouter des tests sur refus de `../`.
+- [x] Ajouter des tests sur refus de chemins absolus.
+- [x] Ajouter des tests sur refus de sortie de racine utilisateur.
+- [x] Ajouter des tests sur accès croisé entre utilisateurs.
+- [x] Ajouter des tests sur rename / move hors périmètre.
+- [x] Ajouter des tests sur delete hors périmètre.
+- [x] Ajouter des tests sur download hors périmètre.
 
 ### Bloc 2 — Sécurité / auth / accès
 
 - [x] Ajouter ou compléter les tests de `src/common/security.middleware.ts`.
 - [x] Identifier les guards / strategies auth non testés.
 - [ ] Ajouter les tests manquants sur les guards critiques.
-- [ ] Ajouter ou compléter les tests de `src/users/users.service.ts`.
+- [x] Ajouter ou compléter les tests de `src/users/users.service.ts`.
 - [x] Ajouter ou compléter les tests de `src/admin/admin.controller.ts`.
 - [ ] Vérifier que les tests couvrent utilisateur non connecté, utilisateur non autorisé et utilisateur autorisé.
 
 ### Bloc 3 — Services sensibles
 
-- [ ] Ajouter ou compléter les tests de `src/vault/vault.service.ts`.
-- [ ] Ajouter ou compléter les tests de `src/vault/vaultwarden-bridge.service.ts`.
+- [x] Ajouter ou compléter les tests de `src/vault/vault.service.ts`.
+- [x] Ajouter ou compléter les tests de `src/vault/vaultwarden-bridge.service.ts`.
 - [ ] Ajouter ou compléter les tests de `src/mail/google.service.ts`.
 - [x] Ajouter ou compléter les tests de `src/public-contact/public-contact.service.ts`.
 - [ ] Vérifier qu'aucun secret, token ou contenu sensible ne peut apparaître dans les erreurs ou les logs.
 
 ### Bloc 4 — Uploads dangereux
 
-- [ ] Identifier les contrôleurs / services d'upload.
-- [ ] Tester noms dangereux.
-- [ ] Tester chemins dangereux.
-- [ ] Tester taille maximale.
-- [ ] Tester MIME si restriction présente.
-- [ ] Tester isolation utilisateur.
+- [x] Identifier les contrôleurs / services d'upload.
+- [x] Tester noms dangereux.
+- [x] Tester chemins dangereux.
+- [x] Tester taille maximale.
+- [x] Tester MIME si restriction présente.
+- [x] Tester isolation utilisateur.
 
 ### Bloc 5 — Exposition réseau / prod
 
-- [ ] Vérifier `FORCE_HTTPS=true` en prod.
-- [ ] Vérifier Swagger non exposé en prod.
-- [ ] Vérifier CORS stricte en prod.
-- [ ] Vérifier rate-limit.
+- [x] Vérifier `FORCE_HTTPS=true` en prod.
+- [x] Vérifier Swagger non exposé en prod.
+- [x] Vérifier CORS stricte en prod.
+- [x] Vérifier rate-limit.
 - [ ] Vérifier Traefik dashboard non public.
 - [ ] Vérifier ports exposés.
 - [ ] Vérifier modules optionnels non lancés par défaut.
