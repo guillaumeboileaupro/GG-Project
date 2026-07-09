@@ -61,7 +61,7 @@ Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Les prochains lots les plus rentables restent :
-  1. `src/shares/shares.service.ts` ou `src/drive/drive.service.ts`
+  1. `src/drive/drive.service.ts`
   2. `src/notes/notes.service.ts` ou `src/photos/photos.service.ts`
   3. verification explicite des erreurs/logs sensibles dans les services critiques
   4. documentation de la regle de resolution de chemin
