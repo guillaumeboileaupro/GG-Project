@@ -84,6 +84,22 @@ if ! command -v ss >/dev/null 2>&1; then
   exit 1
 fi
 
+ss_output_file="$(mktemp)"
+ss_error_file="$(mktemp)"
+cleanup() {
+  rm -f "${ss_output_file}" "${ss_error_file}"
+}
+trap cleanup EXIT
+
+if ! ss -ltnH >"${ss_output_file}" 2>"${ss_error_file}"; then
+  ss_error="$(tr '\n' ' ' < "${ss_error_file}" | sed 's/[[:space:]]\+/ /g; s/^ //; s/ $//')"
+  echo "FAIL unable to inspect listening sockets via ss${ss_error:+: ${ss_error}}"
+  echo "status=fail"
+  echo "failures=1"
+  echo "warnings=0"
+  exit 1
+fi
+
 while IFS= read -r local_addr_port; do
   [[ -z "${local_addr_port}" ]] && continue
 
@@ -138,7 +154,7 @@ while IFS= read -r local_addr_port; do
     echo "WARN non-loopback TCP listener detected: ${addr}:${port}"
     WARNINGS=$((WARNINGS + 1))
   fi
-done < <(ss -ltnH | awk '{print $4}')
+done < <(awk '{print $4}' "${ss_output_file}")
 
 if command -v docker >/dev/null 2>&1; then
   docker_public="$(docker ps --format '{{.Names}}\t{{.Ports}}' 2>/dev/null | grep '0\.0\.0\.0:' || true)"

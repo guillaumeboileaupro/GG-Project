@@ -53,7 +53,7 @@ Statut synthétique par bloc :
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts`, `refresh-auth.guard.ts` et `admin.controller.ts` sont testes. Les points restants sont surtout des validations de couverture fonctionnelle complete et quelques cas limites auth. |
 | Bloc 3 — Services sensibles | `avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts, y compris sur plusieurs cas de redaction d'erreurs/logs sensibles. Le reste releve surtout d'un durcissement complementaire si de nouveaux connecteurs apparaissent. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
-| Bloc 5 — Exposition reseau / prod | `partiel` | Il existe des garde-fous config (`FORCE_HTTPS`, CORS, CSRF, Swagger) et des scripts `env-audit`, `security-audit`, `doctor`, `network-exposure-check`. Il manque encore une validation lot complete et centralisee cote TODO. |
+| Bloc 5 — Exposition reseau / prod | `partiel avance` | La config prod et Traefik ont ete verifies, `env_audit` et `network_exposure_check` ont ete relances, et la synthese est documentee dans `docs/security/NETWORK_PROD_VERIFICATION.md`. Il reste a relancer `security_audit` avec acces Docker et a trancher les modules optionnels par defaut. |
 | Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test. La documentation est presente, mais le lot n'est pas encore clos formellement ici. |
 | Bloc 7 — Couverture globale | `partiel avance` | `collectCoverageFrom` progressif est actif sur les fichiers executables critiques. Le rapport met maintenant en evidence les zones encore a `0%`, notamment `calendar`, `contacts`, `cv`, `settings`, `weather`, `welcome` et plusieurs controllers non testes. |
 
@@ -61,7 +61,7 @@ Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Prochaine cible la plus rentable :
-  1. verification lot complete sur exposition reseau / prod
+  1. backup / restore non destructif
 
 ---
 
@@ -444,14 +444,14 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Lire les fichiers Compose.
-- [ ] Lire la config Traefik.
-- [ ] Lister les ports exposés.
+- [x] Lire les fichiers Compose.
+- [x] Lire la config Traefik.
+- [x] Lister les ports exposés.
 - [ ] Vérifier que le core démarre sans modules optionnels.
 - [ ] Vérifier que les modules optionnels sont activables explicitement.
-- [ ] Vérifier dashboard Traefik non public sans protection.
-- [ ] Vérifier Swagger désactivé en prod.
-- [ ] Vérifier `FORCE_HTTPS=true` en prod.
+- [x] Vérifier dashboard Traefik non public sans protection.
+- [x] Vérifier Swagger désactivé en prod.
+- [x] Vérifier `FORCE_HTTPS=true` en prod.
 
 Fichiers probables :
 
@@ -953,8 +953,8 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 - [x] Vérifier Swagger non exposé en prod.
 - [x] Vérifier CORS stricte en prod.
 - [x] Vérifier rate-limit.
-- [ ] Vérifier Traefik dashboard non public.
-- [ ] Vérifier ports exposés.
+- [x] Vérifier Traefik dashboard non public.
+- [x] Vérifier ports exposés.
 - [ ] Vérifier modules optionnels non lancés par défaut.
 
 ### Bloc 6 — Backup / restore
