@@ -44,11 +44,7 @@
 Résultat observé :
 
 - `PASS` sur `.env` et `.env.local`
-- `WARN` sur `.env.prod`
-
-Warning restant :
-
-- `VAULTWARDEN_ADMIN_TOKEN` manquant
+- `PASS` sur `.env.prod`
 
 ### `network_exposure_check.sh`
 
@@ -75,5 +71,4 @@ Le contrôle a bien été relancé avec accès Docker dans cette session.
 
 ## Points encore ouverts
 
-1. Décider si `VAULTWARDEN_ADMIN_TOKEN` doit être requis en prod ou rester warning documenté.
-2. Décider si Vaultwarden doit rester dans le socle prod ou passer derrière une activation explicite.
+1. Décider si Vaultwarden doit rester dans le socle prod ou passer derrière une activation explicite.
