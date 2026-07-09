@@ -60,7 +60,7 @@ Statut synthétique par bloc :
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
-- Prochaine cible la plus rentable : faire tourner les secrets qui ont deja ete exposes dans l'historique Git, notamment ceux retires de `personal-cloud-front/Untitled-1.yml` et de `personal-cloud-infra/.env.local.example`.
+- Prochaine cible la plus rentable : faire tourner les secrets qui ont deja ete exposes dans l'historique Git, en suivant `docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md`, notamment ceux retires de `personal-cloud-front/Untitled-1.yml` et de `personal-cloud-infra/.env.local.example`.
 
 ---
 
