@@ -120,6 +120,12 @@ Security hardening variables:
 - Storage API uses disk IDs (`disk1`, `disk2`, `local`) and only exposes relative paths.
 - Files module stores per-user data under `/data/<userId>/...`.
 - Path traversal and absolute paths are rejected.
+- The backend never resolves a raw client path directly on disk:
+  - `files` resolves inside a dedicated user root
+  - `storage` / `drive` / `photos` / `shares` resolve from `(volumeId, storageKey)`
+  - final paths must stay under the configured mount path or user root
+  - symlinks are ignored or rejected on sensitive operations
+- Detailed rule: [docs/security/STORAGE_PATH_RESOLUTION.md](docs/security/STORAGE_PATH_RESOLUTION.md)
 
 ## File API summary (authenticated only)
 

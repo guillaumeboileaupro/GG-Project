@@ -42,26 +42,26 @@ Le fichier ouvert actuellement est déjà couvert et vert :
 Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
 
 - Suite backend réellement verte : `37` suites, `379` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
-- `jest.config.js` n'a toujours pas de `collectCoverageFrom`.
+- `jest.config.js` contient maintenant un `collectCoverageFrom` progressif centré sur les fichiers exécutables critiques.
 - Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
 
 Statut synthétique par bloc :
 
 | Bloc | Statut observé | Commentaire court |
 |---|---|---|
-| Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files`, `storage`, `shares` et `drive` sont maintenant testes sur plusieurs garde-fous critiques. Le principal reste la documentation explicite de la regle de resolution de chemin. |
+| Bloc 1 — Fichiers / path traversal / isolation utilisateur | `avance` | `files`, `storage`, `shares` et `drive` sont testes sur plusieurs garde-fous critiques, et la regle de resolution de chemin est maintenant documentee dans `docs/security/STORAGE_PATH_RESOLUTION.md`. |
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts`, `refresh-auth.guard.ts` et `admin.controller.ts` sont testes. Les points restants sont surtout des validations de couverture fonctionnelle complete et quelques cas limites auth. |
 | Bloc 3 — Services sensibles | `avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts, y compris sur plusieurs cas de redaction d'erreurs/logs sensibles. Le reste releve surtout d'un durcissement complementaire si de nouveaux connecteurs apparaissent. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
 | Bloc 5 — Exposition reseau / prod | `partiel` | Il existe des garde-fous config (`FORCE_HTTPS`, CORS, CSRF, Swagger) et des scripts `env-audit`, `security-audit`, `doctor`, `network-exposure-check`. Il manque encore une validation lot complete et centralisee cote TODO. |
 | Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test. La documentation est presente, mais le lot n'est pas encore clos formellement ici. |
-| Bloc 7 — Couverture globale | `a faire` | Toujours pas de `collectCoverageFrom`, donc pas de vue coverage globale fiable sur tous les fichiers critiques. |
+| Bloc 7 — Couverture globale | `partiel avance` | `collectCoverageFrom` progressif est actif sur les fichiers executables critiques. Le rapport met maintenant en evidence les zones encore a `0%`, notamment `calendar`, `contacts`, `cv`, `settings`, `weather`, `welcome` et plusieurs controllers non testes. |
 
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Prochaine cible la plus rentable :
-  1. documentation de la regle de resolution de chemin
+  1. verification lot complete sur exposition reseau / prod
 
 ---
 
@@ -190,7 +190,7 @@ Tâches :
 - [x] Ajouter tests sur download hors périmètre.
 - [x] Ajouter tests sur rename / move hors périmètre.
 - [x] Ajouter tests sur suppression hors périmètre.
-- [ ] Documenter la règle de résolution de chemin.
+- [x] Documenter la règle de résolution de chemin.
 
 Fichiers probables :
 
@@ -814,9 +814,8 @@ La vague applicative la plus prioritaire est maintenant couverte sur `notes.serv
 
 La prochaine vague utile n'est plus un service applicatif unique, mais un lot de consolidation :
 
-1. documenter la regle de resolution de chemin ;
-2. etudier `collectCoverageFrom` dans `jest.config.js` ;
-3. verifier formellement le lot exposition reseau / prod.
+1. verifier formellement le lot exposition reseau / prod ;
+2. elargir ensuite la couverture sur les zones encore a `0%`.
 
 ---
 
@@ -970,11 +969,19 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 
 ### Bloc 7 — Couverture globale
 
-- [ ] Étudier l'ajout de `collectCoverageFrom` dans `jest.config.js`.
-- [ ] Ne pas l'ajouter brutalement si cela rend le rapport inutilisable immédiatement.
-- [ ] Proposer une configuration progressive.
-- [ ] Identifier les fichiers critiques toujours à zéro couverture.
-- [ ] Créer une liste priorisée des prochains fichiers à tester.
+- [x] Étudier l'ajout de `collectCoverageFrom` dans `jest.config.js`.
+- [x] Ne pas l'ajouter brutalement si cela rend le rapport inutilisable immédiatement.
+- [x] Proposer une configuration progressive.
+- [x] Identifier les fichiers critiques toujours à zéro couverture.
+- [x] Créer une liste priorisée des prochains fichiers à tester.
+
+Shortlist issue du premier rapport coverage progressif :
+
+1. `src/admin/admin-storage-redundancy.service.ts`
+2. `src/calendar/calendar.service.ts`
+3. `src/contacts/google-contacts.service.ts`
+4. `src/mail/gmail.service.ts`
+5. `src/settings/security.service.ts`
 
 ---
 
