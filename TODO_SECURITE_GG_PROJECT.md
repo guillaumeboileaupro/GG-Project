@@ -37,11 +37,11 @@ Le fichier ouvert actuellement est déjà couvert et vert :
 /home/gboileau/GG-Project/personal-cloud-api/src/common/current-user.decorator.spec.ts
 ```
 
-### État réel observé au 2026-07-08
+### État réel observé au 2026-07-09
 
 Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
 
-- Suite backend réellement verte : `24` suites, `310` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
+- Suite backend réellement verte : `35` suites, `358` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
 - `jest.config.js` n'a toujours pas de `collectCoverageFrom`.
 - Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
 
@@ -49,7 +49,7 @@ Statut synthétique par bloc :
 
 | Bloc | Statut observé | Commentaire court |
 |---|---|---|
-| Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files` et `storage` sont deja tres testes, avec refus de `../`, chemins absolus, symlinks, conflits move/delete, ZIP dangereux et plusieurs cas d'isolation utilisateur. `drive` et `shares` restent sans spec adjacente. |
+| Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files`, `storage`, `shares` et `drive` sont maintenant testes sur plusieurs garde-fous critiques. Le principal reste la documentation explicite de la regle de resolution de chemin. |
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts`, `refresh-auth.guard.ts` et `admin.controller.ts` sont testes. Les points restants sont surtout des validations de couverture fonctionnelle complete et quelques cas limites auth. |
 | Bloc 3 — Services sensibles | `partiel avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts. Le principal reste a verifier ici est l'absence de fuite de secrets/contenus sensibles dans toutes les erreurs et logs. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
@@ -61,8 +61,8 @@ Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Les prochains lots les plus rentables restent :
-  1. `src/drive/drive.service.ts`
-  2. `src/notes/notes.service.ts` ou `src/photos/photos.service.ts`
+  1. `src/notes/notes.service.ts`
+  2. `src/photos/photos.service.ts`
   3. verification explicite des erreurs/logs sensibles dans les services critiques
   4. documentation de la regle de resolution de chemin
   5. couverture globale progressive avec `collectCoverageFrom`
@@ -380,7 +380,7 @@ Tâches :
 
 - [x] Tester `vault.service.ts`.
 - [x] Tester `vaultwarden-bridge.service.ts`.
-- [ ] Tester `mail/google.service.ts`.
+- [x] Tester `mail/google.service.ts`.
 - [x] Tester `public-contact.service.ts`.
 - [ ] Vérifier absence de token / secret / payload sensible dans erreurs et logs.
 - [ ] Mock complet des dépendances externes.
@@ -817,22 +817,14 @@ Tests attendus :
 Après la shortlist, continuer avec :
 
 ```text
-/home/gboileau/GG-Project/personal-cloud-api/src/vault/vaultwarden-bridge.service.ts
-/home/gboileau/GG-Project/personal-cloud-api/src/public-contact/public-contact.service.ts
 /home/gboileau/GG-Project/personal-cloud-api/src/notes/notes.service.ts
 /home/gboileau/GG-Project/personal-cloud-api/src/photos/photos.service.ts
-/home/gboileau/GG-Project/personal-cloud-api/src/drive/drive.service.ts
-/home/gboileau/GG-Project/personal-cloud-api/src/shares/shares.service.ts
 ```
 
 Priorité de cette vague :
 
-1. `vaultwarden-bridge.service.ts` ;
-2. `public-contact.service.ts` ;
-3. `shares.service.ts` ;
-4. `drive.service.ts` ;
-5. `notes.service.ts` ;
-6. `photos.service.ts`.
+1. `notes.service.ts` ;
+2. `photos.service.ts`.
 
 ---
 
@@ -928,6 +920,8 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 ### Bloc 1 — Fichiers / path traversal / isolation utilisateur
 
 - [x] Identifier le service central de résolution de chemin.
+- [x] Ajouter ou compléter les tests de `src/shares/shares.service.ts`.
+- [x] Ajouter ou compléter les tests de `src/drive/drive.service.ts`.
 - [x] Ajouter des tests sur refus de `../`.
 - [x] Ajouter des tests sur refus de chemins absolus.
 - [x] Ajouter des tests sur refus de sortie de racine utilisateur.
