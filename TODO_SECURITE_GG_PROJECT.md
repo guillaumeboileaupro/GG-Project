@@ -50,7 +50,7 @@ Statut synthétique par bloc :
 | Bloc | Statut observé | Commentaire court |
 |---|---|---|
 | Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files` et `storage` sont deja tres testes, avec refus de `../`, chemins absolus, symlinks, conflits move/delete, ZIP dangereux et plusieurs cas d'isolation utilisateur. `drive` et `shares` restent sans spec adjacente. |
-| Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod et `security.middleware.ts` sont testes. Les prochaines cibles directes sont `admin.controller.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts` et `refresh-auth.guard.ts`. |
+| Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts` et `refresh.strategy.ts` sont testes. Les prochaines cibles directes sont `admin.controller.ts`, `jwt-auth.guard.ts` et `refresh-auth.guard.ts`. |
 | Bloc 3 — Services sensibles | `partiel` | `vault.service.ts` et `vaultwarden-bridge.service.ts` sont couverts. `mail/google.service.ts` et `public-contact.service.ts` restent sans spec adjacente. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
 | Bloc 5 — Exposition reseau / prod | `partiel` | Il existe des garde-fous config (`FORCE_HTTPS`, CORS, CSRF, Swagger) et des scripts `env-audit`, `security-audit`, `doctor`, `network-exposure-check`. Il manque encore une validation lot complete et centralisee cote TODO. |
@@ -61,11 +61,11 @@ Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Les prochains lots les plus rentables restent :
-  1. guards / strategies auth non testes
-  2. `src/admin/admin.controller.ts`
-  3. `src/mail/google.service.ts`
-  4. `src/public-contact/public-contact.service.ts`
-  5. `src/shares/shares.service.ts` ou `src/drive/drive.service.ts`
+  1. `src/admin/admin.controller.ts`
+  2. `src/auth/jwt-auth.guard.ts`
+  3. `src/auth/refresh-auth.guard.ts`
+  4. `src/mail/google.service.ts`
+  5. `src/public-contact/public-contact.service.ts`
 
 ---
 
@@ -939,7 +939,7 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 ### Bloc 2 — Sécurité / auth / accès
 
 - [x] Ajouter ou compléter les tests de `src/common/security.middleware.ts`.
-- [ ] Identifier les guards / strategies auth non testés.
+- [x] Identifier les guards / strategies auth non testés.
 - [ ] Ajouter les tests manquants sur les guards critiques.
 - [ ] Ajouter ou compléter les tests de `src/users/users.service.ts`.
 - [ ] Ajouter ou compléter les tests de `src/admin/admin.controller.ts`.
