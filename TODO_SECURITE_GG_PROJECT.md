@@ -41,7 +41,7 @@ Le fichier ouvert actuellement est déjà couvert et vert :
 
 Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
 
-- Suite backend réellement verte : `36` suites, `371` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
+- Suite backend réellement verte : `37` suites, `379` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
 - `jest.config.js` n'a toujours pas de `collectCoverageFrom`.
 - Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
 
@@ -60,11 +60,8 @@ Statut synthétique par bloc :
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
-- Les prochains lots les plus rentables restent :
-  1. `src/photos/photos.service.ts`
-  2. documentation de la regle de resolution de chemin
-  3. couverture globale progressive avec `collectCoverageFrom`
-  4. verification lot complete sur exposition reseau / prod
+- Prochaine cible la plus rentable :
+  1. documentation de la regle de resolution de chemin
 
 ---
 
@@ -813,15 +810,13 @@ Tests attendus :
 
 ## Deuxième vague de fichiers importants
 
-Après la shortlist, continuer avec :
+La vague applicative la plus prioritaire est maintenant couverte sur `notes.service.ts` et `photos.service.ts`.
 
-```text
-/home/gboileau/GG-Project/personal-cloud-api/src/photos/photos.service.ts
-```
+La prochaine vague utile n'est plus un service applicatif unique, mais un lot de consolidation :
 
-Priorité de cette vague :
-
-1. `photos.service.ts`.
+1. documenter la regle de resolution de chemin ;
+2. etudier `collectCoverageFrom` dans `jest.config.js` ;
+3. verifier formellement le lot exposition reseau / prod.
 
 ---
 
