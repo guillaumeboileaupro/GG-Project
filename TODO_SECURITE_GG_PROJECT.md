@@ -53,15 +53,14 @@ Statut synthétique par bloc :
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts`, `jwt-auth.guard.ts`, `refresh-auth.guard.ts` et `admin.controller.ts` sont testes. Les points restants sont surtout des validations de couverture fonctionnelle complete et quelques cas limites auth. |
 | Bloc 3 — Services sensibles | `avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts, y compris sur plusieurs cas de redaction d'erreurs/logs sensibles. Le reste releve surtout d'un durcissement complementaire si de nouveaux connecteurs apparaissent. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
-| Bloc 5 — Exposition reseau / prod | `partiel avance` | La config prod et Traefik ont ete verifies, `env_audit` et `network_exposure_check` ont ete relances, et la synthese est documentee dans `docs/security/NETWORK_PROD_VERIFICATION.md`. Il reste a relancer `security_audit` avec acces Docker et a trancher les modules optionnels par defaut. |
-| Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test, et le perimetre exact est documente dans `docs/security/BACKUP_RESTORE_SCOPE.md`. Il reste a valider une restauration volume sur emplacement separe. |
+| Bloc 5 — Exposition reseau / prod | `partiel avance` | La config prod et Traefik ont ete verifies, `env_audit`, `network_exposure_check` et `security_audit` passent, et la synthese est documentee dans `docs/security/NETWORK_PROD_VERIFICATION.md`. Le point restant est de figer explicitement quels modules restent optionnels par defaut en prod, en particulier Vaultwarden. |
+| Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` ont ete valides en runtime le `2026-07-09` avec dump Mongo, archives `storage_*`, archive `vaultwarden_data`, checksums et restauration Mongo dans une base temporaire supprimee ensuite. Il reste a valider une restauration volume sur emplacement separe. |
 | Bloc 7 — Couverture globale | `partiel avance` | `collectCoverageFrom` progressif est actif sur les fichiers executables critiques. Le rapport met maintenant en evidence les zones encore a `0%`, notamment `calendar`, `contacts`, `cv`, `settings`, `weather`, `welcome` et plusieurs controllers non testes. |
 
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
-- Prochaine cible la plus rentable :
-  1. validation runtime du bloc backup / restore
+- Prochaine cible la plus rentable : formaliser le statut des modules optionnels en production, surtout Vaultwarden, pour savoir s'il doit rester dans le socle prod ou passer derriere une activation explicite.
 
 ---
 
@@ -97,9 +96,9 @@ Point important : la couverture actuelle n'est pas globale, car :
 /home/gboileau/GG-Project/personal-cloud-api/jest.config.js
 ```
 
-ne contient pas encore de `collectCoverageFrom`.
+ne contenait pas encore de `collectCoverageFrom` dans son etat historique.
 
-Donc le rapport de couverture actuel montre principalement les fichiers déjà touchés par les tests existants, pas toute la surface réelle du backend.
+Donc le rapport de couverture historique montrait principalement les fichiers déjà touchés par les tests existants, pas toute la surface réelle du backend. Ce point est en cours de correction via le `collectCoverageFrom` progressif deja ajoute.
 
 ---
 
@@ -490,9 +489,9 @@ Tâches :
 
 - [x] Documenter ce qui est sauvegardé.
 - [x] Documenter ce qui n'est pas sauvegardé.
-- [ ] Tester sauvegarde Mongo.
-- [ ] Tester sauvegarde fichiers.
-- [ ] Tester sauvegarde Vaultwarden si module activé.
+- [x] Tester sauvegarde Mongo.
+- [x] Tester sauvegarde fichiers.
+- [x] Tester sauvegarde Vaultwarden si module activé.
 - [ ] Tester restauration dans un volume séparé.
 - [x] Interdire toute restauration destructive sans confirmation explicite.
 - [x] Ajouter une commande `backup-restore-test` si absente.
@@ -955,17 +954,18 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 - [x] Vérifier rate-limit.
 - [x] Vérifier Traefik dashboard non public.
 - [x] Vérifier ports exposés.
+- [x] Vérifier `security_audit.sh` avec accès Docker.
 - [ ] Vérifier modules optionnels non lancés par défaut.
 
 ### Bloc 6 — Backup / restore
 
-- [ ] Documenter ce qui est sauvegardé.
-- [ ] Documenter ce qui n'est pas sauvegardé.
-- [ ] Tester sauvegarde Mongo.
-- [ ] Tester sauvegarde fichiers.
-- [ ] Tester sauvegarde Vaultwarden si module activé.
+- [x] Documenter ce qui est sauvegardé.
+- [x] Documenter ce qui n'est pas sauvegardé.
+- [x] Tester sauvegarde Mongo.
+- [x] Tester sauvegarde fichiers.
+- [x] Tester sauvegarde Vaultwarden si module activé.
 - [ ] Tester restauration dans un volume séparé.
-- [ ] Interdire toute restauration destructive sans confirmation explicite.
+- [x] Interdire toute restauration destructive sans confirmation explicite.
 
 ### Bloc 7 — Couverture globale
 

@@ -61,16 +61,19 @@ Le script a aussi été durci : il échoue maintenant explicitement s'il ne peut
 
 ### `security_audit.sh`
 
-Dans cette session, le script n'a pas pu être validé jusqu'au bout car l'accès au daemon Docker est refusé :
+Résultat observé :
 
-```text
-permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
-```
+- `PASS`
 
-Ce point doit être relancé sur l'hôte ou dans une session avec accès Docker.
+Le contrôle a bien été relancé avec accès Docker dans cette session.
+
+## Modules optionnels
+
+- Mailu est bien derrière le profil Compose `mail` et n'est donc pas lancé par défaut.
+- Dozzle est bien derrière le profil `ops` et n'est donc pas lancé par défaut.
+- Vaultwarden n'est pas derrière un profil Compose en prod : il est actuellement traité comme composant du socle prod, pas comme module optionnel.
 
 ## Points encore ouverts
 
-1. Vérifier `security_audit.sh` sur une machine avec accès Docker.
-2. Décider si `VAULTWARDEN_ADMIN_TOKEN` doit être requis en prod ou rester warning documenté.
-3. Vérifier formellement quels modules doivent rester optionnels par défaut en prod.
+1. Décider si `VAULTWARDEN_ADMIN_TOKEN` doit être requis en prod ou rester warning documenté.
+2. Décider si Vaultwarden doit rester dans le socle prod ou passer derrière une activation explicite.

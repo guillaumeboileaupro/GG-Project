@@ -40,6 +40,11 @@ Le snapshot courant ne sauvegarde pas :
 
 `make backup-restore-test` est un smoke-test non destructif.
 
+Validation runtime observee le `2026-07-09` :
+
+1. `make backup-create` a produit un snapshot complet avec `mongo.archive.gz`, `gg-project_storage_data.tar.gz`, `gg-project_storage_disk1.tar.gz`, `gg-project_storage_disk2.tar.gz` et `gg-project_vaultwarden_data.tar.gz` ;
+2. `make backup-restore-test` a valide `SHA256SUMS`, l'integrite des archives volume et une restauration Mongo dans `restore_smoke_<timestamp>` avant suppression de cette base.
+
 Ce qu'il fait :
 
 1. verifie `SHA256SUMS` si present ;
