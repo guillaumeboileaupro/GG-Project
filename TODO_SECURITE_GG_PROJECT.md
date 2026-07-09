@@ -60,7 +60,7 @@ Statut synthétique par bloc :
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
-- Prochaine cible la plus rentable : scanner le repo pour secrets versionnes, cles ou tokens encore presents dans les fichiers de configuration.
+- Prochaine cible la plus rentable : faire tourner les secrets qui ont deja ete exposes dans l'historique Git, notamment ceux retires de `personal-cloud-front/Untitled-1.yml` et de `personal-cloud-infra/.env.local.example`.
 
 ---
 
@@ -238,7 +238,7 @@ Tâches :
 - [x] Vérifier que Swagger n'est pas exposé en prod par défaut.
 - [x] Vérifier que CORS est strict en prod.
 - [x] Ajouter tests ou checks de config prod faible.
-- [ ] Scanner le repo pour `.env`, tokens, clés privées, secrets Google, JWT, refresh tokens.
+- [x] Scanner le repo pour `.env`, tokens, clés privées, secrets Google, JWT, refresh tokens.
 
 Fichiers probables :
 
