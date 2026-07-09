@@ -41,7 +41,7 @@ Le fichier ouvert actuellement est déjà couvert et vert :
 
 Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
 
-- Suite backend réellement verte : `35` suites, `361` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
+- Suite backend réellement verte : `36` suites, `371` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
 - `jest.config.js` n'a toujours pas de `collectCoverageFrom`.
 - Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
 
@@ -61,11 +61,10 @@ Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Les prochains lots les plus rentables restent :
-  1. `src/notes/notes.service.ts`
-  2. `src/photos/photos.service.ts`
-  3. verification explicite des erreurs/logs sensibles dans les services critiques
-  4. documentation de la regle de resolution de chemin
-  5. couverture globale progressive avec `collectCoverageFrom`
+  1. `src/photos/photos.service.ts`
+  2. documentation de la regle de resolution de chemin
+  3. couverture globale progressive avec `collectCoverageFrom`
+  4. verification lot complete sur exposition reseau / prod
 
 ---
 
@@ -817,14 +816,12 @@ Tests attendus :
 Après la shortlist, continuer avec :
 
 ```text
-/home/gboileau/GG-Project/personal-cloud-api/src/notes/notes.service.ts
 /home/gboileau/GG-Project/personal-cloud-api/src/photos/photos.service.ts
 ```
 
 Priorité de cette vague :
 
-1. `notes.service.ts` ;
-2. `photos.service.ts`.
+1. `photos.service.ts`.
 
 ---
 
