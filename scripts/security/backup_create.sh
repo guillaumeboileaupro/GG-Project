@@ -67,6 +67,12 @@ backup_volume "${PROJECT}_vaultwarden_data"
   echo "project=${PROJECT}"
   echo "mongo_container=${MONGO_CONTAINER}"
   echo "mongo_db=${MONGO_DB}"
+  echo "included=mongo.archive.gz"
+  echo "included=${PROJECT}_storage_data.tar.gz"
+  echo "included=${PROJECT}_storage_disk1.tar.gz"
+  echo "included=${PROJECT}_storage_disk2.tar.gz"
+  echo "included=${PROJECT}_vaultwarden_data.tar.gz"
+  echo "excluded=traefik_acme,mailu_data,redis_runtime,container_images,env_files"
 } > "${SNAPSHOT_DIR}/manifest.txt"
 
 (

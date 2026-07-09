@@ -57,7 +57,21 @@ MONGO_PASS="$(env_value MONGO_INITDB_ROOT_PASSWORD change_me)"
 MONGO_DB="$(env_value MONGO_DB personal_cloud)"
 TEST_DB="restore_smoke_$(date +%s)"
 
+if [[ -z "${TEST_DB}" || "${TEST_DB}" == "${MONGO_DB}" ]]; then
+  echo "Unsafe restore target db: ${TEST_DB}" >&2
+  exit 1
+fi
+
+case "${TEST_DB}" in
+  restore_smoke_*) ;;
+  *)
+    echo "Unsafe restore target prefix: ${TEST_DB}" >&2
+    exit 1
+    ;;
+esac
+
 echo "Restore smoke-test into temporary db: ${TEST_DB}"
+echo "Volume archives are verified for integrity only; no storage volume is overwritten by this command."
 docker exec -i \
   -e MONGO_USER="${MONGO_USER}" \
   -e MONGO_PASS="${MONGO_PASS}" \

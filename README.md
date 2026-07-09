@@ -372,13 +372,15 @@ This section complements the existing docs and details what each `make` target d
 - `make backup-create`: runs `scripts/security/backup_create.sh`.
   - creates timestamped snapshot under `docs/backups/<UTC_TIMESTAMP>/`
   - dumps Mongo DB (`mongodump --archive --gzip`)
-  - archives storage Docker volumes (`storage_data`, `storage_disk1`, `storage_disk2`)
+  - archives storage Docker volumes (`storage_data`, `storage_disk1`, `storage_disk2`) and `vaultwarden_data`
   - writes `manifest.txt`, `SHA256SUMS`, and updates `docs/backups/latest` symlink
 - `make backup-restore-test`: runs `scripts/security/backup_restore_test.sh`.
   - validates snapshot checksums
   - validates storage archives integrity (`tar -tzf`)
   - restores Mongo dump into temporary DB and checks `db.stats()`
   - drops temporary DB after validation
+  - does not overwrite active storage volumes
+  - detailed scope: [docs/security/BACKUP_RESTORE_SCOPE.md](docs/security/BACKUP_RESTORE_SCOPE.md)
 - `make storage-redundancy-sync`: runs `scripts/security/storage_redundancy_sync.sh`.
   - mirrors primary storage volume to all configured mirrors
   - verifies file count/size parity (and optional deep hash check)

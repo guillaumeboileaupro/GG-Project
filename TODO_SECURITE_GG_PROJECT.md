@@ -54,14 +54,14 @@ Statut synthétique par bloc :
 | Bloc 3 — Services sensibles | `avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts`, `public-contact.service.ts` et `mail/google.service.ts` sont couverts, y compris sur plusieurs cas de redaction d'erreurs/logs sensibles. Le reste releve surtout d'un durcissement complementaire si de nouveaux connecteurs apparaissent. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
 | Bloc 5 — Exposition reseau / prod | `partiel avance` | La config prod et Traefik ont ete verifies, `env_audit` et `network_exposure_check` ont ete relances, et la synthese est documentee dans `docs/security/NETWORK_PROD_VERIFICATION.md`. Il reste a relancer `security_audit` avec acces Docker et a trancher les modules optionnels par defaut. |
-| Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test. La documentation est presente, mais le lot n'est pas encore clos formellement ici. |
+| Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test, et le perimetre exact est documente dans `docs/security/BACKUP_RESTORE_SCOPE.md`. Il reste a valider une restauration volume sur emplacement separe. |
 | Bloc 7 — Couverture globale | `partiel avance` | `collectCoverageFrom` progressif est actif sur les fichiers executables critiques. Le rapport met maintenant en evidence les zones encore a `0%`, notamment `calendar`, `contacts`, `cv`, `settings`, `weather`, `welcome` et plusieurs controllers non testes. |
 
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Prochaine cible la plus rentable :
-  1. backup / restore non destructif
+  1. validation runtime du bloc backup / restore
 
 ---
 
@@ -488,14 +488,14 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Documenter ce qui est sauvegardé.
-- [ ] Documenter ce qui n'est pas sauvegardé.
+- [x] Documenter ce qui est sauvegardé.
+- [x] Documenter ce qui n'est pas sauvegardé.
 - [ ] Tester sauvegarde Mongo.
 - [ ] Tester sauvegarde fichiers.
 - [ ] Tester sauvegarde Vaultwarden si module activé.
 - [ ] Tester restauration dans un volume séparé.
-- [ ] Interdire toute restauration destructive sans confirmation explicite.
-- [ ] Ajouter une commande `backup-restore-test` si absente.
+- [x] Interdire toute restauration destructive sans confirmation explicite.
+- [x] Ajouter une commande `backup-restore-test` si absente.
 
 Validation :
 
