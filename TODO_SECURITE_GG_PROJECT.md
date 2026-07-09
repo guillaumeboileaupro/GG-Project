@@ -51,7 +51,7 @@ Statut synthétique par bloc :
 |---|---|---|
 | Bloc 1 — Fichiers / path traversal / isolation utilisateur | `partiel avance` | `files` et `storage` sont deja tres testes, avec refus de `../`, chemins absolus, symlinks, conflits move/delete, ZIP dangereux et plusieurs cas d'isolation utilisateur. `drive` et `shares` restent sans spec adjacente. |
 | Bloc 2 — Securite / auth / acces | `partiel avance` | `auth.service`, `auth.controller`, `users.service`, la config prod, `security.middleware.ts`, `admin.guard.ts`, `jwt.strategy.ts`, `refresh.strategy.ts` et `admin.controller.ts` sont testes. Les prochaines cibles directes sont `jwt-auth.guard.ts` et `refresh-auth.guard.ts`. |
-| Bloc 3 — Services sensibles | `partiel` | `vault.service.ts` et `vaultwarden-bridge.service.ts` sont couverts. `mail/google.service.ts` et `public-contact.service.ts` restent sans spec adjacente. |
+| Bloc 3 — Services sensibles | `partiel avance` | `vault.service.ts`, `vaultwarden-bridge.service.ts` et `public-contact.service.ts` sont couverts. `mail/google.service.ts` reste la cible sensible la plus visible sans spec adjacente. |
 | Bloc 4 — Uploads dangereux | `partiel avance` | Les tests couvrent deja noms invalides, MIME, ZIP vides ou surdimensionnes, archives invalides et plusieurs erreurs de destination. Il manque encore une validation explicite du lot contre toutes les cibles upload annexes. |
 | Bloc 5 — Exposition reseau / prod | `partiel` | Il existe des garde-fous config (`FORCE_HTTPS`, CORS, CSRF, Swagger) et des scripts `env-audit`, `security-audit`, `doctor`, `network-exposure-check`. Il manque encore une validation lot complete et centralisee cote TODO. |
 | Bloc 6 — Backup / restore | `partiel avance` | `make backup-create` et `make backup-restore-test` existent, la restauration se fait dans une base temporaire puis suppression de cette base de test. La documentation est presente, mais le lot n'est pas encore clos formellement ici. |
@@ -61,11 +61,11 @@ Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
 - Les prochains lots les plus rentables restent :
-  1. `src/auth/jwt-auth.guard.ts`
-  2. `src/auth/refresh-auth.guard.ts`
-  3. `src/mail/google.service.ts`
-  4. `src/public-contact/public-contact.service.ts`
-  5. `src/shares/shares.service.ts` ou `src/drive/drive.service.ts`
+  1. `src/mail/google.service.ts`
+  2. `src/auth/jwt-auth.guard.ts`
+  3. `src/auth/refresh-auth.guard.ts`
+  4. `src/shares/shares.service.ts` ou `src/drive/drive.service.ts`
+  5. `src/notes/notes.service.ts` ou `src/photos/photos.service.ts`
 
 ---
 
@@ -950,7 +950,7 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 - [ ] Ajouter ou compléter les tests de `src/vault/vault.service.ts`.
 - [ ] Ajouter ou compléter les tests de `src/vault/vaultwarden-bridge.service.ts`.
 - [ ] Ajouter ou compléter les tests de `src/mail/google.service.ts`.
-- [ ] Ajouter ou compléter les tests de `src/public-contact/public-contact.service.ts`.
+- [x] Ajouter ou compléter les tests de `src/public-contact/public-contact.service.ts`.
 - [ ] Vérifier qu'aucun secret, token ou contenu sensible ne peut apparaître dans les erreurs ou les logs.
 
 ### Bloc 4 — Uploads dangereux
