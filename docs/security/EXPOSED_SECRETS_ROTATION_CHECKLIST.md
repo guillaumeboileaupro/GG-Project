@@ -31,6 +31,11 @@ Important :
 - toute valeur reelle presente dans ces fichiers doit etre consideree comme compromise ;
 - la rotation doit etre faite hors du repo, puis reportee dans les fichiers `.env` non versionnes correspondants.
 
+Automatisation locale disponible :
+
+- `make runtime-secrets-rotate`
+- `DRY_RUN=1 make runtime-secrets-rotate`
+
 ## Priorite 1
 
 Faire immediatement :

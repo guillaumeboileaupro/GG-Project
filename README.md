@@ -372,6 +372,12 @@ This section complements the existing docs and details what each `make` target d
   - `domain-dns-check`
   - `network-exposure-check`
   - `pentest-final`
+- `make runtime-secrets-rotate`: runs `scripts/security/rotate_runtime_secrets.sh`.
+  - rotates local runtime secrets in infra/API `.env` files
+  - backs up previous `.env` files into `docs/security/runtime-secrets/`
+  - regenerates Traefik basic-auth file
+  - syncs Mongo root password on the persisted volume by default
+  - supports `DRY_RUN=1` for planning only
 - `make backup-create`: runs `scripts/security/backup_create.sh`.
   - creates timestamped snapshot under `docs/backups/<UTC_TIMESTAMP>/`
   - dumps Mongo DB (`mongodump --archive --gzip`)

@@ -60,6 +60,7 @@ Statut synthétique par bloc :
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
+- La rotation locale des secrets runtime est maintenant automatisable via `make runtime-secrets-rotate`.
 - Prochaine cible la plus rentable : terminer la rotation manuelle restante hors repo, surtout la revocation du token GitHub expose et la regeneration du `GOOGLE_CLIENT_SECRET`, puis redemarrer les services concernes.
 
 ---

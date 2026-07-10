@@ -6,4 +6,5 @@ docs/backups/
 scripts/make/logs/
 .gradle/
 docs/security/*.log
+docs/security/runtime-secrets/
 docs/security/storage-redundancy/last-*.env
