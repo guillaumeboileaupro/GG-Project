@@ -383,7 +383,7 @@ Tâches :
 - [x] Tester `vaultwarden-bridge.service.ts`.
 - [x] Tester `mail/google.service.ts`.
 - [x] Tester `public-contact.service.ts`.
-- [ ] Vérifier absence de token / secret / payload sensible dans erreurs et logs.
+- [x] Vérifier absence de token / secret / payload sensible dans erreurs et logs.
 - [ ] Mock complet des dépendances externes.
 - [ ] Tester timeouts / réponses invalides si mockable.
 - [ ] Tester accès croisés entre utilisateurs.
@@ -414,15 +414,15 @@ Risques couverts :
 
 Tâches :
 
-- [ ] Lire upload controller / service.
-- [ ] Identifier limite de taille.
-- [ ] Identifier validation MIME si présente.
-- [ ] Tester nom de fichier avec `../`.
-- [ ] Tester nom de fichier absolu.
-- [ ] Tester double extension.
-- [ ] Tester fichier vide.
-- [ ] Tester fichier au-dessus de la limite si possible.
-- [ ] Vérifier que l'upload ne contourne pas l'isolation utilisateur.
+- [x] Lire upload controller / service.
+- [x] Identifier limite de taille.
+- [x] Identifier validation MIME si présente.
+- [x] Tester nom de fichier avec `../`.
+- [x] Tester nom de fichier absolu.
+- [x] Tester double extension.
+- [x] Tester fichier vide.
+- [x] Tester fichier au-dessus de la limite si possible.
+- [x] Vérifier que l'upload ne contourne pas l'isolation utilisateur.
 
 Validation :
 
@@ -452,8 +452,8 @@ Tâches :
 - [x] Lire les fichiers Compose.
 - [x] Lire la config Traefik.
 - [x] Lister les ports exposés.
-- [ ] Vérifier que le core démarre sans modules optionnels.
-- [ ] Vérifier que les modules optionnels sont activables explicitement.
+- [x] Vérifier que le core démarre sans modules optionnels.
+- [x] Vérifier que les modules optionnels sont activables explicitement.
 - [x] Vérifier dashboard Traefik non public sans protection.
 - [x] Vérifier Swagger désactivé en prod.
 - [x] Vérifier `FORCE_HTTPS=true` en prod.
