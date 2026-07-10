@@ -344,7 +344,7 @@ Tâches :
 - [x] Tester admin autorisé.
 - [x] Vérifier les actions destructrices.
 - [x] Vérifier les réponses en cas d'erreur service.
-- [ ] Vérifier que les routes admin ne renvoient pas de secrets.
+- [x] Vérifier que les routes admin ne renvoient pas de secrets.
 
 Fichiers probables :
 
