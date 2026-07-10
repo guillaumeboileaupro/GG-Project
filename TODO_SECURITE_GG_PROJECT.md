@@ -141,21 +141,25 @@ Objectif : savoir précisément où sont les risques avant de coder.
 
 Tâches :
 
-- [ ] Lister les routes API exposées.
-- [ ] Lister les controllers publics et privés.
-- [ ] Lister les guards et stratégies auth.
-- [ ] Lister les services qui manipulent des fichiers.
-- [ ] Lister les services qui manipulent des secrets, tokens ou données personnelles.
-- [ ] Lister les fichiers de configuration env / prod / Docker / Traefik.
-- [ ] Identifier les routes admin.
-- [ ] Identifier les routes accessibles sans authentification.
-- [ ] Identifier les services optionnels exposables : Google, Vaultwarden, Mailu, Photo AI, monitoring.
+- [x] Lister les routes API exposées.
+- [x] Lister les controllers publics et privés.
+- [x] Lister les guards et stratégies auth.
+- [x] Lister les services qui manipulent des fichiers.
+- [x] Lister les services qui manipulent des secrets, tokens ou données personnelles.
+- [x] Lister les fichiers de configuration env / prod / Docker / Traefik.
+- [x] Identifier les routes admin.
+- [x] Identifier les routes accessibles sans authentification.
+- [x] Identifier les services optionnels exposables : Google, Vaultwarden, Mailu, Photo AI, monitoring.
 
 Livrable :
 
 - une liste courte des zones critiques ;
 - les fichiers à tester en premier ;
 - les commandes de validation disponibles.
+
+Livrable courant :
+
+- [docs/security/PHASE0_SECURITY_CARTOGRAPHY.md](/home/gboileau/GG-Project/docs/security/PHASE0_SECURITY_CARTOGRAPHY.md)
 
 Critère de sortie :
 
