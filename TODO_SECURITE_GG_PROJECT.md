@@ -290,7 +290,7 @@ Tâches :
 
 - [x] Lire auth service / controller / guards / strategies.
 - [x] Vérifier login / register / refresh / logout.
-- [ ] Tester token expiré.
+- [x] Tester token expiré.
 - [x] Tester refresh invalide.
 - [x] Tester logout puis refresh.
 - [x] Tester utilisateur supprimé ou désactivé si applicable.
@@ -343,7 +343,7 @@ Tâches :
 - [x] Tester authentifié non admin refusé.
 - [x] Tester admin autorisé.
 - [x] Vérifier les actions destructrices.
-- [ ] Vérifier les réponses en cas d'erreur service.
+- [x] Vérifier les réponses en cas d'erreur service.
 - [ ] Vérifier que les routes admin ne renvoient pas de secrets.
 
 Fichiers probables :
