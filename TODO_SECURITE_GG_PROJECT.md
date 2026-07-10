@@ -60,7 +60,7 @@ Statut synthétique par bloc :
 Conclusion operationnelle :
 
 - Le prochain travail ne doit pas repartir de zero.
-- Prochaine cible la plus rentable : faire tourner les secrets qui ont deja ete exposes dans l'historique Git, en suivant `docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md`, notamment ceux retires de `personal-cloud-front/Untitled-1.yml` et de `personal-cloud-infra/.env.local.example`.
+- Prochaine cible la plus rentable : terminer la rotation manuelle restante hors repo, surtout la revocation du token GitHub expose et la regeneration du `GOOGLE_CLIENT_SECRET`, puis redemarrer les services concernes.
 
 ---
 
@@ -239,6 +239,7 @@ Tâches :
 - [x] Vérifier que CORS est strict en prod.
 - [x] Ajouter tests ou checks de config prod faible.
 - [x] Scanner le repo pour `.env`, tokens, clés privées, secrets Google, JWT, refresh tokens.
+- [x] Tourner localement les secrets runtime internes lorsque la rotation est faisable sans dependance fournisseur externe.
 
 Fichiers probables :
 

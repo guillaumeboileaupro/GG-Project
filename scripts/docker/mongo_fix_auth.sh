@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Makefile sets COMPOSE_FILE already; fallback if not.
 COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
-COMPOSE=(docker compose -f "$COMPOSE_FILE")
+COMPOSE=(docker compose)
 
 trim_wrapped_quotes() {
   local value="$1"
@@ -44,6 +44,11 @@ if [[ -n "${ENV_FILE}" && -f "${ENV_FILE}" ]]; then
   MONGO_INITDB_ROOT_PASSWORD="${MONGO_INITDB_ROOT_PASSWORD:-$(read_env_value "$ENV_FILE" MONGO_INITDB_ROOT_PASSWORD)}"
 fi
 
+if [[ -n "${ENV_FILE}" && -f "${ENV_FILE}" ]]; then
+  COMPOSE+=(--env-file "$ENV_FILE")
+fi
+COMPOSE+=(-f "$COMPOSE_FILE")
+
 : "${MONGO_INITDB_ROOT_USERNAME:?MONGO_INITDB_ROOT_USERNAME missing}"
 : "${MONGO_INITDB_ROOT_PASSWORD:?MONGO_INITDB_ROOT_PASSWORD missing}"
 
@@ -53,7 +58,7 @@ PASS="$MONGO_INITDB_ROOT_PASSWORD"
 # derive compose project name like docker compose does
 PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
 VOLUME="${PROJECT}_mongo_data"
-VOLUME_FROM_COMPOSE="$(docker compose -f "$COMPOSE_FILE" config 2>/dev/null | awk '
+VOLUME_FROM_COMPOSE="$("${COMPOSE[@]}" config 2>/dev/null | awk '
   $0 ~ /^volumes:/ {invol=1; next}
   invol && $0 ~ /^[^ ]/ {invol=0}
   invol && $0 ~ /^  mongo_data:/ {found=1; next}
@@ -68,8 +73,8 @@ echo "    volume=$VOLUME"
 echo "    user=$USER"
 
 # stop running mongo from this compose project to release the volume lock
-if docker compose -f "$COMPOSE_FILE" ps -q mongo >/dev/null 2>&1; then
-  docker compose -f "$COMPOSE_FILE" stop mongo >/dev/null 2>&1 || true
+if "${COMPOSE[@]}" ps -q mongo >/dev/null 2>&1; then
+  "${COMPOSE[@]}" stop mongo >/dev/null 2>&1 || true
 fi
 
 # ensure no leftover temp container

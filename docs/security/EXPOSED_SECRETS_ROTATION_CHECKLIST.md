@@ -2,6 +2,24 @@
 
 Cette note sert de suite immediate au scan des secrets versionnes realise le `2026-07-09`.
 
+Mise a jour du `2026-07-10` :
+
+- rotation locale effectuee dans les fichiers runtime non versionnes pour :
+  - `JWT_SECRET`
+  - `REFRESH_SECRET`
+  - `SESSION_SECRET`
+  - `MONGO_INITDB_ROOT_PASSWORD`
+  - `REDIS_PASSWORD`
+  - `MAILU_SECRET_KEY`
+  - `MAILU_ADMIN_PASSWORD`
+  - `SMTP_PASS`
+  - `ADMIN_PASSWORD`
+  - `TRAEFIK_DASHBOARD_PASS`
+  - `GOOGLE_TOKEN_ENCRYPTION_SALT`
+- `GITHUB_API_TOKEN` a ete desactive localement (`not_configured`) ;
+- la synchro Mongo a ete reappliquee sur le bon volume et validee par authentification ;
+- le script `scripts/docker/mongo_fix_auth.sh` a ete corrige pour respecter `--env-file` lors de la resolution du volume Compose.
+
 Fichiers retires ou corriges dans le depot :
 
 1. `personal-cloud-front/Untitled-1.yml`
@@ -17,29 +35,20 @@ Important :
 
 Faire immediatement :
 
-1. Revoquer le token GitHub personnel expose dans `personal-cloud-infra/.env.local.example`.
-2. Regenerer le secret Google OAuth client si le `GOOGLE_CLIENT_SECRET` du fichier retire etait reellement actif.
-3. Changer les secrets d'auth backend s'ils correspondent encore aux valeurs en production :
-   - `JWT_SECRET`
-   - `REFRESH_SECRET`
-   - `SESSION_SECRET`
-4. Changer le mot de passe root Mongo si la valeur retiree etait effective.
-5. Changer le mot de passe Redis si la valeur retiree etait effective.
+1. Revoquer le token GitHub personnel expose dans `personal-cloud-infra/.env.local.example` s'il est encore actif cote GitHub.
+2. Regenerer le secret Google OAuth client si le `GOOGLE_CLIENT_SECRET` du fichier retire etait reellement actif, puis reporter la nouvelle valeur dans les `.env` non versionnes.
 
 ## Priorite 2
 
 Faire ensuite :
 
-1. Regenerer `MAILU_SECRET_KEY`.
-2. Changer `MAILU_ADMIN_PASSWORD`.
-3. Changer `SMTP_PASS` si reutilise.
-4. Changer `ADMIN_PASSWORD` si reutilise.
-5. Changer `TRAEFIK_DASHBOARD_PASS`.
-6. Regenerer `GOOGLE_TOKEN_ENCRYPTION_SALT`.
+1. Forcer une reconnexion des utilisateurs si les secrets JWT/session n'ont pas encore ete pris en compte par un redemarrage.
+2. Verifier les integrations Google apres changement du `GOOGLE_TOKEN_ENCRYPTION_SALT` et reauthentifier si besoin.
+3. Verifier Mailu/SMTP au premier demarrage effectif du module `mail` avec les nouvelles valeurs.
 
 ## Validation apres rotation
 
-1. Mettre a jour les fichiers non versionnes concerns :
+1. Mettre a jour ou verifier les fichiers non versionnes concerns :
    - `personal-cloud-infra/.env`
    - `personal-cloud-infra/.env.local`
    - `personal-cloud-infra/.env.prod`
