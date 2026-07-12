@@ -266,4 +266,4 @@ Pourquoi cet ordre :
 
 ## Prochaine action recommandée
 
-- [ ] Activer le profil `honeypot` sur une fenêtre contrôlée et conserver un premier rapport `docs/security/honeypot-review-<UTC>.log`
+- [x] Activer le profil `honeypot` sur une fenêtre contrôlée et conserver un premier rapport `docs/security/honeypot-review-20260712T111531Z.log`
