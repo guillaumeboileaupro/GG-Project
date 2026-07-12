@@ -209,36 +209,36 @@ Lots proposés :
 
 ### Lot H1 — Cadrage honeypot
 
-- [ ] Définir le ou les types de honeypot utiles : SSH, HTTP, admin panel factice, endpoint leurre.
-- [ ] Définir ce qui est interdit : accès DB, secrets, réseau interne sensible, authentification réelle.
-- [ ] Définir les objectifs de détection : scan opportuniste, brute-force, requêtes ciblées, bots.
+- [x] Définir le ou les types de honeypot utiles : SSH, HTTP, admin panel factice, endpoint leurre.
+- [x] Définir ce qui est interdit : accès DB, secrets, réseau interne sensible, authentification réelle.
+- [x] Définir les objectifs de détection : scan opportuniste, brute-force, requêtes ciblées, bots.
 
 ### Lot H2 — Architecture d'isolement
 
-- [ ] Définir un profil Compose dédié `honeypot`.
-- [ ] Définir un réseau Docker séparé ou un cloisonnement strict.
-- [ ] Définir des volumes de logs dédiés et séparés.
-- [ ] Définir les ports potentiellement exposés et leur justification.
+- [x] Définir un profil Compose dédié `honeypot`.
+- [x] Définir un réseau Docker séparé ou un cloisonnement strict.
+- [x] Définir des volumes de logs dédiés et séparés.
+- [x] Définir les ports potentiellement exposés et leur justification.
 
 ### Lot H3 — Journalisation et alerte
 
-- [ ] Définir où vont les logs honeypot.
-- [ ] Définir le format minimal des événements: timestamp, source IP, cible, type d'interaction.
-- [ ] Définir une revue périodique ou un cron de collecte.
-- [ ] Définir les événements qui déclenchent une investigation.
+- [x] Définir où vont les logs honeypot.
+- [x] Définir le format minimal des événements: timestamp, source IP, cible, type d'interaction.
+- [x] Définir une revue périodique ou un cron de collecte.
+- [x] Définir les événements qui déclenchent une investigation.
 
 ### Lot H4 — Validation et exploitation
 
-- [ ] Vérifier qu'un accès au honeypot ne donne aucun accès à l'application réelle.
-- [ ] Vérifier qu'un hit honeypot laisse bien une trace exploitable.
-- [ ] Vérifier que l'arrêt du honeypot n'impacte pas les services cœur.
-- [ ] Documenter comment activer / désactiver le honeypot proprement.
+- [x] Vérifier qu'un accès au honeypot ne donne aucun accès à l'application réelle.
+- [x] Vérifier qu'un hit honeypot laisse bien une trace exploitable.
+- [x] Vérifier que l'arrêt du honeypot n'impacte pas les services cœur.
+- [x] Documenter comment activer / désactiver le honeypot proprement.
 
 Validation :
 
-- [ ] Un document `docs/security/HONEYPOT_STRATEGY.md` existe.
-- [ ] Le honeypot est isolé, journalisé et activable explicitement.
-- [ ] Aucun secret, volume de prod ou service critique n'est partagé avec lui.
+- [x] Un document `docs/security/HONEYPOT_STRATEGY.md` existe.
+- [x] Le honeypot est isolé, journalisé et activable explicitement.
+- [x] Aucun secret, volume de prod ou service critique n'est partagé avec lui.
 
 ---
 
@@ -266,8 +266,4 @@ Pourquoi cet ordre :
 
 ## Prochaine action recommandée
 
-Commencer par :
-
-- [x] Créer `docs/security/CYBERSECURITY_ACTION_PLAN.md`
-- [x] Créer `docs/security/ATTACK_SURFACE_REVIEW.md`
-- [ ] Décider si le premier honeypot visé doit être `SSH`, `HTTP` ou `admin panel factice`
+- [ ] Activer le profil `honeypot` sur une fenêtre contrôlée et conserver un premier rapport `docs/security/honeypot-review-<UTC>.log`

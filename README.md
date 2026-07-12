@@ -365,6 +365,19 @@ This section complements the existing docs and details what each `make` target d
   - inspects non-loopback TCP listeners on the host
   - fails if sensitive ports are exposed outside loopback
   - warns for unexpected public bindings outside the allowed list
+- `make honeypot-up`: starts only the low-interaction local honeypot profile.
+  - binds by default on `http://127.0.0.1:8999`
+  - uses dedicated Docker network `${COMPOSE_PROJECT_NAME}_honeypot`
+  - writes JSONL events to dedicated volume `${COMPOSE_PROJECT_NAME}_honeypot_logs`
+- `make honeypot-down`: stops the local honeypot without touching core services.
+- `make honeypot-logs`: tails local honeypot container logs.
+- `make honeypot-up-prod`: starts the production honeypot route on `https://admin-console.${DOMAIN_BASE}`.
+  - keeps the honeypot isolated from `internal`, `vault` and `mail`
+  - only `traefik` and `honeypot-admin` share the honeypot network
+- `make honeypot-down-prod`: stops the production honeypot only.
+- `make honeypot-logs-prod`: tails production honeypot container logs.
+- `make honeypot-review`: reads honeypot JSONL events and writes a dated report under `docs/security/`.
+- `make honeypot-review-cron`: installs a periodic review cron (default every 15 minutes).
 - `make security-max`: runs full hardening gate sequence:
   - `env-audit`
   - `security-audit`
@@ -421,6 +434,7 @@ This section complements the existing docs and details what each `make` target d
 - Attack surface review: [docs/security/ATTACK_SURFACE_REVIEW.md](docs/security/ATTACK_SURFACE_REVIEW.md)
 - Hardening checklist: [docs/security/HARDENING_CHECKLIST.md](docs/security/HARDENING_CHECKLIST.md)
 - Detection and monitoring: [docs/security/DETECTION_AND_MONITORING.md](docs/security/DETECTION_AND_MONITORING.md)
+- Honeypot strategy: [docs/security/HONEYPOT_STRATEGY.md](docs/security/HONEYPOT_STRATEGY.md)
 - Controlled offensive validation: [docs/security/CONTROLLED_OFFENSIVE_VALIDATION.md](docs/security/CONTROLLED_OFFENSIVE_VALIDATION.md)
 - Incident response runbook: [docs/security/INCIDENT_RESPONSE_RUNBOOK.md](docs/security/INCIDENT_RESPONSE_RUNBOOK.md)
 - Exposed secrets rotation: [docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md](docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md)

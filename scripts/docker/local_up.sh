@@ -43,11 +43,13 @@ fi
 PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
 NETWORK_NAME="${PROJECT}_local"
 VAULT_NETWORK_NAME="${PROJECT}_vault"
+HONEYPOT_NETWORK_NAME="${PROJECT}_honeypot"
 MONGO_VOLUME_DEFAULT="${PROJECT}_mongo_data"
 STORAGE_VOLUME="${PROJECT}_storage_data"
 STORAGE_DISK1_VOLUME="${PROJECT}_storage_disk1"
 STORAGE_DISK2_VOLUME="${PROJECT}_storage_disk2"
 VAULTWARDEN_VOLUME="${PROJECT}_vaultwarden_data"
+HONEYPOT_LOGS_VOLUME="${PROJECT}_honeypot_logs"
 MONGO_VOLUME_FROM_ENV_FILE="$(read_env_value MONGO_VOLUME_NAME)"
 MONGO_VOLUME="${MONGO_VOLUME_NAME:-${MONGO_VOLUME_FROM_ENV_FILE:-$MONGO_VOLUME_DEFAULT}}"
 export MONGO_VOLUME_NAME="$MONGO_VOLUME"
@@ -74,11 +76,13 @@ recreate_network_if_stale() {
 
 recreate_network_if_stale "$NETWORK_NAME"
 recreate_network_if_stale "$VAULT_NETWORK_NAME"
+recreate_network_if_stale "$HONEYPOT_NETWORK_NAME"
 docker volume inspect "$MONGO_VOLUME" >/dev/null 2>&1 || docker volume create "$MONGO_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_DISK1_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_DISK1_VOLUME" >/dev/null
 docker volume inspect "$STORAGE_DISK2_VOLUME" >/dev/null 2>&1 || docker volume create "$STORAGE_DISK2_VOLUME" >/dev/null
 docker volume inspect "$VAULTWARDEN_VOLUME" >/dev/null 2>&1 || docker volume create "$VAULTWARDEN_VOLUME" >/dev/null
+docker volume inspect "$HONEYPOT_LOGS_VOLUME" >/dev/null 2>&1 || docker volume create "$HONEYPOT_LOGS_VOLUME" >/dev/null
 
 current_dozzle_port() {
   local container_name="${PROJECT}_dozzle"

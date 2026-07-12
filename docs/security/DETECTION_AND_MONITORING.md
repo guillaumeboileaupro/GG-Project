@@ -15,7 +15,8 @@ La chaîne de détection existe déjà, mais elle est hétérogène :
 - erreurs HTTP/process en JSONL via `ErrorLogService` ;
 - rapports et logs d'audit écrits dans `docs/security/` par les scripts et crons ;
 - signaux hôte (`fail2ban`, `ufw`) encore peu centralisés ;
-- échecs OAuth encore majoritairement visibles dans les logs applicatifs Nest, pas dans un flux structuré unique.
+- échecs OAuth encore majoritairement visibles dans les logs applicatifs Nest, pas dans un flux structuré unique ;
+- honeypot HTTP désormais journalisé dans un volume dédié et revu via rapport daté.
 
 ## 1. Journaux et preuves réellement produits aujourd'hui
 
@@ -119,6 +120,29 @@ Sources actuelles :
 - `doctor.sh` sait déjà signaler l'état `fail2ban` ;
 - il manque encore une centralisation ou une preuve datée systématique dans `docs/security/`.
 
+### 1.5 Logs honeypot
+
+Sources :
+
+- `personal-cloud-infra/honeypot/http_honeypot.py`
+- `scripts/security/honeypot_review.sh`
+- `scripts/security/install_honeypot_review_cron.sh`
+
+Chaîne :
+
+1. un hit arrive sur le service `honeypot-admin` ;
+2. le serveur HTTP écrit un événement JSONL dans `/logs/http-honeypot.jsonl` ;
+3. le volume Docker dédié `honeypot_logs` conserve ces traces ;
+4. `make honeypot-review` génère un rapport daté sous `docs/security/honeypot-review-<UTC>.log` ;
+5. `make honeypot-review-cron` permet une revue périodique automatique.
+
+Événements observables :
+
+- `http_probe`
+- `admin_probe`
+- `credential_probe`
+- `health_probe`
+
 ## 2. Vérification des erreurs sensibles sans fuite de secrets
 
 ### Auth et admin
@@ -173,7 +197,7 @@ Conclusion : `WARN`
 | Upload refusé | `MulterError` | JSONL erreurs + `/admin/error-logs` | `PASS` |
 | Échec OAuth | `logger.warn(...)` Google / Contacts / LinkedIn | logs applicatifs seulement | `WARN` |
 | Ban `fail2ban` | hôte / `fail2ban-client status` | hôte uniquement | `WARN` |
-| Accès honeypot | non implémenté à ce stade | N/A | `PENDING` |
+| Accès honeypot | `honeypot-admin` + revue JSONL | volume `honeypot_logs` + `docs/security/honeypot-review-<UTC>.log` | `PASS` |
 
 ## 4. Conservation et emplacement des preuves
 
@@ -210,6 +234,7 @@ Preuves attendues par famille :
 - `pentest-final`: rapport `md` + hash `sha256` + JSON bruts
 - rotation secrets: log daté dans `docs/security/runtime-secrets/`
 - backup/restore/monitoring password manager: logs dédiés dans `docs/security/`
+- revue honeypot: `docs/security/honeypot-review-<UTC>.log`
 
 ## 6. Revue périodique recommandée
 
@@ -225,6 +250,7 @@ Cadence minimale :
   - échecs OAuth récurrents
   - restore tests / backup logs
   - signaux `fail2ban`
+  - tendances honeypot par IP / chemin
 - mensuelle :
   - revue des tendances par IP / type d'événement
   - validation de la rétention et du volume des logs
