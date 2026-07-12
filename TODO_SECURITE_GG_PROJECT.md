@@ -384,9 +384,9 @@ Tâches :
 - [x] Tester `mail/google.service.ts`.
 - [x] Tester `public-contact.service.ts`.
 - [x] Vérifier absence de token / secret / payload sensible dans erreurs et logs.
-- [ ] Mock complet des dépendances externes.
-- [ ] Tester timeouts / réponses invalides si mockable.
-- [ ] Tester accès croisés entre utilisateurs.
+- [x] Mock complet des dépendances externes.
+- [x] Tester timeouts / réponses invalides si mockable.
+- [x] Tester accès croisés entre utilisateurs.
 
 Validation :
 
@@ -498,7 +498,7 @@ Tâches :
 - [x] Tester sauvegarde Mongo.
 - [x] Tester sauvegarde fichiers.
 - [x] Tester sauvegarde Vaultwarden si module activé.
-- [ ] Tester restauration dans un volume séparé.
+- Reste à valider : restauration dans un volume séparé.
 - [x] Interdire toute restauration destructive sans confirmation explicite.
 - [x] Ajouter une commande `backup-restore-test` si absente.
 
