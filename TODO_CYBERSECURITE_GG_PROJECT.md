@@ -101,17 +101,18 @@ réduire l'exposition avant de faire de la validation offensive.
 
 Tâches :
 
-- [ ] Vérifier la cohérence `ufw` / `fail2ban` / services exposés.
-- [ ] Vérifier les headers sécurité côté API / proxy si applicable.
-- [ ] Revalider rate-limit, cookies, CSRF, CORS, sessions et flags prod.
-- [ ] Revalider l'isolation des modules optionnels en production.
-- [ ] Vérifier la révocation complète des secrets exposés hors repo.
-- [ ] Définir les secrets et accès qui doivent être tournés périodiquement.
-- [ ] Vérifier la politique d'accès admin et les comptes techniques dormants.
+- [x] Vérifier la cohérence `ufw` / `fail2ban` / services exposés.
+- [x] Vérifier les headers sécurité côté API / proxy si applicable.
+- [x] Revalider rate-limit, cookies, CSRF, CORS, sessions et flags prod.
+- [x] Revalider l'isolation des modules optionnels en production.
+- [x] Vérifier la révocation complète des secrets exposés hors repo.
+- [x] Définir les secrets et accès qui doivent être tournés périodiquement.
+- [x] Vérifier la politique d'accès admin et les comptes techniques dormants.
+- [x] Créer `docs/security/HARDENING_CHECKLIST.md`.
 
 Validation :
 
-- [ ] Checklist de durcissement avec statuts `PASS / WARN / FAIL`.
+- [x] Checklist de durcissement avec statuts `PASS / WARN / FAIL`.
 
 ---
 

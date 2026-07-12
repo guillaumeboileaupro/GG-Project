@@ -416,6 +416,13 @@ This section complements the existing docs and details what each `make` target d
     - `docs/security/pentest-final-report.md`
     - `docs/security/pentest-final-report.sha256`
 
+### Security documentation
+- Action plan: [docs/security/CYBERSECURITY_ACTION_PLAN.md](docs/security/CYBERSECURITY_ACTION_PLAN.md)
+- Attack surface review: [docs/security/ATTACK_SURFACE_REVIEW.md](docs/security/ATTACK_SURFACE_REVIEW.md)
+- Hardening checklist: [docs/security/HARDENING_CHECKLIST.md](docs/security/HARDENING_CHECKLIST.md)
+- Exposed secrets rotation: [docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md](docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md)
+- Backup/restore scope: [docs/security/BACKUP_RESTORE_SCOPE.md](docs/security/BACKUP_RESTORE_SCOPE.md)
+
 ### Mongo auth recovery
 - `make mongo-fix`: runs `scripts/docker/mongo_fix_auth.sh`.
 - `make mongo-fix-auth`: alias to `mongo-fix`.
