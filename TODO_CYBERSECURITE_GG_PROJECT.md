@@ -81,16 +81,16 @@ Livrable attendu :
 
 Tâches :
 
-- [ ] Lister les points d'entrée publics web et API.
-- [ ] Lister les ports réellement exposés et les profils optionnels associés.
-- [ ] Lister les routes publiques, auth, admin et upload.
-- [ ] Lister les dépendances externes sensibles : Google OAuth, SMTP/Mailu, Vaultwarden.
-- [ ] Identifier les chemins d'escalade possibles : non-auth -> user -> admin -> secret -> persistence.
-- [ ] Identifier les "faux services morts" ou endpoints oubliés.
+- [x] Lister les points d'entrée publics web et API.
+- [x] Lister les ports réellement exposés et les profils optionnels associés.
+- [x] Lister les routes publiques, auth, admin et upload.
+- [x] Lister les dépendances externes sensibles : Google OAuth, SMTP/Mailu, Vaultwarden.
+- [x] Identifier les chemins d'escalade possibles : non-auth -> user -> admin -> secret -> persistence.
+- [x] Identifier les "faux services morts" ou endpoints oubliés.
 
 Validation :
 
-- [ ] Cartographie alignée avec `PHASE0_SECURITY_CARTOGRAPHY.md`, `NETWORK_PROD_VERIFICATION.md` et les compose files.
+- [x] Cartographie alignée avec `PHASE0_SECURITY_CARTOGRAPHY.md`, `NETWORK_PROD_VERIFICATION.md` et les compose files.
 
 ---
 
@@ -265,5 +265,5 @@ Pourquoi cet ordre :
 Commencer par :
 
 - [x] Créer `docs/security/CYBERSECURITY_ACTION_PLAN.md`
-- [ ] Créer `docs/security/ATTACK_SURFACE_REVIEW.md`
+- [x] Créer `docs/security/ATTACK_SURFACE_REVIEW.md`
 - [ ] Décider si le premier honeypot visé doit être `SSH`, `HTTP` ou `admin panel factice`
