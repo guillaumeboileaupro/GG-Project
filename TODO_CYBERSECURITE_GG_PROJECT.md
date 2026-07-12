@@ -172,16 +172,17 @@ Livrable attendu :
 
 Tâches :
 
-- [ ] Définir la procédure de compromission secrets / token / OAuth.
-- [ ] Définir la procédure de compromission admin.
-- [ ] Définir la procédure de compromission Vaultwarden.
-- [ ] Définir la procédure de restauration applicative et stockage.
-- [ ] Définir la preuve minimale à conserver après incident.
-- [ ] Définir l'ordre de priorité: contenir, journaliser, tourner, restaurer, valider.
+- [x] Définir la procédure de compromission secrets / token / OAuth.
+- [x] Définir la procédure de compromission admin.
+- [x] Définir la procédure de compromission Vaultwarden.
+- [x] Définir la procédure de restauration applicative et stockage.
+- [x] Définir la preuve minimale à conserver après incident.
+- [x] Définir l'ordre de priorité: contenir, journaliser, tourner, restaurer, valider.
+- [x] Créer `docs/security/INCIDENT_RESPONSE_RUNBOOK.md`.
 
 Validation :
 
-- [ ] Runbook lisible, séquencé et cohérent avec les scripts existants.
+- [x] Runbook lisible, séquencé et cohérent avec les scripts existants.
 
 ---
 
