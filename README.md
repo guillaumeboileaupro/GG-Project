@@ -421,6 +421,7 @@ This section complements the existing docs and details what each `make` target d
 - Attack surface review: [docs/security/ATTACK_SURFACE_REVIEW.md](docs/security/ATTACK_SURFACE_REVIEW.md)
 - Hardening checklist: [docs/security/HARDENING_CHECKLIST.md](docs/security/HARDENING_CHECKLIST.md)
 - Detection and monitoring: [docs/security/DETECTION_AND_MONITORING.md](docs/security/DETECTION_AND_MONITORING.md)
+- Controlled offensive validation: [docs/security/CONTROLLED_OFFENSIVE_VALIDATION.md](docs/security/CONTROLLED_OFFENSIVE_VALIDATION.md)
 - Exposed secrets rotation: [docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md](docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md)
 - Backup/restore scope: [docs/security/BACKUP_RESTORE_SCOPE.md](docs/security/BACKUP_RESTORE_SCOPE.md)
 

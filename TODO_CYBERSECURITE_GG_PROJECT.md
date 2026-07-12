@@ -148,15 +148,16 @@ tester les défenses sans improvisation ni destruction.
 
 Tâches :
 
-- [ ] Définir les scénarios de test externe : ports, headers, endpoints publics, brute-force limité, routes admin.
-- [ ] Définir les scénarios authentifiés : escalade de privilège, accès croisé, abus upload, sessions/OAuth.
-- [ ] Rejouer les scans déjà présents (`security-audit`, `network-exposure-check`, `pentest-final`) dans un rapport consolidé.
-- [ ] Définir les critères `PASS / FAIL` de chaque scénario.
-- [ ] Ajouter un journal d'exécution daté des campagnes de validation.
+- [x] Définir les scénarios de test externe : ports, headers, endpoints publics, brute-force limité, routes admin.
+- [x] Définir les scénarios authentifiés : escalade de privilège, accès croisé, abus upload, sessions/OAuth.
+- [x] Rejouer les scans déjà présents (`security-audit`, `network-exposure-check`, `pentest-final`) dans un rapport consolidé.
+- [x] Définir les critères `PASS / FAIL` de chaque scénario.
+- [x] Ajouter un journal d'exécution daté des campagnes de validation.
+- [x] Créer `docs/security/CONTROLLED_OFFENSIVE_VALIDATION.md`.
 
 Validation :
 
-- [ ] Rapport consolidé de validation offensive produit et exploitable.
+- [x] Rapport consolidé de validation offensive produit et exploitable.
 
 ---
 
