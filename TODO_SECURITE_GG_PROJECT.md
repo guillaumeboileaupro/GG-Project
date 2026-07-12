@@ -498,7 +498,7 @@ Tâches :
 - [x] Tester sauvegarde Mongo.
 - [x] Tester sauvegarde fichiers.
 - [x] Tester sauvegarde Vaultwarden si module activé.
-- Reste à valider : restauration dans un volume séparé.
+- [x] Tester restauration dans un volume séparé.
 - [x] Interdire toute restauration destructive sans confirmation explicite.
 - [x] Ajouter une commande `backup-restore-test` si absente.
 
@@ -970,7 +970,7 @@ Ne pas considérer le travail comme terminé si la suite complète pertinente ne
 - [x] Tester sauvegarde Mongo.
 - [x] Tester sauvegarde fichiers.
 - [x] Tester sauvegarde Vaultwarden si module activé.
-- [ ] Tester restauration dans un volume séparé.
+- [x] Tester restauration dans un volume séparé.
 - [x] Interdire toute restauration destructive sans confirmation explicite.
 
 ### Bloc 7 — Couverture globale

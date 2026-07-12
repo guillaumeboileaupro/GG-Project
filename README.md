@@ -390,6 +390,11 @@ This section complements the existing docs and details what each `make` target d
   - drops temporary DB after validation
   - does not overwrite active storage volumes
   - detailed scope: [docs/security/BACKUP_RESTORE_SCOPE.md](docs/security/BACKUP_RESTORE_SCOPE.md)
+- `make backup-restore-volume-test`: runs `scripts/security/backup_restore_volume_test.sh`.
+  - restores each archived volume into a separate temporary directory under `/tmp`
+  - compares archived paths with restored paths for each volume archive
+  - never mounts or overwrites active Docker volumes
+  - supports `KEEP_RESTORE_DIR=1` to inspect restored files manually
 - `make storage-redundancy-sync`: runs `scripts/security/storage_redundancy_sync.sh`.
   - mirrors primary storage volume to all configured mirrors
   - verifies file count/size parity (and optional deep hash check)
