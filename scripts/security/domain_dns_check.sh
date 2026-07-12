@@ -6,12 +6,14 @@ cd "${ROOT_DIR}"
 
 INFRA_ENV_FILE="${INFRA_ENV_FILE:-}"
 if [[ -z "${INFRA_ENV_FILE}" ]]; then
-  if [[ -f "personal-cloud-infra/.env.prod" ]]; then
-    INFRA_ENV_FILE="personal-cloud-infra/.env.prod"
-  elif [[ -f "personal-cloud-infra/.env.local" ]]; then
+  if [[ -f "personal-cloud-infra/.env.local" ]]; then
     INFRA_ENV_FILE="personal-cloud-infra/.env.local"
-  else
+  elif [[ -f "personal-cloud-infra/.env" ]]; then
     INFRA_ENV_FILE="personal-cloud-infra/.env"
+  elif [[ -f "personal-cloud-infra/.env.prod" ]]; then
+    INFRA_ENV_FILE="personal-cloud-infra/.env.prod"
+  else
+    INFRA_ENV_FILE="personal-cloud-infra/.env.local"
   fi
 fi
 
@@ -92,6 +94,19 @@ if [[ -z "${DOMAIN_BASE}" ]]; then
   exit 1
 fi
 
+ENV_MODE="$(trim "${ENV_MODE:-$(read_env ENV)}" | tr '[:upper:]' '[:lower:]')"
+if [[ -z "${ENV_MODE}" ]]; then
+  ENV_MODE="local"
+fi
+
+DOMAIN_DNS_ENFORCE="${DOMAIN_DNS_ENFORCE:-}"
+STRICT_MODE=0
+if is_true "${DOMAIN_DNS_ENFORCE}"; then
+  STRICT_MODE=1
+elif [[ "${ENV_MODE}" == "prod" || "${ENV_MODE}" == "production" ]]; then
+  STRICT_MODE=1
+fi
+
 ROOT_DOMAIN="${ROOT_DOMAIN:-${DOMAIN_BASE}}"
 WWW_DOMAIN="${WWW_DOMAIN:-www.${DOMAIN_BASE}}"
 API_DOMAIN="${API_DOMAIN:-api.${DOMAIN_BASE}}"
@@ -112,6 +127,8 @@ timestamp="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 echo "== Domain DNS Check =="
 echo "timestamp=${timestamp}"
 echo "env_file=${INFRA_ENV_FILE}"
+echo "env_mode=${ENV_MODE}"
+echo "strict_mode=${STRICT_MODE}"
 echo "domain_base=${DOMAIN_BASE}"
 echo "root_domain=${ROOT_DOMAIN}"
 echo "www_domain=${WWW_DOMAIN}"
@@ -128,6 +145,17 @@ if ! command -v dig >/dev/null 2>&1 && ! command -v nslookup >/dev/null 2>&1; th
   exit 1
 fi
 
+register_host_issue() {
+  local message="$1"
+  if [[ "${STRICT_MODE}" == "1" ]]; then
+    echo "FAIL ${message}"
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "WARN ${message}"
+    WARNINGS=$((WARNINGS + 1))
+  fi
+}
+
 check_host() {
   local label="$1"
   local host="$2"
@@ -138,8 +166,7 @@ check_host() {
   echo "${label}_records=${records:-none}"
 
   if [[ -z "${records}" ]]; then
-    echo "FAIL ${host}: no DNS record resolved"
-    FAILURES=$((FAILURES + 1))
+    register_host_issue "${host}: no DNS record resolved"
     return 0
   fi
 
@@ -147,8 +174,7 @@ check_host() {
   IFS=',' read -r -a parking_ips <<<"${OVH_PARKING_IPS}"
   for parking_ip in "${parking_ips[@]}"; do
     if contains_csv_value "${records}" "${parking_ip}"; then
-      echo "FAIL ${host}: resolves to OVH parking IP (${parking_ip})"
-      FAILURES=$((FAILURES + 1))
+      register_host_issue "${host}: resolves to OVH parking IP (${parking_ip})"
       break
     fi
   done

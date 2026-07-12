@@ -1,5 +1,55 @@
 # TODO sécurité — GG-project / personal-cloud-api
 
+## Priorité immédiate — suite audit/pentest du 2026-07-12
+
+Ce bloc passe avant les anciennes phases tant que le rapport [docs/security/SECURITY_AUDIT_20260712.md](/home/gboileau/GG-Project/docs/security/SECURITY_AUDIT_20260712.md) et le rapport [docs/security/pentest-final-report.md](/home/gboileau/GG-Project/docs/security/pentest-final-report.md) ne sont pas revenus à un état acceptable.
+
+Constat du `2026-07-12` :
+
+- [x] `make env-audit` : `PASS`
+- [x] `DRY_RUN=1 make runtime-secrets-rotate` : dry-run genere
+- [x] `make network-exposure-check` : `PASS`
+- [x] `make security-audit` sans stack active : aucun conteneur `gg-project` actif
+- [x] `make domain-dns-check` en local : `WARN` non bloquant
+- [x] `INFRA_ENV_FILE=personal-cloud-infra/.env.prod make domain-dns-check` : `FAIL` sur `api.gg-project.fr`
+- [x] `make pentest-final` : `FAIL`
+
+Etat reel a traiter :
+
+- `gg-project.fr` resout
+- `www.gg-project.fr` resout
+- `api.gg-project.fr` ne resout pas en verification prod
+- audit dependances backend : `9 high`, `15 moderate`
+- audit dependances front : `9 high`
+- DAST : `PASS` sur stack active (`10/10`), avec ancien faux blocage de reporting corrige
+- rotation locale prete, mais rotation externe restante encore hors repo
+
+Travail demande maintenant, dans cet ordre :
+
+- [ ] Corriger le DNS de `api.gg-project.fr` puis rejouer le check DNS prod.
+- [x] Démarrer la stack `gg-project` cible puis rejouer `make security-audit`.
+- [x] Rejouer `make pentest-final` avec stack active et rapport DAST réel.
+- [ ] Traiter le lot de dépendances vulnérables backend révélé par `npm audit`.
+- [ ] Traiter le lot de dépendances vulnérables front révélé par `npm audit`.
+- [ ] Exécuter la rotation réelle des secrets externes encore à confirmer hors repo : révocation du token GitHub historique, régénération du `GOOGLE_CLIENT_SECRET`, puis redémarrage et revalidation.
+
+Critère de sortie :
+
+- `make domain-dns-check` non bloquant en local et vert en mode prod ;
+- `make security-audit` exécuté avec conteneurs actifs ;
+- `make pentest-final` exécuté avec une vraie cible DAST, sans faux négatif de reporting, et avec un nombre de vulnérabilités résiduelles explicitement justifié ;
+- les actions hors repo sont tracées dans `docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md`.
+
+Dernier resultat observe avec stack active le `2026-07-12` :
+
+- `make security-audit` : `PASS`
+- `make network-exposure-check` : `PASS`
+- `make domain-dns-check` local : `WARN` non bloquant
+- `make domain-dns-check` prod : `FAIL` sur `api.gg-project.fr`
+- `make pentest-final` : `FAIL`
+- `DAST` : `PASS` (`10/10`)
+- blocage principal restant : `npm audit` backend/front
+
 ## Objectif
 
 Renforcer la sécurité réelle de `GG-Project`, en priorité sur les zones liées à l'authentification, aux autorisations, aux fichiers utilisateur, aux secrets, aux intégrations externes et à l'exposition réseau.
