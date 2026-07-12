@@ -420,6 +420,7 @@ This section complements the existing docs and details what each `make` target d
 - Action plan: [docs/security/CYBERSECURITY_ACTION_PLAN.md](docs/security/CYBERSECURITY_ACTION_PLAN.md)
 - Attack surface review: [docs/security/ATTACK_SURFACE_REVIEW.md](docs/security/ATTACK_SURFACE_REVIEW.md)
 - Hardening checklist: [docs/security/HARDENING_CHECKLIST.md](docs/security/HARDENING_CHECKLIST.md)
+- Detection and monitoring: [docs/security/DETECTION_AND_MONITORING.md](docs/security/DETECTION_AND_MONITORING.md)
 - Exposed secrets rotation: [docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md](docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md)
 - Backup/restore scope: [docs/security/BACKUP_RESTORE_SCOPE.md](docs/security/BACKUP_RESTORE_SCOPE.md)
 

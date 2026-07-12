@@ -127,16 +127,17 @@ Livrable attendu :
 
 Tâches :
 
-- [ ] Lister les journaux sécurité réellement produits aujourd'hui.
-- [ ] Vérifier que les erreurs auth/admin sensibles sont tracées sans fuite de secrets.
-- [ ] Vérifier la conservation et l'emplacement des rapports sécurité.
-- [ ] Définir les signaux minimums à surveiller : brute-force, refus admin, upload refusé, échec OAuth, fail2ban bans, accès honeypot.
-- [ ] Définir les preuves d'exécution attendues pour les audits cron.
-- [ ] Définir une revue périodique des rapports sécurité.
+- [x] Lister les journaux sécurité réellement produits aujourd'hui.
+- [x] Vérifier que les erreurs auth/admin sensibles sont tracées sans fuite de secrets.
+- [x] Vérifier la conservation et l'emplacement des rapports sécurité.
+- [x] Définir les signaux minimums à surveiller : brute-force, refus admin, upload refusé, échec OAuth, fail2ban bans, accès honeypot.
+- [x] Définir les preuves d'exécution attendues pour les audits cron.
+- [x] Définir une revue périodique des rapports sécurité.
+- [x] Créer `docs/security/DETECTION_AND_MONITORING.md`.
 
 Validation :
 
-- [ ] La chaîne "événement -> log -> revue" est documentée pour les événements critiques.
+- [x] La chaîne "événement -> log -> revue" est documentée pour les événements critiques.
 
 ---
 
