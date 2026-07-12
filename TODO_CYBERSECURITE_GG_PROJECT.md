@@ -58,15 +58,15 @@ Livrable attendu :
 
 Tâches :
 
-- [ ] Lister les actifs critiques : API, front, Traefik, Mongo, Redis, Vaultwarden, OAuth Google, secrets runtime, backups.
-- [ ] Définir les menaces prioritaires : fuite de secrets, brute-force, élévation admin, abus routes publiques, uploads dangereux, OAuth/session, exposition réseau, perte de restauration.
-- [ ] Définir les hypothèses de confiance : machine hôte, Docker, DNS, reverse proxy, fournisseur OAuth.
-- [ ] Définir les priorités `P1 / P2 / P3`.
-- [ ] Définir les critères de succès par phase.
+- [x] Lister les actifs critiques : API, front, Traefik, Mongo, Redis, Vaultwarden, OAuth Google, secrets runtime, backups.
+- [x] Définir les menaces prioritaires : fuite de secrets, brute-force, élévation admin, abus routes publiques, uploads dangereux, OAuth/session, exposition réseau, perte de restauration.
+- [x] Définir les hypothèses de confiance : machine hôte, Docker, DNS, reverse proxy, fournisseur OAuth.
+- [x] Définir les priorités `P1 / P2 / P3`.
+- [x] Définir les critères de succès par phase.
 
 Validation :
 
-- [ ] Document de cadrage relu et cohérent avec l'existant du dépôt.
+- [x] Document de cadrage relu et cohérent avec l'existant du dépôt.
 
 ---
 
@@ -264,7 +264,6 @@ Pourquoi cet ordre :
 
 Commencer par :
 
-- [ ] Créer `docs/security/CYBERSECURITY_ACTION_PLAN.md`
+- [x] Créer `docs/security/CYBERSECURITY_ACTION_PLAN.md`
 - [ ] Créer `docs/security/ATTACK_SURFACE_REVIEW.md`
 - [ ] Décider si le premier honeypot visé doit être `SSH`, `HTTP` ou `admin panel factice`
-
