@@ -365,19 +365,19 @@ This section complements the existing docs and details what each `make` target d
   - inspects non-loopback TCP listeners on the host
   - fails if sensitive ports are exposed outside loopback
   - warns for unexpected public bindings outside the allowed list
-- `make honeypot-up`: starts only the low-interaction local honeypot profile.
+- `make admin-console-up`: starts only the low-interaction local admin console profile.
   - binds by default on `http://127.0.0.1:8999`
-  - uses dedicated Docker network `${COMPOSE_PROJECT_NAME}_honeypot`
-  - writes JSONL events to dedicated volume `${COMPOSE_PROJECT_NAME}_honeypot_logs`
-- `make honeypot-down`: stops the local honeypot without touching core services.
-- `make honeypot-logs`: tails local honeypot container logs.
-- `make honeypot-up-prod`: starts the production honeypot route on `https://admin-console.${DOMAIN_BASE}`.
-  - keeps the honeypot isolated from `internal`, `vault` and `mail`
-  - only `traefik` and `honeypot-admin` share the honeypot network
-- `make honeypot-down-prod`: stops the production honeypot only.
-- `make honeypot-logs-prod`: tails production honeypot container logs.
-- `make honeypot-review`: reads honeypot JSONL events and writes a dated report under `docs/security/`.
-- `make honeypot-review-cron`: installs a periodic review cron (default every 15 minutes).
+  - uses dedicated Docker network `${COMPOSE_PROJECT_NAME}_admin_console`
+  - writes JSONL events to dedicated volume `${COMPOSE_PROJECT_NAME}_admin_console_logs`
+- `make admin-console-down`: stops the local admin console without touching core services.
+- `make admin-console-logs`: tails local admin console container logs.
+- `make admin-console-up-prod`: starts the production admin console route on `https://admin-console.${DOMAIN_BASE}`.
+  - keeps the admin console isolated from `internal`, `vault` and `mail`
+  - only `traefik` and `admin-console` share the dedicated network
+- `make admin-console-down-prod`: stops the production admin console only.
+- `make admin-console-logs-prod`: tails production admin console container logs.
+- `make admin-console-review`: reads admin console JSONL events and writes a dated report under `docs/security/`.
+- `make admin-console-review-cron`: installs a periodic review cron (default every 15 minutes).
 - `make security-max`: runs full hardening gate sequence:
   - `env-audit`
   - `security-audit`

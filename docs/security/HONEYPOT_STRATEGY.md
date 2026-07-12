@@ -43,35 +43,36 @@ Le honeypot ne doit jamais :
 
 Service :
 
-- `honeypot-admin`
+- `admin-console`
 
 Implémentation :
 
-- script Python stdlib `personal-cloud-infra/honeypot/http_honeypot.py`
+- script Python stdlib `personal-cloud-infra/admin-console/admin_console.py`
 - panneau admin factice basse interaction
 - aucun backend réel
+- noms techniques volontairement neutres pour ne pas signaler le rôle du service
 
 Isolement réseau :
 
-- réseau dédié `gg-project_honeypot`
+- réseau dédié `gg-project_admin_console`
 - prod : seul Traefik rejoint aussi ce réseau pour router le leurre
 - local : exposition directe sur port dédié, sans réseau applicatif partagé
 
 Volumes :
 
-- volume dédié `gg-project_honeypot_logs`
-- seul artefact persistant : `http-honeypot.jsonl`
+- volume dédié `gg-project_admin_console_logs`
+- seul artefact persistant : `admin-console.jsonl`
 
 Profils Compose :
 
-- profil explicite `honeypot`
+- profil explicite `admin-console`
 - activation manuelle uniquement
 
 ## Points d'exposition
 
 ### Local
 
-- `http://127.0.0.1:${HONEYPOT_HOST_PORT:-8999}`
+- `http://127.0.0.1:${ADMIN_CONSOLE_HOST_PORT:-8999}`
 
 ### Production
 
@@ -81,7 +82,7 @@ Profils Compose :
 
 Fichier JSONL :
 
-- `/logs/http-honeypot.jsonl` dans le volume `honeypot_logs`
+- `/logs/admin-console.jsonl` dans le volume `admin_console_logs`
 
 Format minimal par événement :
 
@@ -107,20 +108,20 @@ Important :
 Commandes :
 
 ```bash
-make honeypot-up
-make honeypot-down
-make honeypot-logs
-make honeypot-up-prod
-make honeypot-down-prod
-make honeypot-logs-prod
-make honeypot-review
-make honeypot-review-cron
+make admin-console-up
+make admin-console-down
+make admin-console-logs
+make admin-console-up-prod
+make admin-console-down-prod
+make admin-console-logs-prod
+make admin-console-review
+make admin-console-review-cron
 ```
 
 Collecte :
 
-- `make honeypot-review` lit le volume de logs et génère un rapport sous `docs/security/honeypot-review-<UTC>.log`
-- `make honeypot-review-cron` installe une collecte périodique
+- `make admin-console-review` lit le volume de logs et génère un rapport sous `docs/security/admin-console-review-<UTC>.log`
+- `make admin-console-review-cron` installe une collecte périodique
 
 Cadence recommandée :
 
@@ -147,15 +148,15 @@ Ouvrir une investigation si au moins un point est vrai :
 
 ### H2 - Isolation
 
-- profil Compose `honeypot` présent
-- réseau dédié `honeypot` présent
-- volume dédié `honeypot_logs` présent
+- profil Compose `admin-console` présent
+- réseau dédié `admin-console` présent
+- volume dédié `admin_console_logs` présent
 - aucune jointure au réseau applicatif coeur
 
 ### H3 - Journalisation
 
 - logs dédiés en JSONL
-- revue périodique disponible via `make honeypot-review`
+- revue périodique disponible via `make admin-console-review`
 - collecte cron disponible
 
 ### H4 - Exploitation

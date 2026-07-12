@@ -16,7 +16,7 @@ La chaîne de détection existe déjà, mais elle est hétérogène :
 - rapports et logs d'audit écrits dans `docs/security/` par les scripts et crons ;
 - signaux hôte (`fail2ban`, `ufw`) encore peu centralisés ;
 - échecs OAuth encore majoritairement visibles dans les logs applicatifs Nest, pas dans un flux structuré unique ;
-- honeypot HTTP désormais journalisé dans un volume dédié et revu via rapport daté.
+- service HTTP d'admin factice désormais journalisé dans un volume dédié et revu via rapport daté.
 
 ## 1. Journaux et preuves réellement produits aujourd'hui
 
@@ -124,17 +124,17 @@ Sources actuelles :
 
 Sources :
 
-- `personal-cloud-infra/honeypot/http_honeypot.py`
-- `scripts/security/honeypot_review.sh`
-- `scripts/security/install_honeypot_review_cron.sh`
+- `personal-cloud-infra/admin-console/admin_console.py`
+- `scripts/security/admin_console_review.sh`
+- `scripts/security/install_admin_console_review_cron.sh`
 
 Chaîne :
 
-1. un hit arrive sur le service `honeypot-admin` ;
-2. le serveur HTTP écrit un événement JSONL dans `/logs/http-honeypot.jsonl` ;
-3. le volume Docker dédié `honeypot_logs` conserve ces traces ;
-4. `make honeypot-review` génère un rapport daté sous `docs/security/honeypot-review-<UTC>.log` ;
-5. `make honeypot-review-cron` permet une revue périodique automatique.
+1. un hit arrive sur le service `admin-console` ;
+2. le serveur HTTP écrit un événement JSONL dans `/logs/admin-console.jsonl` ;
+3. le volume Docker dédié `admin_console_logs` conserve ces traces ;
+4. `make admin-console-review` génère un rapport daté sous `docs/security/admin-console-review-<UTC>.log` ;
+5. `make admin-console-review-cron` permet une revue périodique automatique.
 
 Événements observables :
 
@@ -197,7 +197,7 @@ Conclusion : `WARN`
 | Upload refusé | `MulterError` | JSONL erreurs + `/admin/error-logs` | `PASS` |
 | Échec OAuth | `logger.warn(...)` Google / Contacts / LinkedIn | logs applicatifs seulement | `WARN` |
 | Ban `fail2ban` | hôte / `fail2ban-client status` | hôte uniquement | `WARN` |
-| Accès honeypot | `honeypot-admin` + revue JSONL | volume `honeypot_logs` + `docs/security/honeypot-review-<UTC>.log` | `PASS` |
+| Accès honeypot | `admin-console` + revue JSONL | volume `admin_console_logs` + `docs/security/admin-console-review-<UTC>.log` | `PASS` |
 
 ## 4. Conservation et emplacement des preuves
 
@@ -234,7 +234,7 @@ Preuves attendues par famille :
 - `pentest-final`: rapport `md` + hash `sha256` + JSON bruts
 - rotation secrets: log daté dans `docs/security/runtime-secrets/`
 - backup/restore/monitoring password manager: logs dédiés dans `docs/security/`
-- revue honeypot: `docs/security/honeypot-review-<UTC>.log`
+- revue honeypot: `docs/security/admin-console-review-<UTC>.log`
 
 ## 6. Revue périodique recommandée
 

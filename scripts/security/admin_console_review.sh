@@ -26,13 +26,13 @@ read_env_value() {
 
 PROJECT="${COMPOSE_PROJECT_NAME:-$(read_env_value COMPOSE_PROJECT_NAME)}"
 PROJECT="${PROJECT:-gg-project}"
-VOLUME_NAME="${PROJECT}_honeypot_logs"
-LOG_FILE_NAME="${HONEYPOT_LOG_FILE_NAME:-http-honeypot.jsonl}"
-WINDOW_HOURS="${HONEYPOT_REVIEW_WINDOW_HOURS:-24}"
-THRESHOLD="${HONEYPOT_INVESTIGATION_THRESHOLD:-5}"
+VOLUME_NAME="${PROJECT}_admin_console_logs"
+LOG_FILE_NAME="${ADMIN_CONSOLE_LOG_FILE_NAME:-admin-console.jsonl}"
+WINDOW_HOURS="${ADMIN_CONSOLE_REVIEW_WINDOW_HOURS:-24}"
+THRESHOLD="${ADMIN_CONSOLE_INVESTIGATION_THRESHOLD:-5}"
 
 if ! docker volume inspect "${VOLUME_NAME}" >/dev/null 2>&1; then
-  echo "Honeypot logs volume not found: ${VOLUME_NAME}" >&2
+  echo "Admin console logs volume not found: ${VOLUME_NAME}" >&2
   exit 1
 fi
 
@@ -45,7 +45,7 @@ docker run --rm \
   sh -lc "if [ -f /logs/${LOG_FILE_NAME} ]; then cat /logs/${LOG_FILE_NAME}; fi" >"${tmp_logs}"
 
 ts="$(date -u +%Y%m%dT%H%M%SZ)"
-report_file="${REPORT_DIR}/honeypot-review-${ts}.log"
+report_file="${REPORT_DIR}/admin-console-review-${ts}.log"
 
 python3 - "${tmp_logs}" "${report_file}" "${ts}" "${WINDOW_HOURS}" "${THRESHOLD}" "${VOLUME_NAME}" <<'PY'
 import json
@@ -85,7 +85,7 @@ type_counter = Counter(str(event.get("type", "")) for event in recent)
 
 triggers = []
 if any(str(event.get("method", "")).upper() == "POST" for event in recent):
-    triggers.append("POST observed on honeypot")
+    triggers.append("POST observed on admin console endpoint")
 if any(ip_count >= threshold for ip_count in ip_counter.values()):
     triggers.append(f"One source IP reached threshold >= {threshold}")
 if any("/admin/login" in str(event.get("path", "")) or "/wp-admin" in str(event.get("path", "")) for event in recent):
@@ -141,4 +141,4 @@ with open(report_file, "w", encoding="utf-8") as handle:
         handle.write("none\n")
 PY
 
-echo "Honeypot review report written: ${report_file}"
+echo "Admin console review report written: ${report_file}"

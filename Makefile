@@ -30,7 +30,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up open-local-app install-local-launcher pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max runtime-secrets-rotate npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test backup-restore-volume-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening honeypot-up honeypot-down honeypot-logs honeypot-up-prod honeypot-down-prod honeypot-logs-prod honeypot-review honeypot-review-cron git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up open-local-app install-local-launcher pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max runtime-secrets-rotate npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test backup-restore-volume-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening admin-console-up admin-console-down admin-console-logs admin-console-up-prod admin-console-down-prod admin-console-logs-prod admin-console-review admin-console-review-cron git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -164,29 +164,29 @@ password-manager-hardening:
 	$(call run_logged,bash scripts/security/password_manager_policy_audit.sh)
 	$(call run_logged,bash scripts/security/password_manager_monitor.sh)
 
-honeypot-up:
-	$(call run_logged,env COMPOSE_PROFILES=honeypot COMPOSE_SERVICES=honeypot-admin bash scripts/docker/local_up.sh)
+admin-console-up:
+	$(call run_logged,env COMPOSE_PROFILES=admin-console COMPOSE_SERVICES=admin-console bash scripts/docker/local_up.sh)
 
-honeypot-down:
-	$(call run_logged,env COMPOSE_PROFILES=honeypot $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) stop honeypot-admin)
+admin-console-down:
+	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) stop admin-console)
 
-honeypot-logs:
-	$(call run_logged,env COMPOSE_PROFILES=honeypot $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 honeypot-admin)
+admin-console-logs:
+	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 admin-console)
 
-honeypot-up-prod:
-	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; for network in "$${PROJECT}_traefik" "$${PROJECT}_honeypot"; do docker network inspect "$${network}" >/dev/null 2>&1 || docker network create "$${network}" >/dev/null; done; docker volume inspect "$${PROJECT}_honeypot_logs" >/dev/null 2>&1 || docker volume create "$${PROJECT}_honeypot_logs" >/dev/null; COMPOSE_PROFILES=honeypot $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d traefik honeypot-admin')
+admin-console-up-prod:
+	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; for network in "$${PROJECT}_traefik" "$${PROJECT}_admin_console"; do docker network inspect "$${network}" >/dev/null 2>&1 || docker network create "$${network}" >/dev/null; done; docker volume inspect "$${PROJECT}_admin_console_logs" >/dev/null 2>&1 || docker volume create "$${PROJECT}_admin_console_logs" >/dev/null; COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d traefik admin-console')
 
-honeypot-down-prod:
-	$(call run_logged,env COMPOSE_PROFILES=honeypot $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop honeypot-admin)
+admin-console-down-prod:
+	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop admin-console)
 
-honeypot-logs-prod:
-	$(call run_logged,env COMPOSE_PROFILES=honeypot $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 honeypot-admin)
+admin-console-logs-prod:
+	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 admin-console)
 
-honeypot-review:
-	$(call run_logged,bash scripts/security/honeypot_review.sh)
+admin-console-review:
+	$(call run_logged,bash scripts/security/admin_console_review.sh)
 
-honeypot-review-cron:
-	$(call run_logged,bash scripts/security/install_honeypot_review_cron.sh)
+admin-console-review-cron:
+	$(call run_logged,bash scripts/security/install_admin_console_review_cron.sh)
 
 doctor:
 	$(call run_logged,bash scripts/docker/doctor.sh)

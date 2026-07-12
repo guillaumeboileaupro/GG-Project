@@ -46,12 +46,13 @@ Available targets:
                                    Rotate technical secrets in infra env file
   make password-manager-admin-review
                                    Weekly auth/admin log review report
-  make honeypot-up|down            Start/stop local honeypot profile
-  make honeypot-logs               Tail local honeypot logs
-  make honeypot-up-prod|down-prod  Start/stop prod honeypot profile
-  make honeypot-logs-prod          Tail prod honeypot logs
-  make honeypot-review             Generate honeypot review report
-  make honeypot-review-cron        Install honeypot review cron
+  make admin-console-up|down       Start/stop local admin console profile
+  make admin-console-logs          Tail local admin console logs
+  make admin-console-up-prod|down-prod
+                                   Start/stop prod admin console profile
+  make admin-console-logs-prod     Tail prod admin console logs
+  make admin-console-review        Generate admin console review report
+  make admin-console-review-cron   Install admin console review cron
   make storage-disks-detect        Detect storage disks
   make read [path=README.md] [lines=200|all]
                                    Read a file from terminal

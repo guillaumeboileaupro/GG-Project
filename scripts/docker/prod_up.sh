@@ -50,12 +50,12 @@ echo "Running env security audit..."
 bash scripts/security/env_audit.sh "$ENV_FILE"
 
 # Create external networks/volumes expected by compose.
-for network in traefik vault internal mail honeypot; do
+for network in traefik vault internal mail admin_console; do
   docker network inspect "${PROJECT}_${network}" >/dev/null 2>&1 || docker network create "${PROJECT}_${network}" >/dev/null
 done
 
 # Create external volumes expected by compose.
-for volume in mongo_data storage_data storage_disk1 storage_disk2 vaultwarden_data mail_data mail_state mail_logs mail_filter honeypot_logs; do
+for volume in mongo_data storage_data storage_disk1 storage_disk2 vaultwarden_data mail_data mail_state mail_logs mail_filter admin_console_logs; do
   docker volume inspect "${PROJECT}_${volume}" >/dev/null 2>&1 || docker volume create "${PROJECT}_${volume}" >/dev/null
 done
 

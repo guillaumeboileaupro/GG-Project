@@ -215,7 +215,7 @@ Lots proposés :
 
 ### Lot H2 — Architecture d'isolement
 
-- [x] Définir un profil Compose dédié `honeypot`.
+- [x] Définir un profil Compose dédié `admin-console`.
 - [x] Définir un réseau Docker séparé ou un cloisonnement strict.
 - [x] Définir des volumes de logs dédiés et séparés.
 - [x] Définir les ports potentiellement exposés et leur justification.
@@ -266,4 +266,4 @@ Pourquoi cet ordre :
 
 ## Prochaine action recommandée
 
-- [x] Activer le profil `honeypot` sur une fenêtre contrôlée et conserver un premier rapport `docs/security/honeypot-review-20260712T111531Z.log`
+- [x] Activer le profil `admin-console` sur une fenêtre contrôlée et conserver un premier rapport `docs/security/admin-console-review-20260712T111531Z.log`
