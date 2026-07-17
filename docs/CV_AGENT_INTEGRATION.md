@@ -80,8 +80,12 @@ Variables optionnelles :
 CV_AGENT_SOURCE_DIR=/chemin/absolu/vers/CV
 CV_AGENT_MEMORY_LIMIT=2g
 CV_AGENT_CPU_LIMIT=2.0
+CV_AGENT_UID=1000
+CV_AGENT_GID=1000
 CV_AGENT_MIDDLEWARE=traefik-auth@file
 ```
+
+Le script renseigne automatiquement l’UID et le GID courants lorsqu’ils ne sont pas définis. Les fichiers générés restent ainsi modifiables par l’utilisateur hôte.
 
 ## Démarrage local
 
@@ -93,11 +97,13 @@ Après le démarrage normal de GG-Project :
 bash scripts/cv-agent/manage.sh up
 ```
 
-Adresse locale :
+Avec le port Traefik local par défaut, l’adresse est :
 
 ```text
-http://cv-agent.localhost
+http://cv-agent.localhost:8088
 ```
+
+Lorsque GG-Project utilise un autre port Traefik, la page d’administration reprend automatiquement le port du domaine local courant.
 
 Commandes utiles :
 
