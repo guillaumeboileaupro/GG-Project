@@ -64,14 +64,19 @@ local_env_file() {
 run_compose() {
   local env_file="$1"
   shift
-  local source_dir
+  local source_dir agent_uid agent_gid
   source_dir="$(resolve_source_dir)"
+  agent_uid="${CV_AGENT_UID:-$(id -u)}"
+  agent_gid="${CV_AGENT_GID:-$(id -g)}"
   require_checkout "${source_dir}"
   require_file "${env_file}"
   require_file "${BASE_COMPOSE}"
   require_file "${CV_COMPOSE}"
 
-  CV_AGENT_SOURCE_DIR="${source_dir}" docker compose --env-file "${env_file}" "$@"
+  CV_AGENT_SOURCE_DIR="${source_dir}" \
+  CV_AGENT_UID="${agent_uid}" \
+  CV_AGENT_GID="${agent_gid}" \
+    docker compose --env-file "${env_file}" "$@"
 }
 
 init_checkout() {
