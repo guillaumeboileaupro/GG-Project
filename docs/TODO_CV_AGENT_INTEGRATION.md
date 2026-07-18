@@ -51,6 +51,10 @@ personal-cloud-infra
 - [ ] Ne jamais modifier le profil public MongoDB pendant la génération.
 - [ ] Ne jamais inventer une expérience, compétence, date, entreprise, diplôme ou résultat.
 - [ ] Ne jamais commiter de clé d’API.
+- [ ] Ne jamais accepter une couverture inférieure à 95 % sur le code TypeScript ajouté ou modifié pour l’agent CV.
+- [ ] Mesurer séparément les lignes, fonctions, branches et instructions.
+- [ ] Faire échouer automatiquement la CI si une seule de ces quatre métriques descend sous 95 %.
+- [ ] Ne pas augmenter artificiellement la couverture en excluant du code métier, en ignorant des branches ou en ajoutant des commentaires de type `istanbul ignore`.
 
 ## Architecture à conserver
 
@@ -166,7 +170,7 @@ Dans `personal-cloud-api` :
 npm ci
 npm run build
 npm run lint
-npm test -- --runInBand
+npm run test:cov -- --runInBand
 ```
 
 ### Contrôles TypeScript
@@ -196,6 +200,44 @@ npm test -- --runInBand
 - [ ] Modification interdite d’une candidature appartenant à un autre utilisateur.
 - [ ] Suppression interdite d’une candidature appartenant à un autre utilisateur.
 - [ ] Validation des statuts autorisés.
+- [ ] Contrôleur couvert pour toutes les routes et les paramètres transmis au service.
+- [ ] Service couvert pour les succès, erreurs MongoDB, identifiants invalides et documents absents.
+
+### Couverture API obligatoire
+
+La couverture doit être calculée sur tout le code exécutable ajouté ou modifié pour cette fonctionnalité, notamment :
+
+```text
+src/cv-agent/cv-agent.controller.ts
+src/cv-agent/cv-agent.service.ts
+src/cv-agent/cv-agent-generator.service.ts
+```
+
+Les fichiers purement déclaratifs peuvent être exclus uniquement lorsqu’ils ne contiennent aucune logique exécutable :
+
+```text
+*.module.ts
+dto/**
+schemas/**
+```
+
+Seuils minimaux obligatoires :
+
+```text
+lines:      95 %
+functions:  95 %
+branches:   95 %
+statements: 95 %
+```
+
+À faire :
+
+- [ ] Ajouter des seuils `coverageThreshold` explicites dans la configuration Jest.
+- [ ] Utiliser un seuil ciblé sur `src/cv-agent/**/*.ts` ou sur chaque fichier métier concerné.
+- [ ] Faire échouer `npm run test:cov` sous 95 % pour une seule métrique.
+- [ ] Vérifier que le rapport affiche les quatre valeurs exactes.
+- [ ] Ajouter les tests manquants au lieu d’exclure des lignes difficiles à tester.
+- [ ] Ne pas compter les tests eux-mêmes dans la couverture.
 
 ## Validation du frontend
 
@@ -205,7 +247,7 @@ Dans `personal-cloud-front` :
 npm ci
 npm run build
 npm run lint
-npm run test -- --watch=false --browsers=ChromeHeadless
+npm run test -- --watch=false --browsers=ChromeHeadless --code-coverage
 ```
 
 ### Contrôles Angular
@@ -223,6 +265,36 @@ npm run test -- --watch=false --browsers=ChromeHeadless
 - [ ] Les erreurs API sont affichées clairement.
 - [ ] Le bouton de génération est désactivé pendant la requête.
 - [ ] L’interface reste utilisable sur mobile.
+- [ ] Le service Angular couvre chaque appel HTTP et chaque chemin d’erreur.
+- [ ] Le composant couvre les succès, erreurs, états de chargement, confirmations et validations du formulaire.
+
+### Couverture frontend obligatoire
+
+La couverture doit inclure au minimum :
+
+```text
+src/app/features/admin/admin-cv-agent-page.component.ts
+src/app/features/admin/cv-agent.service.ts
+```
+
+Seuils minimaux obligatoires :
+
+```text
+lines:      95 %
+functions:  95 %
+branches:   95 %
+statements: 95 %
+```
+
+À faire :
+
+- [ ] Activer `karma-coverage` pour l’exécution CI dédiée à l’agent CV.
+- [ ] Configurer les seuils à 95 % pour les quatre métriques.
+- [ ] Ajouter une commande npm dédiée, par exemple `test:cv-agent:coverage`.
+- [ ] Limiter cette commande aux tests et fichiers de la fonctionnalité sans masquer une dépendance réellement exécutée.
+- [ ] Faire échouer la commande dès qu’une métrique est à 94,99 % ou moins.
+- [ ] Tester les branches conditionnelles, et pas uniquement les chemins de succès.
+- [ ] Ne pas utiliser `/* istanbul ignore */`, `/* c8 ignore */` ou une exclusion équivalente pour atteindre artificiellement le seuil.
 
 ## Moteur local TypeScript
 
@@ -351,10 +423,14 @@ Le workflow `Monorepo CI` doit réussir pour :
 - [ ] tests shared ;
 - [ ] build API ;
 - [ ] lint API ;
-- [ ] tests API ;
+- [ ] tests API avec couverture ;
+- [ ] contrôle API à 95 % minimum pour lignes, fonctions, branches et instructions ;
 - [ ] build frontend ;
 - [ ] lint frontend ;
-- [ ] tests frontend.
+- [ ] tests frontend avec couverture ;
+- [ ] contrôle frontend à 95 % minimum pour lignes, fonctions, branches et instructions.
+
+La CI doit être rouge lorsqu’une seule métrique descend sous le seuil. Un simple succès des tests sans contrôle de couverture n’est pas suffisant.
 
 ## Critères d’acceptation
 
@@ -368,6 +444,10 @@ Le travail est terminé uniquement si :
 - [ ] le fournisseur externe est optionnel ;
 - [ ] aucune clé réelle n’est commitée ;
 - [ ] les tests API et frontend passent ;
+- [ ] la couverture API atteint au minimum 95 % sur les lignes, fonctions, branches et instructions du code de l’agent CV ;
+- [ ] la couverture frontend atteint au minimum 95 % sur les lignes, fonctions, branches et instructions du code de l’agent CV ;
+- [ ] les seuils sont réellement bloquants dans la CI ;
+- [ ] aucun mécanisme d’exclusion artificielle n’est utilisé ;
 - [ ] la CI complète est verte ;
 - [ ] la PR décrit uniquement l’architecture TypeScript finale.
 
@@ -380,7 +460,10 @@ Indiquer :
 3. la raison de chaque modification ;
 4. les commandes de test réellement exécutées ;
 5. les résultats `PASS`, `FAIL` ou `NON EXÉCUTÉ` ;
-6. l’état de la CI ;
-7. les points restant réellement à faire.
+6. les pourcentages exacts de couverture API pour les lignes, fonctions, branches et instructions ;
+7. les pourcentages exacts de couverture frontend pour les lignes, fonctions, branches et instructions ;
+8. l’état des seuils bloquants de la CI ;
+9. l’état général de la CI ;
+10. les points restant réellement à faire.
 
-Ne jamais annoncer un test comme réussi s’il n’a pas été exécuté.
+Ne jamais annoncer un test ou un niveau de couverture comme réussi s’il n’a pas été exécuté et mesuré.
