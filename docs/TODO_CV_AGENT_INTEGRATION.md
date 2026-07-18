@@ -1,318 +1,99 @@
-# TODO — Finaliser l’agent CV privé entièrement en TypeScript
+# TODO — Finaliser l’agent CV privé de GG-Project
 
-## Objectif
+## Objectif exact
 
-Finaliser l’intégration de l’agent CV directement dans GG-Project, exclusivement avec les technologies déjà utilisées par le projet :
+La fonctionnalité est terminée uniquement lorsque GG-Project permet de :
 
-- NestJS et TypeScript pour l’API ;
-- Angular et TypeScript pour le frontend ;
-- MongoDB pour la persistance ;
-- la stack Docker existante de GG-Project.
-
-Aucun code Python, service Streamlit, conteneur Python, dépôt monté ou sous-domaine séparé ne doit être introduit.
-
-## État de départ
-
-### Dépôt principal
-
-```text
-guillaumeboileaupro/GG-Project
-```
-
-### Branche
-
-```text
-agent/integrate-private-cv-agent-v2
-```
-
-### Sous-modules attendus
-
-```text
-personal-cloud-api
-7a61524dd76f07e82b4b5fb11fcff191b1cead52
-
-personal-cloud-front
-a214ce23aa7fca5f8bab0b4bd29d58e6d1db00b8
-
-personal-cloud-infra
-9c79d5bcc7590e5af867339df182b9e9212121ee
-```
+- [x] ouvrir une nouvelle page privée `/admin/cv-agent` ;
+- [x] utiliser le frontend Angular existant ;
+- [x] conserver le thème, les styles et le responsive de GG-Project ;
+- [x] proposer les textes en français et en anglais ;
+- [x] échanger avec un agent CV personnel ;
+- [x] conserver la conversation privée dans MongoDB ;
+- [x] utiliser la conversation pour les générations suivantes ;
+- [x] fournir une offre complète ;
+- [x] demander au modèle un CV LaTeX complet utilisant AltaCV ;
+- [x] demander au modèle une lettre de motivation ;
+- [x] compiler le CV et la lettre avec LaTeX dans l’API TypeScript ;
+- [x] proposer un bouton de téléchargement du CV PDF ;
+- [x] proposer un bouton de téléchargement de la lettre PDF ;
+- [x] préparer une proposition de mise à jour du CV public ;
+- [x] exiger une confirmation avant l’application de cette proposition ;
+- [x] conserver l’apparence actuelle des pages publiques `/cv` et `/public/cv` ;
+- [ ] obtenir une couverture minimale réelle de 95 % pour les lignes, fonctions, branches et instructions ;
+- [ ] rendre ces quatre seuils bloquants dans la CI ;
+- [ ] valider le flux complet avec une vraie configuration du fournisseur et de vrais PDF.
 
 ## Contraintes absolues
 
-- [ ] Ne jamais ajouter de fichier `.py`.
-- [ ] Ne jamais utiliser une image Docker Python.
-- [ ] Ne jamais ajouter Streamlit.
-- [ ] Ne jamais monter le dépôt `guillaumeboileaupro/CV` dans GG-Project.
-- [ ] Ne jamais ajouter de port `8501`.
-- [ ] Ne jamais ajouter de sous-domaine `cv-agent.<DOMAIN_BASE>`.
-- [ ] Ne jamais ajouter de script `scripts/cv-agent/manage.sh`.
-- [ ] Ne jamais publier automatiquement un CV ciblé sur `/cv` ou `/public/cv`.
-- [ ] Ne jamais modifier le profil public MongoDB pendant la génération.
-- [ ] Ne jamais inventer une expérience, compétence, date, entreprise, diplôme ou résultat.
-- [ ] Ne jamais commiter de clé d’API.
-- [ ] Ne jamais accepter une couverture inférieure à 95 % sur le code TypeScript ajouté ou modifié pour l’agent CV.
-- [ ] Mesurer séparément les lignes, fonctions, branches et instructions.
-- [ ] Faire échouer automatiquement la CI si une seule de ces quatre métriques descend sous 95 %.
-- [ ] Ne pas augmenter artificiellement la couverture en excluant du code métier, en ignorant des branches ou en ajoutant des commentaires de type `istanbul ignore`.
+- [x] Aucun fichier Python ajouté à GG-Project.
+- [x] Aucun service Streamlit.
+- [x] Aucun conteneur Python pour l’agent.
+- [x] Aucun service Docker d’agent séparé.
+- [x] Aucun port `8501`.
+- [x] Aucun sous-domaine `cv-agent`.
+- [x] Aucun montage du dépôt Python `guillaumeboileaupro/CV`.
+- [x] Aucun fallback silencieux vers un faux générateur de CV.
+- [x] Aucune publication automatique d’un CV ciblé sur le CV public.
+- [x] Aucune modification du HTML ou du CSS des pages publiques par l’agent.
+- [x] Aucune clé d’API commitée.
+- [x] Aucune utilisation de `any` ajoutée dans le module.
+- [x] Aucune commande LaTeX avec shell escape.
+- [x] Aucun `\input`, `\include` ou accès arbitraire au système de fichiers dans un document généré.
+- [ ] Aucun mécanisme artificiel de couverture tel que `istanbul ignore`, `c8 ignore` ou exclusion de code métier.
 
-## Architecture à conserver
-
-### API
-
-Le module `src/cv-agent/` doit contenir :
-
-```text
-cv-agent.module.ts
-cv-agent.controller.ts
-cv-agent.service.ts
-cv-agent-generator.service.ts
-dto/cv-application.dto.ts
-schemas/cv-application.schema.ts
-cv-agent-generator.service.spec.ts
-```
-
-Routes privées :
-
-```text
-GET    /cv-agent
-GET    /cv-agent/:id
-POST   /cv-agent/generate
-PATCH  /cv-agent/:id
-DELETE /cv-agent/:id
-```
-
-Toutes les routes doivent utiliser :
-
-```text
-JwtAuthGuard
-AdminOnlyGuard
-```
-
-Toutes les requêtes MongoDB doivent filtrer par `userId`.
+## Architecture actuelle
 
 ### Frontend
 
-La page intégrée reste :
+```text
+personal-cloud-front/src/app/features/admin/
+  admin-cv-agent-page.component.ts
+  admin-cv-agent-page.component.html
+  admin-cv-agent-page.component.css
+  admin-cv-agent-page.component.spec.ts
+  cv-agent.service.ts
+  cv-agent.i18n.ts
+```
+
+La route privée est :
 
 ```text
 /admin/cv-agent
 ```
 
-Elle doit être protégée par `AdminGuard` et utiliser directement l’API `/cv-agent`.
+### API
 
-Elle ne doit contenir :
+```text
+personal-cloud-api/src/cv-agent/
+  cv-agent.module.ts
+  cv-agent.controller.ts
+  cv-agent.service.ts
+  cv-agent-generator.service.ts
+  cv-agent-latex.service.ts
+  dto/cv-application.dto.ts
+  schemas/cv-application.schema.ts
+  schemas/cv-agent-session.schema.ts
+```
 
-- aucun lien vers Streamlit ;
-- aucune URL `cv-agent.localhost` ;
-- aucune ouverture dans un nouvel onglet vers un service externe ;
-- aucune mention d’un service optionnel à démarrer.
-
-### Persistance
-
-La collection privée est :
+### Collections MongoDB
 
 ```text
 cv_applications
+cv_agent_sessions
 ```
 
-Chaque document doit contenir au minimum :
-
-- `userId` ;
-- entreprise ;
-- poste ;
-- lien et texte de l’offre ;
-- langue ;
-- statut ;
-- moteur utilisé ;
-- modèle éventuel ;
-- analyse ;
-- CV ciblé ;
-- lettre ;
-- notes ;
-- dates de création et modification.
-
-## Vérifications Git
-
-Depuis la racine :
-
-```bash
-git status --short
-git branch --show-current
-git submodule status
-git diff main...HEAD --stat
-git diff main...HEAD
-```
-
-Vérifier que les anciens fichiers ont disparu :
-
-```bash
-find . -path '*/node_modules' -prune -o \
-  \( -name '*.py' -o -name '*streamlit*' -o -name 'cv-agent.Dockerfile' -o -name 'docker-compose.cv-agent*.yml' \) \
-  -print
-```
-
-Le résultat ne doit contenir aucun fichier ajouté par cette intégration.
-
-Rechercher les anciennes références :
-
-```bash
-git grep -nE 'streamlit|python:3|run_cv_agent\.py|cv-agent\.localhost|CV_AGENT_SOURCE_DIR|CV_AGENT_UID|CV_AGENT_GID|8501'
-```
-
-Aucune occurrence liée à l’intégration ne doit rester.
-
-## Validation de l’API
-
-Dans `personal-cloud-api` :
-
-```bash
-npm ci
-npm run build
-npm run lint
-npm run test:cov -- --runInBand
-```
-
-### Contrôles TypeScript
-
-- [ ] Aucun `any` ajouté dans le module.
-- [ ] Les données LLM sont traitées comme `unknown` puis validées.
-- [ ] Les identifiants MongoDB invalides renvoient une erreur contrôlée.
-- [ ] Les documents sont toujours limités au propriétaire.
-- [ ] Les DTO imposent des longueurs maximales.
-- [ ] Le texte d’offre exige au moins 50 caractères.
-- [ ] Le délai de l’appel externe est limité.
-- [ ] Une erreur du fournisseur déclenche le moteur local.
-- [ ] La clé n’est jamais incluse dans une réponse ou un log.
-
-### Tests supplémentaires à ajouter
-
-- [ ] Génération locale avec profil complet.
-- [ ] Génération locale avec profil vide.
-- [ ] Classement des expériences par pertinence.
-- [ ] Absence d’invention lorsque le profil ne contient aucune expérience.
-- [ ] Réponse LLM JSON valide.
-- [ ] Réponse LLM non JSON.
-- [ ] Réponse HTTP non 2xx.
-- [ ] Expiration du délai.
-- [ ] Liste limitée au `userId` courant.
-- [ ] Lecture interdite d’une candidature appartenant à un autre utilisateur.
-- [ ] Modification interdite d’une candidature appartenant à un autre utilisateur.
-- [ ] Suppression interdite d’une candidature appartenant à un autre utilisateur.
-- [ ] Validation des statuts autorisés.
-- [ ] Contrôleur couvert pour toutes les routes et les paramètres transmis au service.
-- [ ] Service couvert pour les succès, erreurs MongoDB, identifiants invalides et documents absents.
-
-### Couverture API obligatoire
-
-La couverture doit être calculée sur tout le code exécutable ajouté ou modifié pour cette fonctionnalité, notamment :
+### Infrastructure
 
 ```text
-src/cv-agent/cv-agent.controller.ts
-src/cv-agent/cv-agent.service.ts
-src/cv-agent/cv-agent-generator.service.ts
+personal-cloud-infra/docker-compose.api-cv-agent.yml
 ```
 
-Les fichiers purement déclaratifs peuvent être exclus uniquement lorsqu’ils ne contiennent aucune logique exécutable :
+Ce fichier complète uniquement l’environnement du service `api` existant.
 
-```text
-*.module.ts
-dto/**
-schemas/**
-```
+## Configuration du fournisseur
 
-Seuils minimaux obligatoires :
-
-```text
-lines:      95 %
-functions:  95 %
-branches:   95 %
-statements: 95 %
-```
-
-À faire :
-
-- [ ] Ajouter des seuils `coverageThreshold` explicites dans la configuration Jest.
-- [ ] Utiliser un seuil ciblé sur `src/cv-agent/**/*.ts` ou sur chaque fichier métier concerné.
-- [ ] Faire échouer `npm run test:cov` sous 95 % pour une seule métrique.
-- [ ] Vérifier que le rapport affiche les quatre valeurs exactes.
-- [ ] Ajouter les tests manquants au lieu d’exclure des lignes difficiles à tester.
-- [ ] Ne pas compter les tests eux-mêmes dans la couverture.
-
-## Validation du frontend
-
-Dans `personal-cloud-front` :
-
-```bash
-npm ci
-npm run build
-npm run lint
-npm run test -- --watch=false --browsers=ChromeHeadless --code-coverage
-```
-
-### Contrôles Angular
-
-- [ ] Le composant se charge.
-- [ ] La liste est chargée au démarrage.
-- [ ] Un formulaire incomplet n’est pas envoyé.
-- [ ] Une offre valide appelle `POST /cv-agent/generate`.
-- [ ] La candidature créée apparaît en tête de liste.
-- [ ] Le détail affiche l’analyse, le CV ciblé et la lettre.
-- [ ] La mise à jour du statut fonctionne.
-- [ ] Les notes privées sont enregistrées.
-- [ ] La suppression exige une confirmation.
-- [ ] L’export JSON contient uniquement la candidature sélectionnée.
-- [ ] Les erreurs API sont affichées clairement.
-- [ ] Le bouton de génération est désactivé pendant la requête.
-- [ ] L’interface reste utilisable sur mobile.
-- [ ] Le service Angular couvre chaque appel HTTP et chaque chemin d’erreur.
-- [ ] Le composant couvre les succès, erreurs, états de chargement, confirmations et validations du formulaire.
-
-### Couverture frontend obligatoire
-
-La couverture doit inclure au minimum :
-
-```text
-src/app/features/admin/admin-cv-agent-page.component.ts
-src/app/features/admin/cv-agent.service.ts
-```
-
-Seuils minimaux obligatoires :
-
-```text
-lines:      95 %
-functions:  95 %
-branches:   95 %
-statements: 95 %
-```
-
-À faire :
-
-- [ ] Activer `karma-coverage` pour l’exécution CI dédiée à l’agent CV.
-- [ ] Configurer les seuils à 95 % pour les quatre métriques.
-- [ ] Ajouter une commande npm dédiée, par exemple `test:cv-agent:coverage`.
-- [ ] Limiter cette commande aux tests et fichiers de la fonctionnalité sans masquer une dépendance réellement exécutée.
-- [ ] Faire échouer la commande dès qu’une métrique est à 94,99 % ou moins.
-- [ ] Tester les branches conditionnelles, et pas uniquement les chemins de succès.
-- [ ] Ne pas utiliser `/* istanbul ignore */`, `/* c8 ignore */` ou une exclusion équivalente pour atteindre artificiellement le seuil.
-
-## Moteur local TypeScript
-
-Vérifier que le moteur local :
-
-- extrait des mots-clés sans conserver les mots vides ;
-- compare les mots-clés au contenu réel du profil ;
-- classe les expériences sans en créer ;
-- sélectionne les compétences existantes ;
-- signale les mots-clés absents comme écarts ;
-- produit des recommandations de prudence factuelle ;
-- conserve le CV public intact.
-
-Le moteur local doit fonctionner sans aucune clé externe.
-
-## Fournisseur externe optionnel
-
-Variables autorisées :
+Les variables suivantes doivent être placées dans le fichier d’environnement privé utilisé par GG-Project :
 
 ```env
 CV_AGENT_API_URL=
@@ -320,150 +101,287 @@ CV_AGENT_API_KEY=
 CV_AGENT_MODEL=
 ```
 
-Règles :
+À vérifier :
 
-- [ ] Les trois variables sont nécessaires pour activer le fournisseur.
-- [ ] Aucune valeur par défaut de modèle susceptible de devenir obsolète n’est codée.
-- [ ] L’URL doit être l’endpoint complet compatible avec les messages de chat.
-- [ ] La réponse doit être du JSON strict.
-- [ ] Les données retournées doivent être normalisées avant stockage.
-- [ ] Une réponse invalide ne doit pas être stockée telle quelle.
-- [ ] En cas d’échec, le moteur local doit prendre le relais.
+- [ ] les trois variables sont présentes en local ;
+- [ ] les trois variables sont présentes en production ;
+- [ ] la clé n’apparaît dans aucun log ;
+- [ ] la clé n’apparaît dans aucune réponse HTTP ;
+- [ ] l’URL correspond à un endpoint de chat compatible avec le format utilisé ;
+- [ ] le modèle choisi peut retourner un JSON strict et un document LaTeX suffisamment long ;
+- [ ] une configuration absente produit un message lisible dans l’interface ;
+- [ ] une erreur réseau ou une réponse invalide ne crée pas une candidature partielle.
 
-## Séparation avec le CV public
+## Conversation et mémoire
 
-Avant la génération :
-
-```bash
-curl -s http://localhost:8088/api/cv/profile-json > /tmp/cv-public-before.json
-curl -s http://localhost:8088/api/cv/latest > /tmp/cv-latest-before.json
-```
-
-Générer une candidature puis exécuter :
-
-```bash
-curl -s http://localhost:8088/api/cv/profile-json > /tmp/cv-public-after.json
-curl -s http://localhost:8088/api/cv/latest > /tmp/cv-latest-after.json
-
-diff -u /tmp/cv-public-before.json /tmp/cv-public-after.json
-diff -u /tmp/cv-latest-before.json /tmp/cv-latest-after.json
-```
-
-Les deux comparaisons doivent être vides.
-
-## Sécurité
-
-- [ ] Un utilisateur non connecté reçoit `401`.
-- [ ] Un utilisateur non administrateur reçoit `403`.
-- [ ] La page Angular n’est pas visible sans `AdminGuard`.
-- [ ] Aucun endpoint public n’expose les candidatures.
-- [ ] Le texte complet de l’offre n’apparaît pas dans les logs.
-- [ ] La clé du fournisseur ne quitte jamais l’API.
-- [ ] Les erreurs externes ne renvoient pas d’en-têtes sensibles.
-- [ ] Les limites globales de taille de requête restent actives.
-
-## Persistance
-
-Créer une candidature, redémarrer l’API, puis vérifier :
-
-- [ ] la candidature existe toujours ;
-- [ ] le statut est conservé ;
-- [ ] les notes sont conservées ;
-- [ ] le CV ciblé et la lettre sont conservés ;
-- [ ] aucune donnée n’est écrite dans le dépôt Git ;
-- [ ] aucun fichier local Python ou SQLite n’est créé.
-
-## Export
-
-L’export JSON actuel doit rester strictement privé côté navigateur.
-
-Pour un futur export PDF :
-
-- utiliser une bibliothèque Node/TypeScript maintenue ou la génération HTML/PDF déjà disponible dans le projet ;
-- ne pas lancer de script Python ;
-- ne pas dépendre du dépôt historique `CV` ;
-- ne pas publier automatiquement le PDF ;
-- ajouter des tests de contenu et de nom de fichier.
-
-## Infrastructure
-
-Aucun nouveau service n’est requis.
-
-Vérifier que `personal-cloud-infra` ne contient pas :
+Routes :
 
 ```text
-cv-agent.Dockerfile
-docker-compose.cv-agent.yml
-docker-compose.cv-agent.prod.yml
+GET    /cv-agent/session
+POST   /cv-agent/chat
+DELETE /cv-agent/session
 ```
 
-Vérifier aussi l’absence de :
+Tests restant à ajouter :
+
+- [ ] création automatique d’une session pour un utilisateur ;
+- [ ] récupération de la session du propriétaire ;
+- [ ] impossibilité d’accéder à la session d’un autre utilisateur ;
+- [ ] ajout du message utilisateur ;
+- [ ] ajout de la réponse du modèle ;
+- [ ] conservation de l’ordre des messages ;
+- [ ] limitation de l’historique à 100 messages ;
+- [ ] suppression de la conversation ;
+- [ ] suppression simultanée d’une proposition publique en attente ;
+- [ ] refus d’un message vide ;
+- [ ] refus d’un message dépassant la limite du DTO ;
+- [ ] gestion d’une réponse vide du fournisseur.
+
+## Génération du CV et de la lettre
+
+Route :
 
 ```text
-traefik.http.routers.cv-agent
-STREAMLIT_SERVER_PORT
-CV_AGENT_SOURCE_DIR
-CV_AGENT_MIDDLEWARE
+POST /cv-agent/generate
 ```
 
-## CI
+Le modèle doit recevoir :
 
-Le workflow `Monorepo CI` doit réussir pour :
+- le profil général complet ;
+- la conversation privée ;
+- l’entreprise ;
+- le poste ;
+- le lien éventuel ;
+- le texte complet de l’offre ;
+- la langue demandée.
 
-- [ ] shared ;
-- [ ] api ;
-- [ ] front.
+Le modèle doit retourner :
 
-Étapes obligatoires :
+```text
+analysis
+targetedCv
+coverLetter
+cvTex
+letterTex
+templateName
+```
 
-- [ ] checkout des sous-modules ;
-- [ ] audit des types ;
-- [ ] build shared ;
-- [ ] lint shared ;
-- [ ] tests shared ;
-- [ ] build API ;
-- [ ] lint API ;
-- [ ] tests API avec couverture ;
-- [ ] contrôle API à 95 % minimum pour lignes, fonctions, branches et instructions ;
-- [ ] build frontend ;
-- [ ] lint frontend ;
-- [ ] tests frontend avec couverture ;
-- [ ] contrôle frontend à 95 % minimum pour lignes, fonctions, branches et instructions.
+Contrôles restant à tester :
 
-La CI doit être rouge lorsqu’une seule métrique descend sous le seuil. Un simple succès des tests sans contrôle de couverture n’est pas suffisant.
+- [ ] le CV utilise `\documentclass{altacv}` ;
+- [ ] le CV contient `\begin{document}` et `\end{document}` ;
+- [ ] la lettre est un document LaTeX complet ;
+- [ ] le template enregistré est `AltaCV` ;
+- [ ] la conversation est transmise à la génération ;
+- [ ] le profil général complet est transmis ;
+- [ ] une expérience absente du profil ou du chat n’est pas inventée ;
+- [ ] une exigence de l’offre n’est pas transformée en compétence ;
+- [ ] une réponse entourée de balises JSON est normalisée ;
+- [ ] une réponse non JSON est refusée ;
+- [ ] un CV sans AltaCV est refusé ;
+- [ ] une lettre vide est refusée ;
+- [ ] une erreur fournisseur est renvoyée clairement ;
+- [ ] aucun document partiel n’est enregistré après un échec.
 
-## Critères d’acceptation
+## Compilation LaTeX
 
-Le travail est terminé uniquement si :
+Routes :
 
-- [ ] aucune trace de l’intégration Python ne reste dans le diff ;
-- [ ] l’agent fonctionne dans NestJS et Angular ;
-- [ ] les candidatures sont privées et persistantes ;
-- [ ] le CV public ne change jamais automatiquement ;
-- [ ] le moteur local fonctionne sans clé ;
-- [ ] le fournisseur externe est optionnel ;
-- [ ] aucune clé réelle n’est commitée ;
-- [ ] les tests API et frontend passent ;
-- [ ] la couverture API atteint au minimum 95 % sur les lignes, fonctions, branches et instructions du code de l’agent CV ;
-- [ ] la couverture frontend atteint au minimum 95 % sur les lignes, fonctions, branches et instructions du code de l’agent CV ;
-- [ ] les seuils sont réellement bloquants dans la CI ;
-- [ ] aucun mécanisme d’exclusion artificielle n’est utilisé ;
-- [ ] la CI complète est verte ;
-- [ ] la PR décrit uniquement l’architecture TypeScript finale.
+```text
+GET /cv-agent/:id/download/cv
+GET /cv-agent/:id/download/letter
+```
 
-## Compte rendu final attendu
+Tests restant à ajouter :
 
-Indiquer :
+- [ ] compilation d’un CV AltaCV minimal valide ;
+- [ ] compilation d’une lettre minimale valide ;
+- [ ] réponse HTTP `application/pdf` ;
+- [ ] en-tête de téléchargement avec un nom de fichier sûr ;
+- [ ] refus d’un document vide ;
+- [ ] refus d’un document trop volumineux ;
+- [ ] refus d’un CV sans AltaCV ;
+- [ ] refus de `\write18` ;
+- [ ] refus de `\input` et `\include` ;
+- [ ] refus de `\openin`, `\openout`, `\read` et `\write` ;
+- [ ] refus d’une commande nécessitant shell escape ;
+- [ ] délai maximal de compilation ;
+- [ ] taille maximale du PDF ;
+- [ ] suppression du répertoire temporaire après succès ;
+- [ ] suppression du répertoire temporaire après échec ;
+- [ ] téléchargement interdit pour une candidature appartenant à un autre utilisateur.
 
-1. les fichiers supprimés ;
-2. les fichiers TypeScript ajoutés ou modifiés ;
-3. la raison de chaque modification ;
-4. les commandes de test réellement exécutées ;
-5. les résultats `PASS`, `FAIL` ou `NON EXÉCUTÉ` ;
-6. les pourcentages exacts de couverture API pour les lignes, fonctions, branches et instructions ;
-7. les pourcentages exacts de couverture frontend pour les lignes, fonctions, branches et instructions ;
-8. l’état des seuils bloquants de la CI ;
-9. l’état général de la CI ;
-10. les points restant réellement à faire.
+## Mise à jour du CV public
 
-Ne jamais annoncer un test ou un niveau de couverture comme réussi s’il n’a pas été exécuté et mesuré.
+Routes :
+
+```text
+POST /cv-agent/public-profile/propose
+POST /cv-agent/public-profile/apply
+```
+
+Flux obligatoire :
+
+1. préparer une proposition ;
+2. afficher un résumé des changements ;
+3. attendre une confirmation explicite ;
+4. appliquer le profil complet avec le service CV existant ;
+5. vider la proposition en attente.
+
+Tests restant à ajouter :
+
+- [ ] proposition à partir de la conversation seule ;
+- [ ] proposition à partir d’une instruction complémentaire ;
+- [ ] refus sans conversation ni instruction ;
+- [ ] profil proposé complet et conforme à la structure existante ;
+- [ ] résumé des changements non vide ;
+- [ ] aucune application sans proposition ;
+- [ ] appel du service CV existant lors de l’application ;
+- [ ] suppression de la proposition après application ;
+- [ ] conservation de l’apparence des pages publiques ;
+- [ ] comparaison des données avant et après ;
+- [ ] absence de modification publique lors de la génération d’une candidature ciblée.
+
+## Frontend et style
+
+La page doit continuer à utiliser :
+
+```text
+var(--surface)
+var(--surface-2)
+var(--border)
+var(--text)
+var(--muted)
+var(--accent)
+var(--ok)
+var(--danger)
+```
+
+À vérifier :
+
+- [x] aucune palette parallèle ;
+- [x] aucune police spécifique ;
+- [x] mêmes cartes que l’administration ;
+- [x] mêmes boutons que les autres formulaires ;
+- [x] responsive mobile ;
+- [x] thème clair et sombre hérité du projet ;
+- [x] textes français et anglais ;
+- [x] aucun texte principal de l’agent limité au français ;
+- [x] deux boutons séparés pour le CV et la lettre ;
+- [x] confirmation avant suppression ;
+- [x] confirmation avant mise à jour publique ;
+- [ ] tests des états de chargement ;
+- [ ] tests des erreurs de chat ;
+- [ ] tests des erreurs de génération ;
+- [ ] tests des téléchargements ;
+- [ ] tests de la proposition publique ;
+- [ ] tests de l’application publique ;
+- [ ] tests du changement de langue ;
+- [ ] tests de la confirmation et de l’annulation.
+
+## Couverture minimale obligatoire
+
+Le seuil minimal est de 95 % pour chacune des métriques suivantes :
+
+```text
+lines:      95 %
+functions:  95 %
+branches:   95 %
+statements: 95 %
+```
+
+Le seuil concerne tout le code exécutable ajouté ou modifié pour l’agent CV, notamment :
+
+### API
+
+```text
+src/cv-agent/cv-agent.controller.ts
+src/cv-agent/cv-agent.service.ts
+src/cv-agent/cv-agent-generator.service.ts
+src/cv-agent/cv-agent-latex.service.ts
+```
+
+### Frontend
+
+```text
+src/app/features/admin/admin-cv-agent-page.component.ts
+src/app/features/admin/cv-agent.service.ts
+src/app/features/admin/cv-agent.i18n.ts
+```
+
+À faire impérativement :
+
+- [ ] ajouter les seuils Jest explicites pour le module API ;
+- [ ] ajouter les seuils Karma explicites pour le frontend ;
+- [ ] lancer la couverture API dans la CI ;
+- [ ] lancer la couverture frontend dans la CI ;
+- [ ] faire échouer la CI dès qu’une seule métrique vaut moins de 95 % ;
+- [ ] écrire les tests manquants au lieu d’exclure le code ;
+- [ ] publier les pourcentages exacts dans le compte rendu final.
+
+La CI verte actuelle sans mesure bloquante de couverture ne valide pas encore cette exigence.
+
+## Commandes de validation
+
+```bash
+cd personal-cloud-api
+npm ci
+npm run build
+npm run lint
+npm run test:cov -- --runInBand
+
+cd ../personal-cloud-front
+npm ci
+npm run build
+npm run lint
+npm run test -- --watch=false --browsers=ChromeHeadless --code-coverage
+```
+
+Vérification Docker :
+
+```bash
+docker compose \
+  --env-file personal-cloud-infra/.env \
+  -f personal-cloud-infra/docker-compose.local.yml \
+  -f personal-cloud-infra/docker-compose.api-cv-agent.yml \
+  config
+```
+
+## Validation manuelle obligatoire
+
+- [ ] démarrer la stack locale avec le fournisseur configuré ;
+- [ ] envoyer une information à l’agent ;
+- [ ] vérifier qu’elle reste après actualisation de la page ;
+- [ ] coller une vraie offre ;
+- [ ] générer la candidature ;
+- [ ] télécharger le CV ;
+- [ ] ouvrir le PDF ;
+- [ ] vérifier le template AltaCV ;
+- [ ] vérifier que le CV tient sur deux pages au maximum ;
+- [ ] télécharger et ouvrir la lettre ;
+- [ ] vérifier l’absence de faits inventés ;
+- [ ] vérifier que le CV public n’a pas changé ;
+- [ ] préparer une proposition de mise à jour publique ;
+- [ ] vérifier le résumé ;
+- [ ] annuler une première fois et vérifier l’absence de modification ;
+- [ ] confirmer ensuite l’application ;
+- [ ] vérifier les nouvelles informations publiques ;
+- [ ] vérifier que l’apparence publique est strictement identique.
+
+## État actuel honnête
+
+- [x] build API réussi dans la CI ;
+- [x] lint API réussi dans la CI ;
+- [x] tests API actuels réussis dans la CI ;
+- [x] build frontend réussi dans la CI ;
+- [x] lint frontend réussi dans la CI ;
+- [x] tests frontend actuels réussis dans la CI ;
+- [ ] couverture exacte à 95 % mesurée ;
+- [ ] seuils de couverture bloquants ;
+- [ ] compilation réelle d’un CV avec une vraie réponse fournisseur ;
+- [ ] validation manuelle du PDF AltaCV ;
+- [ ] validation manuelle de la lettre ;
+- [ ] validation manuelle de la mise à jour publique ;
+- [ ] PR prête à être fusionnée.
+
+Ne jamais annoncer un niveau de couverture, une compilation PDF réelle ou une validation manuelle comme réussi sans l’avoir réellement exécuté et observé.
