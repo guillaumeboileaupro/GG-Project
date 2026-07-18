@@ -59,11 +59,11 @@ jobs:
           set -o pipefail
           npm run build 2>&1 | tee api-build.log
 
-      - name: Test CV agent API module
+      - name: Test CV agent API with targeted coverage gate
         working-directory: personal-cloud-api
         run: |
           set -o pipefail
-          npm test -- --runInBand src/cv-agent 2>&1 | tee api-test.log
+          npm run test:cv-agent:coverage 2>&1 | tee api-test.log
 
       - name: Upload diagnostics
         if: always()
