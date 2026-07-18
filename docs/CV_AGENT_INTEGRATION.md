@@ -4,72 +4,111 @@
 
 GG-Project fournit une page privée permettant à Guillaume de :
 
-1. échanger avec l’agent du dépôt `CV` ;
-2. analyser une offre avec sa mémoire privée ;
-3. répondre uniquement aux questions utiles au match ;
-4. faire recalculer le match après ses réponses ;
-5. valider explicitement la génération ;
-6. télécharger séparément le CV et la lettre au format PDF ;
-7. demander une révision factuelle des documents ;
+1. dialoguer avec son agent CV personnel ;
+2. analyser une offre avec l’ensemble de son profil privé ;
+3. répondre uniquement aux questions utiles au positionnement ;
+4. recalculer l’analyse après ses réponses ;
+5. confirmer explicitement la génération ;
+6. télécharger séparément le CV AltaCV et la lettre au format PDF ;
+7. demander une révision contrôlée ;
 8. préparer puis confirmer une mise à jour du CV public général.
 
 Les pages publiques `/cv` et `/public/cv` conservent leur structure, leur CSS et leur apparence existants.
 
-## Deux dépôts, deux responsabilités
+## Architecture TypeScript uniquement
 
-### `GG-Project`
+L’agent est entièrement intégré dans la stack existante de GG-Project :
 
-GG-Project conserve uniquement les responsabilités propres à l’application web :
+- Angular et TypeScript pour l’interface privée ;
+- NestJS et TypeScript pour l’orchestration et les appels LLM ;
+- MongoDB pour la conversation, les réponses et le suivi des candidatures ;
+- renderer AltaCV déterministe en TypeScript ;
+- `latexmk` dans l’image Node pour produire les PDF.
 
-- interface Angular privée ;
-- thème, responsive et i18n existants ;
-- authentification JWT et contrôle administrateur ;
-- suivi des candidatures, statuts et notes privées dans MongoDB ;
-- confirmation avant mise à jour du CV public ;
-- proxy authentifié pour les téléchargements.
+Il n’existe aucun sous-module d’exécution `CV`, aucun service FastAPI, aucun runtime Python, aucun conteneur supplémentaire et aucun port dédié à l’agent.
 
-### `CV`
+Le dépôt `guillaumeboileaupro/CV` a uniquement servi de référence pour porter :
 
-Le sous-module `cv-agent`, issu du dépôt `guillaumeboileaupro/CV`, reste l’unique moteur de candidature :
-
-- mémoire privée SQLite `data/profile.db` ;
-- registre multi-provider `job_agent/llm_provider.py` ;
-- analyse du match ;
-- questions déterministes et questions LLM utiles ;
-- mémorisation des réponses factuelles ;
-- contrôle factuel du brouillon ;
-- renderer Python du template `templates/cv/altacv.tex` ;
-- compilation LaTeX et production des PDF.
-
-GG-Project ne recopie pas ce moteur en TypeScript.
+- le registre multi-provider ;
+- les règles anti-invention ;
+- le parcours analyse, questions, validation et génération ;
+- le style et l’ordre des sections du template AltaCV.
 
 ## Règle essentielle de génération
 
 Le LLM ne produit jamais le fichier LaTeX final.
 
-Le flux correct est :
+Le flux est :
 
-1. le LLM retourne un objet structuré `ApplicationDraft` ;
-2. le contrôle factuel du dépôt `CV` vérifie le brouillon ;
-3. le renderer Python injecte les champs autorisés dans le template AltaCV verrouillé ;
-4. le pipeline existant compile le CV et la lettre ;
-5. GG-Project télécharge les PDF générés.
+1. NestJS transmet au provider un profil factuel, la conversation, l’offre et les réponses explicites ;
+2. le provider retourne un objet JSON structuré ;
+3. un second appel contrôle les affirmations et retourne un brouillon corrigé complet ;
+4. le backend valide les `sourceId`, les nombres de sections et les contenus interdits ;
+5. le renderer TypeScript échappe toutes les valeurs et les injecte dans un template AltaCV verrouillé ;
+6. `latexmk` compile le document sans `shell-escape` dans un répertoire temporaire ;
+7. le PDF est renvoyé par la route authentifiée.
 
-NestJS ne contient plus de générateur LLM direct ni de compilateur LaTeX.
+Le modèle ne peut donc ni écrire une commande LaTeX, ni modifier la structure du template, ni lire un fichier du serveur.
 
-## Flux utilisateur
+## Registre des providers
 
-### 1. Choix du modèle
+Le registre TypeScript reprend les options documentées dans le dépôt `CV` :
 
-La page privée charge le registre réel du dépôt `CV` :
+- Gemini ;
+- Groq ;
+- OpenRouter ;
+- Cerebras ;
+- Mistral ;
+- GitHub Models ;
+- OpenAI.
+
+La sélection utilise :
+
+```text
+CV_AGENT_PROVIDER
+CV_AGENT_MODEL
+```
+
+Chaque provider utilise uniquement sa variable propre :
+
+```text
+GEMINI_API_KEY
+GROQ_API_KEY
+OPENROUTER_API_KEY
+CEREBRAS_API_KEY
+MISTRAL_API_KEY
+GITHUB_MODELS_TOKEN
+OPENAI_API_KEY
+```
+
+Il n’existe pas de connexion générique fondée sur `CV_AGENT_API_URL` ou `CV_AGENT_API_KEY`.
+
+Les clés sont transmises au conteneur Node `api` par l’override `personal-cloud-infra/docker-compose.api-cv-agent.yml`. Elles ne sont jamais envoyées au frontend.
+
+Aucun faux générateur local n’est utilisé lorsqu’un provider est absent ou en erreur.
+
+## Mémoire privée
+
+MongoDB conserve :
+
+- `cv_agent_sessions` : conversation et proposition publique en attente ;
+- `cv_applications` : offre, analyse, réponses, brouillon structuré, sources LaTeX, statut et notes.
+
+Une erreur du provider ne sauvegarde pas le message utilisateur comme s’il avait été traité.
+
+Les réponses aux questions sont fusionnées par identifiant ou par texte de question, puis l’analyse est recalculée. Une nouvelle réponse invalide les anciens documents générés.
+
+## Flux utilisateur et routes
+
+### Modèles
 
 ```text
 GET /cv-agent/models
 ```
 
-L’interface indique les modèles disponibles et si leur clé est configurée.
+La page indique les modèles disponibles et si leur clé est configurée.
 
-### 2. Conversation
+### Conversation
 
 ```text
 GET    /cv-agent/session
@@ -77,160 +116,108 @@ POST   /cv-agent/chat
 DELETE /cv-agent/session
 ```
 
-La conversation est conservée dans la mémoire SQLite du dépôt `CV`. Une erreur du fournisseur ne doit pas enregistrer le message utilisateur comme s’il avait été traité.
-
-### 3. Analyse de l’offre
+### Analyse de l’offre
 
 ```text
 POST /cv-agent/analyze
 ```
 
-Cette étape :
+Cette étape retourne le match, les forces, les écarts, les recommandations et les questions utiles. Aucun document n’est produit.
 
-- parse l’offre ;
-- compare l’offre au profil et aux faits mémorisés ;
-- calcule le match ;
-- retourne les forces, écarts, bloqueurs et questions utiles ;
-- crée une candidature locale en état `draft`.
-
-Aucun CV ni lettre n’est produit à cette étape.
-
-### 4. Réponses et recalcul
+### Réponses et recalcul
 
 ```text
 POST /cv-agent/:id/answers
 ```
 
-Les réponses explicites de Guillaume sont mémorisées par le dépôt `CV`, puis le match est recalculé. Une exigence de l’offre n’est jamais transformée automatiquement en compétence.
+Les réponses factuelles sont mémorisées et l’analyse est recalculée avec l’ensemble du profil.
 
-### 5. Validation et génération
+### Validation et génération
 
 ```text
 POST /cv-agent/:id/generate
 ```
 
-La page demande une confirmation humaine. L’API interne du dépôt `CV` exige également `confirmed=true` avant toute génération.
+La confirmation est demandée dans l’interface avant cet appel. Le backend génère le brouillon structuré, effectue le contrôle factuel et prépare les sources LaTeX déterministes.
 
-### 6. Révision
+### Révision
 
 ```text
 POST /cv-agent/:id/revise
 ```
 
-Une instruction de révision passe par le même contrôle factuel, puis les documents sont rendus et recompilés par le dépôt `CV`.
+La révision reçoit le brouillon précédent, applique l’instruction, effectue un nouveau contrôle factuel et remplace les documents préparés.
 
-### 7. Téléchargements
+### Téléchargements
 
 ```text
 GET /cv-agent/:id/download/cv
 GET /cv-agent/:id/download/letter
 ```
 
-Deux boutons distincts sont affichés :
+La compilation est effectuée au téléchargement à partir des sources produites exclusivement par le renderer TypeScript.
 
-```text
-Télécharger le CV
-Télécharger la lettre
-```
+## Sécurité LaTeX
+
+La compilation :
+
+- utilise `execFile` et non un shell ;
+- appelle `latexmk` avec `-no-shell-escape` ;
+- limite la durée, la taille de la source, la sortie et le buffer ;
+- utilise un répertoire temporaire isolé ;
+- force des politiques restrictives `openin_any` et `openout_any` ;
+- supprime toujours le répertoire temporaire ;
+- refuse notamment `write18`, `input`, `include`, `openin`, `openout`, `read`, `write`, `directlua` et `special`.
+
+## Template AltaCV
+
+Le renderer TypeScript conserve les caractéristiques de la référence :
+
+- `altacv` en A4, 8 pt ;
+- palette et typographies du template existant ;
+- deux colonnes avec un ratio de `0.64` ;
+- ordre verrouillé des sections ;
+- expériences reliées aux sources du profil ;
+- sections Profile, Target Role Fit, Languages, Education, Professional Training, Projects et Compétences clés ;
+- libellé employeur `CNES` pour l’expérience concernée ;
+- aucune photo ni dépendance vers un fichier externe.
 
 ## Mise à jour du CV public
-
-La mise à jour publique reste séparée d’une candidature ciblée :
 
 ```text
 POST /cv-agent/public-profile/propose
 POST /cv-agent/public-profile/apply
 ```
 
-Le flux est :
+Le flux reste séparé des candidatures ciblées :
 
-1. l’agent prépare un profil complet proposé ;
-2. l’interface affiche un résumé des modifications ;
+1. l’agent prépare une proposition structurée ;
+2. l’interface affiche son résumé ;
 3. Guillaume confirme explicitement ;
-4. le service CV existant de GG-Project enregistre les nouvelles données.
+4. le service CV existant enregistre le profil.
 
-La génération d’une candidature ne modifie jamais automatiquement le CV public.
-
-## Connexion privée entre les services
-
-Le backend NestJS communique avec le service du dépôt `CV` par le réseau Docker interne :
-
-```env
-CV_AGENT_SERVICE_URL=http://cv-agent:8090
-CV_AGENT_INTERNAL_TOKEN=<valeur aléatoire longue>
-```
-
-L’API interne exige l’en-tête :
-
-```text
-x-cv-agent-token
-```
-
-Le service `cv-agent` :
-
-- n’expose aucun port sur l’hôte ;
-- est accessible uniquement par le réseau Docker de l’API ;
-- est lancé sous un utilisateur non privilégié ;
-- ne reçoit aucune requête directe du frontend.
-
-## Configuration des providers
-
-La configuration suit exactement le registre du dépôt `CV` :
-
-```env
-CV_AGENT_PROVIDER=gemini
-CV_AGENT_MODEL=gemini-3.5-flash
-GEMINI_API_KEY=
-```
-
-Providers également disponibles :
-
-```env
-GROQ_API_KEY=
-OPENROUTER_API_KEY=
-CEREBRAS_API_KEY=
-MISTRAL_API_KEY=
-GITHUB_MODELS_TOKEN=
-OPENAI_API_KEY=
-```
-
-Il n’existe plus de variables génériques `CV_AGENT_API_URL` ou `CV_AGENT_API_KEY` dans GG-Project.
-
-Les clés provider sont transmises uniquement au conteneur du dépôt `CV`, jamais au frontend ni au backend NestJS.
-
-## Docker et caractère optionnel
-
-Le service est derrière le profil :
-
-```text
-cv-agent
-```
-
-Il n’est pas lancé par défaut avec le cœur de GG-Project.
-
-En local, il rejoint le réseau `local`. En production, il rejoint le réseau `internal`.
+Une candidature ciblée ne modifie jamais automatiquement le CV public.
 
 ## Validations automatisées
 
-Les workflows dédiés vérifient :
+Les validations comprennent :
 
-- tests Python et compilation des sources du dépôt `CV` ;
-- build et tests ciblés du module NestJS ;
-- tests Angular et seuil de couverture du frontend ;
-- syntaxe des scripts de démarrage ;
-- fusion Compose locale et production.
+- compilation NestJS ;
+- tests Jest du registre provider, du générateur, du contrôle factuel, du renderer, de LaTeX, du contrôleur et de l’orchestration ;
+- seuil ciblé de 95 % pour lignes, fonctions, branches et instructions ;
+- build, lint et tests du frontend Angular ;
+- seuil ciblé de 95 % pour le frontend de l’agent ;
+- tests généraux du monorepo.
 
 ## Validation manuelle restante
 
 Avant fusion, il reste à effectuer avec une vraie clé provider non commitée :
 
-1. démarrer le profil `cv-agent` ;
-2. analyser une vraie offre ;
-3. répondre à une question utile ;
-4. confirmer la génération ;
-5. ouvrir le CV PDF AltaCV ;
-6. ouvrir la lettre PDF ;
-7. demander une révision ;
-8. vérifier le nouveau PDF ;
-9. proposer puis appliquer une mise à jour publique ;
-10. vérifier que l’apparence des pages publiques est strictement inchangée.
+1. analyser une vraie offre ;
+2. répondre à une question utile ;
+3. confirmer la génération ;
+4. télécharger et ouvrir le CV AltaCV ;
+5. télécharger et ouvrir la lettre ;
+6. demander une révision et ouvrir le nouveau PDF ;
+7. proposer puis appliquer une mise à jour publique ;
+8. vérifier que l’apparence des pages publiques est strictement inchangée.
