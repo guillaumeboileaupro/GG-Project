@@ -1,0 +1,58 @@
+name: CV Agent Infra CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cv-agent-infra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require private submodule token
+        run: |
+          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
+            echo "::error::Missing SUBMODULES_PAT"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout infrastructure and CV agent
+        env:
+          SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
+        run: |
+          set -euo pipefail
+          TOKEN="$(printf '%s' "${SUBMODULES_PAT}" | tr -d '\r\n[:space:]')"
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          git submodule sync -- personal-cloud-infra cv-agent
+          git submodule update --init --force --depth=1 personal-cloud-infra cv-agent
+
+      - name: Validate startup scripts
+        run: bash -n scripts/docker/local_up.sh scripts/docker/prod_up.sh
+
+      - name: Validate local CV agent compose graph
+        run: |
+          docker compose \
+            -f personal-cloud-infra/docker-compose.local.yml \
+            -f personal-cloud-infra/docker-compose.cv-agent.yml \
+            config --no-interpolate >/tmp/cv-agent-local-compose.yml
+          grep -q '^  cv-agent:' /tmp/cv-agent-local-compose.yml
+          grep -q 'local' /tmp/cv-agent-local-compose.yml
+
+      - name: Validate production CV agent compose graph
+        run: |
+          docker compose \
+            -f personal-cloud-infra/docker-compose.yml \
+            -f personal-cloud-infra/docker-compose.prod.yml \
+            -f personal-cloud-infra/docker-compose.cv-agent.prod.yml \
+            config --no-interpolate >/tmp/cv-agent-prod-compose.yml
+          grep -q '^  cv-agent:' /tmp/cv-agent-prod-compose.yml
+          grep -q 'internal' /tmp/cv-agent-prod-compose.yml
