@@ -10,3 +10,6 @@
 [submodule "personal-cloud-shared"]
 	path = personal-cloud-shared
 	url = https://github.com/guillaumeboileaupro/personal-cloud-shared.git
+[submodule "cv-agent"]
+	path = cv-agent
+	url = https://github.com/guillaumeboileaupro/CV.git
