@@ -2,139 +2,126 @@
 
 ## Architecture
 
-- [x] utiliser GG-Project pour l’interface privée, l’authentification et le suivi ;
-- [x] utiliser le dépôt `CV` comme unique moteur de candidature ;
-- [x] ajouter le dépôt `CV` comme sous-module épinglé ;
-- [x] supprimer le générateur LLM direct ajouté à tort dans NestJS ;
-- [x] supprimer le compilateur LaTeX ajouté à tort dans NestJS ;
-- [x] conserver la mémoire, le matching, le contrôle factuel et le renderer dans le dépôt `CV` ;
-- [x] conserver le service agent optionnel pour le cœur de GG-Project ;
-- [x] ne pas exposer le service Python sur un port de l’hôte.
+- [x] utiliser uniquement Angular, NestJS, TypeScript et MongoDB pour l’agent ;
+- [x] supprimer le sous-module d’exécution `CV` ;
+- [x] supprimer FastAPI, SQLite, les workflows Python et le conteneur agent ;
+- [x] conserver le dépôt `CV` uniquement comme référence de portage ;
+- [x] intégrer le registre multi-provider dans NestJS ;
+- [x] intégrer le parcours analyse, questions, réponses, validation, génération et révision ;
+- [x] conserver les pages publiques sans modification visuelle ;
+- [x] ne créer aucun nouveau port, réseau, volume ou service Docker.
 
 ## Frontend privé
 
-- [x] conserver la route `/admin/cv-agent` ;
+- [x] conserver la route protégée `/admin/cv-agent` ;
 - [x] réutiliser les styles, le thème, le responsive et l’i18n existants ;
-- [x] afficher les modèles du registre réel du dépôt `CV` ;
-- [x] indiquer si le modèle choisi est configuré ;
+- [x] afficher les modèles disponibles et leur état de configuration ;
 - [x] analyser l’offre avant toute génération ;
-- [x] afficher le match, les forces, les écarts et les bloqueurs ;
-- [x] afficher les questions réellement utiles ;
-- [x] envoyer les réponses à la mémoire du dépôt `CV` ;
-- [x] recalculer le match après les réponses ;
+- [x] afficher forces, écarts, recommandations et questions utiles ;
+- [x] mémoriser les réponses et recalculer le match ;
 - [x] demander une confirmation avant génération ;
-- [x] proposer la révision d’une candidature générée ;
-- [x] proposer deux téléchargements séparés : CV et lettre ;
-- [x] conserver les statuts et notes privées.
-
-## Moteur du dépôt CV
-
-- [x] ajouter une API FastAPI interne sans documentation publique ;
-- [x] protéger les routes privées par un jeton interne ;
-- [x] conserver le registre multi-provider existant ;
-- [x] conserver la mémoire SQLite ;
-- [x] persister les analyses web dans une table dédiée ;
-- [x] ne pas enregistrer un message après un échec LLM ;
-- [x] analyser l’offre avec le profil et les faits mémorisés ;
-- [x] réunir les questions déterministes et LLM ;
-- [x] mémoriser les réponses explicites ;
-- [x] recalculer le match ;
-- [x] exiger une validation humaine avant génération ;
-- [x] faire produire au LLM un brouillon structuré uniquement ;
-- [x] exécuter le contrôle factuel existant ;
-- [x] utiliser le renderer Python AltaCV existant ;
-- [x] compiler le CV et la lettre dans le service du dépôt `CV` ;
-- [x] permettre une révision suivie d’un nouveau contrôle et d’une recompilation.
+- [x] permettre une révision ;
+- [x] proposer deux téléchargements séparés ;
+- [x] conserver les statuts et notes privées ;
+- [x] conserver une lecture compatible des anciens enregistrements de suivi.
 
 ## Backend NestJS
 
-- [x] conserver les protections JWT et administrateur ;
-- [x] ajouter un client interne vers le service du dépôt `CV` ;
-- [x] transmettre uniquement le jeton interne, jamais les clés provider ;
-- [x] conserver MongoDB pour le suivi des candidatures ;
+- [x] protéger toutes les routes avec JWT et contrôle administrateur ;
 - [x] filtrer les candidatures par utilisateur ;
-- [x] conserver l’identifiant du run du moteur CV ;
-- [x] proxyfier les téléchargements PDF ;
-- [x] refuser un téléchargement avant compilation ;
-- [x] conserver les notes et statuts privés ;
-- [x] proposer puis appliquer séparément une mise à jour du CV public.
+- [x] conserver la conversation dans `cv_agent_sessions` ;
+- [x] conserver les offres, réponses, brouillons et sources LaTeX dans `cv_applications` ;
+- [x] ne pas persister un message après un échec provider ;
+- [x] utiliser l’ensemble du profil privé, pas une liste fixe d’expériences ;
+- [x] relier les expériences générées à des `sourceId` du profil ;
+- [x] invalider les documents après une nouvelle réponse ;
+- [x] conserver la proposition publique séparée et soumise à confirmation.
 
-## CV public
+## Providers LLM
 
-- [x] ne pas modifier le HTML ou le CSS des pages publiques ;
-- [x] préparer un profil public complet proposé ;
-- [x] afficher un résumé des modifications ;
-- [x] exiger une confirmation explicite ;
-- [x] utiliser le service CV existant pour appliquer les données ;
-- [x] ne jamais publier automatiquement une candidature ciblée.
-
-## Providers et secrets
-
-- [x] réutiliser les variables propres au registre multi-provider du dépôt `CV` ;
-- [x] supprimer les anciennes variables génériques inventées dans GG-Project ;
-- [x] ne transmettre aucune clé provider au frontend ;
-- [x] ne transmettre aucune clé provider au backend NestJS ;
-- [x] ne commiter aucune clé réelle ;
-- [ ] configurer localement un jeton interne long ;
+- [x] porter le registre Gemini, Groq, OpenRouter, Cerebras, Mistral, GitHub Models et OpenAI ;
+- [x] utiliser les variables propres à chaque provider ;
+- [x] supprimer les variables génériques `CV_AGENT_API_URL` et `CV_AGENT_API_KEY` ;
+- [x] ne transmettre aucune clé au frontend ;
+- [x] ne fournir aucun faux fallback local ;
+- [x] retourner une erreur contrôlée si le modèle ou la clé manque ;
+- [x] gérer JSON Schema, JSON object, erreurs HTTP, réseau et timeout ;
 - [ ] configurer localement au moins une vraie clé provider ;
 - [ ] configurer les secrets de production hors Git.
 
-## Docker et réseaux
+## Génération et contrôle factuel
 
-- [x] ajouter un Dockerfile interne au dépôt `CV` ;
-- [x] exécuter le service sous un utilisateur non privilégié ;
-- [x] supprimer les capabilities et interdire les nouveaux privilèges ;
-- [x] conserver des volumes séparés pour la mémoire et les aperçus ;
-- [x] utiliser le profil Compose `cv-agent` ;
-- [x] utiliser le réseau `local` en développement ;
-- [x] utiliser le réseau `internal` en production ;
-- [ ] obtenir une validation Compose verte pour les deux environnements ;
-- [ ] construire réellement l’image complète avec TeX Live ;
-- [ ] vérifier le healthcheck du conteneur.
+- [x] faire produire au LLM uniquement un objet structuré ;
+- [x] interdire au modèle de produire le LaTeX final ;
+- [x] exécuter un second passage de contrôle factuel ;
+- [x] vérifier les `sourceId` d’expériences et de projets ;
+- [x] vérifier les nombres de puces, projets et groupes de compétences ;
+- [x] refuser les doublons et les contenus dangereux ;
+- [x] conserver le libellé employeur `CNES` pour l’expérience concernée ;
+- [x] utiliser tout le corpus du profil disponible dans MongoDB.
 
-## Tests automatisés
+## Renderer AltaCV TypeScript
 
-### Dépôt CV
+- [x] porter le template en constante TypeScript déterministe ;
+- [x] conserver la palette, la typographie, le ratio de colonnes et l’ordre des sections ;
+- [x] échapper toutes les valeurs injectées ;
+- [x] supprimer les dépendances à une photo ou à un fichier externe ;
+- [x] normaliser les liens LinkedIn et GitHub ;
+- [x] rendre la lettre dans un template déterministe séparé ;
+- [x] refuser un template incomplet ou un ordre de sections modifié.
 
-- [x] refus sans jeton interne ;
-- [x] refus avec un mauvais jeton ;
-- [x] erreur claire si la configuration interne manque ;
-- [x] persistance du chat après succès ;
-- [x] absence de persistance après échec LLM ;
-- [x] persistance des runs web ;
-- [x] analyse créée sans document prématuré ;
-- [x] validation humaine obligatoire ;
-- [x] compilation des sources Python ;
-- [ ] confirmer la dernière exécution verte après tous les pointeurs de sous-modules.
+## Compilation PDF
 
-### Backend NestJS
+- [x] intégrer `latexmk` et les paquets AltaCV dans l’image Node ;
+- [x] utiliser `execFile` sans shell ;
+- [x] désactiver `shell-escape` ;
+- [x] limiter taille, durée, sortie et buffer ;
+- [x] utiliser puis supprimer un répertoire temporaire ;
+- [x] refuser les commandes LaTeX permettant des accès arbitraires ;
+- [ ] construire l’image Docker Node complète dans la CI finale ;
+- [ ] ouvrir un vrai CV PDF et une vraie lettre PDF.
 
-- [x] tests du client interne ;
-- [x] tests des routes privées ;
-- [x] tests du parcours analyse, réponses, génération et révision ;
-- [x] tests d’isolation par utilisateur ;
-- [x] tests de téléchargement ;
+## Configuration Docker
+
+- [x] transmettre uniquement les variables provider au service Node `api` existant ;
+- [x] ne créer aucun service `cv-agent` ;
+- [x] ne créer aucun port, réseau ou volume supplémentaire ;
+- [x] conserver un override Compose minimal commun au local et à la production ;
+- [ ] valider la fusion Compose locale ;
+- [ ] valider la fusion Compose production.
+
+## Tests automatisés API
+
+- [x] tests du contrôleur et des protections ;
+- [x] tests du registre provider ;
+- [x] tests Gemini, OpenAI et APIs compatibles ;
+- [x] tests des erreurs et timeouts provider ;
+- [x] tests de l’analyse et des questions ;
+- [x] tests de génération et du second contrôle factuel ;
+- [x] tests anti-invention et validation des sources ;
+- [x] tests du renderer AltaCV ;
+- [x] tests de compilation LaTeX sécurisée ;
+- [x] tests de conversation et persistance MongoDB ;
+- [x] tests du parcours analyse, réponses, génération, révision et téléchargement ;
 - [x] tests de proposition et application publique ;
-- [ ] confirmer le build final ;
-- [ ] confirmer les tests ciblés finaux ;
-- [ ] confirmer le seuil de couverture final.
+- [ ] confirmer la dernière exécution verte ;
+- [ ] confirmer le seuil ciblé de 95 % sur lignes, fonctions, branches et instructions.
 
-### Frontend Angular
+## Tests automatisés frontend
 
 - [x] tests du service HTTP ;
 - [x] tests du registre de modèles ;
-- [x] tests de l’analyse ;
-- [x] tests des questions et réponses ;
+- [x] tests de l’analyse et des questions ;
 - [x] tests de confirmation avant génération ;
-- [x] tests de révision ;
-- [x] tests de téléchargement ;
+- [x] tests de révision et téléchargements ;
 - [x] tests de mise à jour publique ;
-- [x] tests i18n ;
-- [ ] confirmer le seuil final de 95 % sur les quatre métriques.
+- [x] tests i18n et responsive ;
+- [ ] confirmer la dernière exécution verte ;
+- [ ] confirmer le seuil ciblé de 95 % sur les quatre métriques.
 
 ## Validation manuelle obligatoire
 
-- [ ] démarrer le profil agent avec une vraie clé non commitée ;
+- [ ] démarrer GG-Project avec une vraie clé non commitée ;
 - [ ] vérifier que la liste des modèles reflète les clés présentes ;
 - [ ] envoyer une information à l’agent et vérifier sa persistance ;
 - [ ] analyser une vraie offre ;
@@ -151,4 +138,4 @@
 
 ## État de fusion
 
-La PR doit rester en brouillon tant que toutes les CI finales ne sont pas vertes, que l’image complète n’est pas construite et que le parcours réel avec une clé provider et des PDF vérifiés n’a pas été exécuté.
+La PR reste en brouillon tant que les CI finales, le build de l’image Node avec TeX Live et le parcours réel avec une clé provider et des PDF vérifiés ne sont pas terminés.
