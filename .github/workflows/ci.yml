@@ -119,9 +119,19 @@ jobs:
         run: npm run lint
         working-directory: personal-cloud-api
       - name: Test API with coverage
-        run: npm run test:cov -- --runInBand
+        run: |
+          set -o pipefail
+          npm run test:cov -- --runInBand 2>&1 | tee api-test.log
         working-directory: personal-cloud-api
+      - name: Upload API diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-diagnostics
+          path: personal-cloud-api/api-test.log
+          if-no-files-found: warn
       - name: Upload API coverage
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: api-coverage
@@ -178,15 +188,34 @@ jobs:
         run: npm ci
         working-directory: personal-cloud-front
       - name: Build Front
-        run: npm run build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee front-build.log
         working-directory: personal-cloud-front
+      - name: Upload frontend build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-build-diagnostics
+          path: personal-cloud-front/front-build.log
+          if-no-files-found: warn
       - name: Lint Front
         run: npm run lint
         working-directory: personal-cloud-front
       - name: Test Front with coverage
-        run: npm run test:cov -- --browsers=ChromeHeadless
+        run: |
+          set -o pipefail
+          npm run test:cov -- --browsers=ChromeHeadless 2>&1 | tee front-test.log
         working-directory: personal-cloud-front
+      - name: Upload frontend test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-test-diagnostics
+          path: personal-cloud-front/front-test.log
+          if-no-files-found: warn
       - name: Upload frontend coverage
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: front-coverage
