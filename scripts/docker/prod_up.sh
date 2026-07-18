@@ -19,7 +19,7 @@ fi
 
 COMPOSE_FILE_BASE="${COMPOSE_FILE_BASE:-personal-cloud-infra/docker-compose.yml}"
 COMPOSE_FILE_PROD="${COMPOSE_FILE_PROD:-personal-cloud-infra/docker-compose.prod.yml}"
-COMPOSE_FILE_CV_AGENT="${COMPOSE_FILE_CV_AGENT:-personal-cloud-infra/docker-compose.api-cv-agent.yml}"
+COMPOSE_FILE_CV_AGENT="${COMPOSE_FILE_CV_AGENT:-personal-cloud-infra/docker-compose.cv-agent.prod.yml}"
 
 read_env_value() {
   local key="$1"
