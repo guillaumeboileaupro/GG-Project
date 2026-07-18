@@ -25,15 +25,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout API and shared submodules
+      - name: Checkout API, shared and infrastructure submodules
         env:
           SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
         run: |
           set -euo pipefail
           TOKEN="$(printf '%s' "${SUBMODULES_PAT}" | tr -d '\r\n[:space:]')"
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- personal-cloud-api personal-cloud-shared
-          git submodule update --init --force --depth=1 personal-cloud-api personal-cloud-shared
+          git submodule sync -- personal-cloud-api personal-cloud-shared personal-cloud-infra
+          git submodule update --init --force --depth=1 personal-cloud-api personal-cloud-shared personal-cloud-infra
 
       - uses: actions/setup-node@v4
         with:
@@ -64,6 +64,34 @@ jobs:
         run: |
           set -o pipefail
           npm run test:cv-agent:coverage 2>&1 | tee api-test.log
+
+      - name: Validate local TypeScript-only Compose graph
+        run: |
+          docker compose \
+            -f personal-cloud-infra/docker-compose.local.yml \
+            -f personal-cloud-infra/docker-compose.cv-agent.yml \
+            config --no-interpolate >/tmp/cv-agent-local-compose.yml
+          grep -q '^  api:' /tmp/cv-agent-local-compose.yml
+          if grep -q '^  cv-agent:' /tmp/cv-agent-local-compose.yml; then
+            echo "::error::A separate cv-agent service must not exist."
+            exit 1
+          fi
+
+      - name: Validate production TypeScript-only Compose graph
+        run: |
+          docker compose \
+            -f personal-cloud-infra/docker-compose.yml \
+            -f personal-cloud-infra/docker-compose.prod.yml \
+            -f personal-cloud-infra/docker-compose.api-cv-agent.yml \
+            config --no-interpolate >/tmp/cv-agent-prod-compose.yml
+          grep -q '^  api:' /tmp/cv-agent-prod-compose.yml
+          if grep -q '^  cv-agent:' /tmp/cv-agent-prod-compose.yml; then
+            echo "::error::A separate cv-agent service must not exist."
+            exit 1
+          fi
+
+      - name: Build Node API image with AltaCV toolchain
+        run: docker build -f personal-cloud-api/Dockerfile -t gg-project-cv-agent-typescript:test .
 
       - name: Upload diagnostics
         if: always()
