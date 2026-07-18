@@ -1,168 +1,109 @@
-# Intégration privée de l’agent CV
+# Intégration privée de l’agent CV en TypeScript
 
-## Séparation fonctionnelle
+## Architecture retenue
 
-GG-Project conserve deux usages strictement séparés :
+L’agent CV est intégré directement à GG-Project. Il n’utilise ni Python, ni Streamlit, ni conteneur séparé.
 
-- la page publique `/cv` présente le profil professionnel général ;
-- l’agent CV analyse des offres et produit des candidatures ciblées dans un service privé.
+- le frontend est une page Angular sous `/admin/cv-agent` ;
+- la logique métier est un module NestJS sous `/cv-agent` ;
+- les candidatures privées sont stockées dans MongoDB dans la collection `cv_applications` ;
+- le profil général existant reste la source de vérité ;
+- `/cv` et `/public/cv` restent le CV public général.
 
-Le service de l’agent ne publie pas automatiquement un CV ciblé dans la page publique. Il n’a pas de route vers l’API CV de GG-Project et utilise directement son propre dossier de travail.
+Un CV ciblé ne modifie jamais automatiquement le profil public.
 
-## Emplacement local
+## API privée
 
-Le checkout de l’agent est placé par défaut dans :
-
-```text
-GG-Project/cv-agent/
-```
-
-Ce dossier est ignoré par le dépôt racine. Il conserve notamment :
-
-- le corpus des CV historiques ;
-- `data/profile.db` et les autres données locales ;
-- les candidatures et aperçus ;
-- le dépôt Git de l’agent.
-
-Un checkout existant peut être utilisé sans copie en définissant un chemin absolu :
-
-```bash
-export CV_AGENT_SOURCE_DIR=/chemin/vers/le/projet/CV
-```
-
-## Confidentialité du dépôt source
-
-Le service web est protégé, mais la confidentialité du code dépend aussi de la visibilité du dépôt Git source. Avant le déploiement, le dépôt `guillaumeboileaupro/CV` doit être privé ou remplacé par un dépôt privé équivalent.
-
-Le clone par défaut utilise l’alias SSH local :
+Le module `CvAgentModule` expose uniquement des routes authentifiées et réservées aux administrateurs :
 
 ```text
-git@github-ggproject:guillaumeboileaupro/CV.git
+GET    /cv-agent
+GET    /cv-agent/:id
+POST   /cv-agent/generate
+PATCH  /cv-agent/:id
+DELETE /cv-agent/:id
 ```
 
-Une autre URL privée peut être fournie :
+Chaque requête est protégée par `JwtAuthGuard` et `AdminOnlyGuard`.
 
-```bash
-export CV_AGENT_GIT_URL=git@github.com:guillaumeboileaupro/CV.git
-```
+Les documents sont toujours filtrés par `userId`. Un administrateur ne peut donc lire ou modifier que ses propres candidatures dans ce module.
 
-## Initialisation
+## Génération
 
-Depuis la racine de GG-Project :
+La génération est entièrement écrite en TypeScript.
 
-```bash
-bash scripts/cv-agent/manage.sh init
-```
+Sans fournisseur externe configuré, le module utilise un moteur local déterministe :
 
-Si le projet de l’agent existe déjà ailleurs, ne pas le recloner. Définir plutôt `CV_AGENT_SOURCE_DIR` avant les commandes de démarrage.
+- extraction des mots-clés de l’offre ;
+- classement des expériences existantes selon leur pertinence ;
+- sélection des compétences réellement présentes dans le profil ;
+- identification des écarts qui ne doivent pas être inventés ;
+- génération d’un résumé ciblé et d’une lettre de base.
 
-## Configuration
+Le moteur local ne crée aucune expérience, compétence, date, entreprise ou résultat absent du profil source.
 
-Ajouter les variables nécessaires dans le fichier d’environnement déjà utilisé par l’infrastructure :
+Un fournisseur compatible avec l’API de chat OpenAI peut être activé avec :
 
 ```env
-CV_AGENT_PROVIDER=gemini
-CV_AGENT_MODEL=gemini-3.5-flash
-GEMINI_API_KEY=
-GROQ_API_KEY=
-OPENROUTER_API_KEY=
-CEREBRAS_API_KEY=
-MISTRAL_API_KEY=
-GITHUB_MODELS_TOKEN=
-OPENAI_API_KEY=
+CV_AGENT_API_URL=
+CV_AGENT_API_KEY=
+CV_AGENT_MODEL=
 ```
+
+Les trois variables doivent être présentes. En cas d’absence, d’erreur réseau, de réponse invalide ou de délai dépassé, la génération locale TypeScript est utilisée.
 
 Aucune clé réelle ne doit être commitée.
 
-Variables optionnelles :
+## Frontend Angular
 
-```env
-CV_AGENT_SOURCE_DIR=/chemin/absolu/vers/CV
-CV_AGENT_MEMORY_LIMIT=2g
-CV_AGENT_CPU_LIMIT=2.0
-CV_AGENT_UID=1000
-CV_AGENT_GID=1000
-CV_AGENT_MIDDLEWARE=traefik-auth@file
-```
+La page `/admin/cv-agent` permet de :
 
-Le script renseigne automatiquement l’UID et le GID courants lorsqu’ils ne sont pas définis. Les fichiers générés restent ainsi modifiables par l’utilisateur hôte.
+- saisir l’entreprise, le poste, le lien et le texte d’une offre ;
+- générer une candidature ciblée ;
+- consulter l’analyse, les compétences retenues et les expériences sélectionnées ;
+- consulter la lettre proposée ;
+- suivre l’état de la candidature ;
+- ajouter des notes privées ;
+- exporter une candidature en JSON ;
+- supprimer une candidature.
 
-## Démarrage local
+La page ne contient aucun lien vers une interface externe et ne dépend d’aucun sous-domaine supplémentaire.
 
-La stack principale reste inchangée : l’agent est un service optionnel et n’est pas lancé par `make up`.
+## Déploiement
 
-Après le démarrage normal de GG-Project :
+Aucun nouveau service Docker n’est nécessaire. Le module est livré avec l’API NestJS existante et la page avec le frontend Angular existant.
 
-```bash
-bash scripts/cv-agent/manage.sh up
-```
+Il ne faut pas ajouter :
 
-Avec le port Traefik local par défaut, l’adresse est :
+- d’image Python ;
+- de service Streamlit ;
+- de montage vers un dépôt `CV` ;
+- de port `8501` ;
+- de route Traefik `cv-agent.<DOMAIN_BASE>` ;
+- de script `scripts/cv-agent/manage.sh`.
 
-```text
-http://cv-agent.localhost:8088
-```
+La stack habituelle de GG-Project suffit.
 
-Lorsque GG-Project utilise un autre port Traefik, la page d’administration reprend automatiquement le port du domaine local courant.
-
-Commandes utiles :
-
-```bash
-bash scripts/cv-agent/manage.sh logs
-bash scripts/cv-agent/manage.sh down
-```
-
-## Production
-
-Le service est publié sur :
-
-```text
-https://cv-agent.<DOMAIN_BASE>
-```
-
-Il utilise HTTPS et le middleware Traefik `traefik-auth@file` par défaut. Le DNS du sous-domaine doit pointer vers le même serveur que GG-Project.
-
-Démarrage :
+## Vérifications
 
 ```bash
-bash scripts/cv-agent/manage.sh up-prod
+cd personal-cloud-api
+npm ci
+npm run build
+npm run lint
+npm test -- --runInBand
+
+cd ../personal-cloud-front
+npm ci
+npm run build
+npm run lint
+npm run test -- --watch=false --browsers=ChromeHeadless
 ```
 
-Arrêt et logs :
+Vérifier ensuite manuellement :
 
-```bash
-bash scripts/cv-agent/manage.sh down-prod
-bash scripts/cv-agent/manage.sh logs-prod
-```
-
-## Accès depuis GG-Project
-
-Le frontend ajoute une page réservée aux administrateurs :
-
-```text
-/admin/cv-agent
-```
-
-Cette page rappelle la séparation entre le CV général et les candidatures ciblées, puis ouvre le service privé dans un nouvel onglet.
-
-## Vérifications minimales
-
-Avant déploiement :
-
-```bash
-bash -n scripts/cv-agent/manage.sh
-docker compose \
-  --env-file personal-cloud-infra/.env \
-  -f personal-cloud-infra/docker-compose.yml \
-  -f personal-cloud-infra/docker-compose.cv-agent.yml \
-  config
-git -C cv-agent status --short
-```
-
-Vérifier aussi :
-
-- que le dépôt source de l’agent est privé ;
-- que `traefik-auth@file` est configuré ;
-- qu’aucune clé n’est suivie par Git ;
-- que `/cv` affiche toujours le profil général ;
-- qu’un CV ciblé reste uniquement dans le dossier de l’agent.
+1. qu’un non-administrateur ne peut pas ouvrir `/admin/cv-agent` ;
+2. qu’un administrateur peut générer une candidature ;
+3. que la candidature persiste après redémarrage ;
+4. que `/cv` reste strictement inchangé ;
+5. qu’aucune clé n’apparaît dans les logs ou les réponses API.
