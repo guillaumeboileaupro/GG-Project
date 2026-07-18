@@ -78,7 +78,7 @@
 - [x] limiter taille, durée, sortie et buffer ;
 - [x] utiliser puis supprimer un répertoire temporaire ;
 - [x] refuser les commandes LaTeX permettant des accès arbitraires ;
-- [ ] construire l’image Docker Node complète dans la CI finale ;
+- [x] construire l’image Docker Node complète dans la CI finale ;
 - [ ] ouvrir un vrai CV PDF et une vraie lettre PDF.
 
 ## Configuration Docker
@@ -87,8 +87,8 @@
 - [x] ne créer aucun service `cv-agent` ;
 - [x] ne créer aucun port, réseau ou volume supplémentaire ;
 - [x] conserver un override Compose minimal commun au local et à la production ;
-- [ ] valider la fusion Compose locale ;
-- [ ] valider la fusion Compose production.
+- [x] valider la fusion Compose locale ;
+- [x] valider la fusion Compose production.
 
 ## Tests automatisés API
 
@@ -104,8 +104,17 @@
 - [x] tests de conversation et persistance MongoDB ;
 - [x] tests du parcours analyse, réponses, génération, révision et téléchargement ;
 - [x] tests de proposition et application publique ;
-- [ ] confirmer la dernière exécution verte ;
-- [ ] confirmer le seuil ciblé de 95 % sur lignes, fonctions, branches et instructions.
+- [x] confirmer la dernière exécution verte : 48 suites et 460 tests ;
+- [x] confirmer le seuil ciblé de 95 % sur lignes, fonctions, branches et instructions.
+
+Couverture ciblée finale :
+
+- contrôleur : 100 % sur les quatre métriques ;
+- provider : 100 % sur les quatre métriques ;
+- générateur et contrôle factuel : 100 % sur les quatre métriques ;
+- renderer AltaCV : 100 % lignes et fonctions, 95,24 % branches, 98,82 % instructions ;
+- compilation LaTeX : 100 % sur les quatre métriques ;
+- orchestration MongoDB : 100 % sur les quatre métriques.
 
 ## Tests automatisés frontend
 
@@ -116,8 +125,10 @@
 - [x] tests de révision et téléchargements ;
 - [x] tests de mise à jour publique ;
 - [x] tests i18n et responsive ;
-- [ ] confirmer la dernière exécution verte ;
-- [ ] confirmer le seuil ciblé de 95 % sur les quatre métriques.
+- [x] confirmer la dernière exécution verte : 496 tests ;
+- [x] confirmer le seuil ciblé de 95 % sur les quatre métriques.
+
+Le composant, le service HTTP et le dictionnaire i18n atteignent chacun 100 % sur les quatre métriques ciblées.
 
 ## Validation manuelle obligatoire
 
@@ -138,4 +149,4 @@
 
 ## État de fusion
 
-La PR reste en brouillon tant que les CI finales, le build de l’image Node avec TeX Live et le parcours réel avec une clé provider et des PDF vérifiés ne sont pas terminés.
+Toutes les validations automatisées sont vertes. La PR reste en brouillon tant que le parcours réel avec une clé provider non commitée, l’ouverture des PDF et la vérification visuelle des pages publiques ne sont pas terminés.
