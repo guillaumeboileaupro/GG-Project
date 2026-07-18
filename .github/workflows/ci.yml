@@ -118,8 +118,8 @@ jobs:
       - name: Lint API
         run: npm run lint
         working-directory: personal-cloud-api
-      - name: Test API
-        run: npm run test -- --runInBand
+      - name: Test API with coverage
+        run: npm run test:cov -- --runInBand
         working-directory: personal-cloud-api
 
   front:
@@ -177,6 +177,6 @@ jobs:
       - name: Lint Front
         run: npm run lint
         working-directory: personal-cloud-front
-      - name: Test Front
-        run: npm run test -- --watch=false --browsers=ChromeHeadless
+      - name: Test Front with coverage
+        run: npm run test:cov -- --browsers=ChromeHeadless
         working-directory: personal-cloud-front
