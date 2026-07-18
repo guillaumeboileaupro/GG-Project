@@ -25,15 +25,22 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout infrastructure and CV agent
+      - name: Checkout private infrastructure submodule
         env:
           SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
         run: |
           set -euo pipefail
           TOKEN="$(printf '%s' "${SUBMODULES_PAT}" | tr -d '\r\n[:space:]')"
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- personal-cloud-infra cv-agent
-          git submodule update --init --force --depth=1 personal-cloud-infra cv-agent
+          git submodule sync -- personal-cloud-infra
+          git submodule update --init --force --depth=1 personal-cloud-infra
+          git config --global --remove-section url."https://x-access-token:${TOKEN}@github.com/" || true
+
+      - name: Checkout public CV agent submodule
+        run: |
+          set -euo pipefail
+          git submodule sync -- cv-agent
+          git submodule update --init --force --depth=1 cv-agent
 
       - name: Validate startup scripts
         run: bash -n scripts/docker/local_up.sh scripts/docker/prod_up.sh
