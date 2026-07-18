@@ -121,6 +121,12 @@ jobs:
       - name: Test API with coverage
         run: npm run test:cov -- --runInBand
         working-directory: personal-cloud-api
+      - name: Upload API coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-coverage
+          path: personal-cloud-api/coverage
+          if-no-files-found: error
 
   front:
     runs-on: ubuntu-latest
@@ -180,3 +186,9 @@ jobs:
       - name: Test Front with coverage
         run: npm run test:cov -- --browsers=ChromeHeadless
         working-directory: personal-cloud-front
+      - name: Upload frontend coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-coverage
+          path: personal-cloud-front/coverage
+          if-no-files-found: error
