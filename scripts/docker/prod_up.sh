@@ -19,6 +19,7 @@ fi
 
 COMPOSE_FILE_BASE="${COMPOSE_FILE_BASE:-personal-cloud-infra/docker-compose.yml}"
 COMPOSE_FILE_PROD="${COMPOSE_FILE_PROD:-personal-cloud-infra/docker-compose.prod.yml}"
+COMPOSE_FILE_CV_AGENT="${COMPOSE_FILE_CV_AGENT:-personal-cloud-infra/docker-compose.cv-agent.yml}"
 
 read_env_value() {
   local key="$1"
@@ -40,9 +41,14 @@ if [[ "$ENV_MODE" != "production" ]]; then
   exit 1
 fi
 
+if [[ ! -f "$COMPOSE_FILE_CV_AGENT" ]]; then
+  echo "Missing CV agent compose override: $COMPOSE_FILE_CV_AGENT"
+  exit 1
+fi
+
 echo "ENV=production"
 echo "Env file source: $ENV_FILE"
-echo "Compose files: $COMPOSE_FILE_BASE + $COMPOSE_FILE_PROD"
+echo "Compose files: $COMPOSE_FILE_BASE + $COMPOSE_FILE_PROD + $COMPOSE_FILE_CV_AGENT"
 echo "DOMAIN_BASE=${DOMAIN_BASE:-unset}"
 echo "Optional profiles: ${COMPOSE_PROFILES:-none} (Vaultwarden stays disabled unless profile 'vault' is enabled or password-manager-up-prod is used)"
 
@@ -59,5 +65,5 @@ for volume in mongo_data storage_data storage_disk1 storage_disk2 vaultwarden_da
   docker volume inspect "${PROJECT}_${volume}" >/dev/null 2>&1 || docker volume create "${PROJECT}_${volume}" >/dev/null
 done
 
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE_BASE" -f "$COMPOSE_FILE_PROD" up -d --build
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE_BASE" -f "$COMPOSE_FILE_PROD" ps
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE_BASE" -f "$COMPOSE_FILE_PROD" -f "$COMPOSE_FILE_CV_AGENT" up -d --build
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE_BASE" -f "$COMPOSE_FILE_PROD" -f "$COMPOSE_FILE_CV_AGENT" ps
