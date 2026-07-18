@@ -41,3 +41,6 @@ jobs:
       - name: Compile Python sources
         working-directory: cv-agent
         run: uv run python -m compileall -q job_agent scripts
+
+      - name: Build CV agent Docker image
+        run: docker build -f cv-agent/Dockerfile.api -t gg-project-cv-agent:test cv-agent
