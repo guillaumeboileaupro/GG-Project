@@ -1,0 +1,43 @@
+name: CV Agent CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cv-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Checkout CV agent submodule
+        run: |
+          set -euo pipefail
+          git submodule sync -- cv-agent
+          git submodule update --init --depth=1 cv-agent
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: python -m pip install --disable-pip-version-check uv
+
+      - name: Install CV agent dependencies
+        working-directory: cv-agent
+        run: uv sync --python 3.12
+
+      - name: Test CV agent
+        working-directory: cv-agent
+        run: uv run pytest -q
+
+      - name: Compile Python sources
+        working-directory: cv-agent
+        run: uv run python -m compileall -q job_agent scripts
