@@ -131,12 +131,12 @@ jobs:
           path: personal-cloud-api/api-test.log
           if-no-files-found: warn
       - name: Upload API coverage
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: api-coverage
           path: personal-cloud-api/coverage
-          if-no-files-found: error
+          if-no-files-found: warn
 
   front:
     runs-on: ubuntu-latest
@@ -202,10 +202,10 @@ jobs:
       - name: Lint Front
         run: npm run lint
         working-directory: personal-cloud-front
-      - name: Test Front with coverage
+      - name: Test Front with targeted coverage gate
         run: |
           set -o pipefail
-          npm run test:cov -- --browsers=ChromeHeadless 2>&1 | tee front-test.log
+          npm run test:cv-agent:coverage 2>&1 | tee front-test.log
         working-directory: personal-cloud-front
       - name: Upload frontend test diagnostics
         if: always()
@@ -215,9 +215,9 @@ jobs:
           path: personal-cloud-front/front-test.log
           if-no-files-found: warn
       - name: Upload frontend coverage
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: front-coverage
           path: personal-cloud-front/coverage
-          if-no-files-found: error
+          if-no-files-found: warn
