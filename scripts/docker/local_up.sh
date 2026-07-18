@@ -5,7 +5,6 @@ ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT_DIR"
 
 COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
-CV_AGENT_COMPOSE_FILE="${CV_AGENT_COMPOSE_FILE:-personal-cloud-infra/docker-compose.cv-agent.yml}"
 
 # Canonical env source for local runs.
 ENV_FILE_LOCAL="$ROOT_DIR/personal-cloud-infra/.env.local"
@@ -20,11 +19,6 @@ fi
 
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "Missing env file: $ENV_FILE"
-  exit 1
-fi
-
-if [[ ! -f "$CV_AGENT_COMPOSE_FILE" ]]; then
-  echo "Missing CV agent compose override: $CV_AGENT_COMPOSE_FILE"
   exit 1
 fi
 
@@ -164,7 +158,7 @@ echo "Using GOOGLE_CONTACTS_REDIRECT_URI=$GOOGLE_CONTACTS_REDIRECT_URI"
 echo "Bind policy: mongo=${MONGO_BIND} api=${API_BIND} front=${FRONT_BIND} photo-ai=${PHOTO_AI_BIND}"
 
 compose() {
-  docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" -f "$CV_AGENT_COMPOSE_FILE" "$@"
+  docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"
 }
 
 service_status() {
