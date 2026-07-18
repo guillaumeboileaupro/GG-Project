@@ -41,8 +41,8 @@ jobs:
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
       - name: Type hygiene audit
         run: make type-audit-ci
       - uses: actions/setup-node@v4
@@ -96,8 +96,8 @@ jobs:
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -171,8 +171,8 @@ jobs:
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
       - uses: actions/setup-node@v4
         with:
           node-version: 20
