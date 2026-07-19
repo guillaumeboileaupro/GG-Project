@@ -141,7 +141,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - `knowledge_policy`
   - `knowledge_separation`
 - [x] Conserver l'ancien objet complet dans `legacyProfileDb` ou équivalent lorsque pertinent.
-- [ ] Importer les 100 messages les plus récents de l'ancienne conversation comme contexte actif si présents.
+- [x] Importer les 100 messages les plus récents de l'ancienne conversation comme contexte actif si présents.
 - [x] Parser `profile/*.yaml` et mapper vers les collections existantes ou une collection source.
 
 ## Phase 5 - Importer l'ancien SQLite
