@@ -212,7 +212,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - `altacv.cls`
   - `sample.bib`, `pubs-authoryear.tex`, `pubs-num.tex` si nécessaires ;
   - assets nécessaires au template, mais pas les PDF générés.
-- [ ] Stocker les templates dans GG-Project de manière contrôlée, ou en MongoDB si besoin de versionner côté données.
+- [x] Stocker les templates dans GG-Project de manière contrôlée, ou en MongoDB si besoin de versionner côté données.
 - [x] Créer/adapter un renderer TypeScript qui prend un brouillon structuré et produit :
   - `cv.tex`
   - `letter.tex`
@@ -242,7 +242,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - liens personnels ;
   - vraies formations professionnelles ;
   - niveaux de langue factuels ;
-  - ressources partagées nécessaires.
+  - [x] ressources partagées nécessaires à la compilation LaTeX (`altacv.cls`, `.tex`, `.bib`, `.bst`).
 - [ ] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
 - [ ] Corriger les langues : ne pas attribuer les niveaux par position dans la liste.
 - [x] Compiler CV et lettre dès la génération.
