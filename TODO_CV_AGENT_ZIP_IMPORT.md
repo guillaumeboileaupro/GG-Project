@@ -146,21 +146,21 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 
 ## Phase 5 - Importer l'ancien SQLite
 
-- [ ] Lire `data/profile.db` depuis le ZIP sans l'écrire durablement dans le repo.
-- [ ] Importer tables utiles :
-  - `facts`
-  - `fact_tags`
-  - `offers`
-  - `questions`
-  - `matches`
-  - `chat_messages`
-- [ ] Mapper vers MongoDB :
-  - faits privés ;
-  - historique de questions ;
-  - historique de matching ;
-  - conversation mémoire.
-- [ ] Gérer les doublons avec checksum/source unique.
-- [ ] Ajouter un test d'import sur fixture SQLite minimale.
+- [x] Lire `data/profile.db` depuis le ZIP sans l'écrire durablement dans le repo.
+- [x] Importer tables utiles :
+  - `facts` [x]
+  - `fact_tags` [x]
+  - `offers` [x]
+  - `questions` [x]
+  - `matches` [x]
+  - `chat_messages` [x]
+- [x] Mapper vers MongoDB :
+  - faits privés ; [x]
+  - historique de questions ; [x]
+  - historique de matching ; [x]
+  - conversation mémoire. [x]
+- [x] Gérer les doublons avec checksum/source unique.
+- [x] Ajouter un test d'import sur fixture SQLite minimale.
 
 ## Phase 6 - Corpus CV historique
 
@@ -281,7 +281,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - parsing JSON seed ; [x]
   - parsing profil connaissance ; [x]
   - parsing YAML ; [x]
-  - import SQLite ;
+  - import SQLite ; [x]
   - import CV `.tex` ; [x]
   - idempotence ; [x]
   - refus chemins dangereux. [x]
