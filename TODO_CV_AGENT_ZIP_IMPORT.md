@@ -292,13 +292,13 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - dry-run. [x]
 - [x] Typecheck front/API.
 - [x] Test de non-régression : l'agent ne contacte pas GitHub sans configuration explicite.
-- [ ] Tests de génération :
+- [x] Tests de génération :
   - contenu structuré vers `.tex` ; [x]
   - nommage fichiers ; [x]
   - téléchargement TeX ; [x]
   - téléchargement PDF ; [x]
   - refus d'un brouillon trop pauvre ; [x]
-  - refus d'un CV sans assez de références historiques.
+  - refus d'un CV sans assez de références historiques. [x]
 
 ## Phase 11 - Nettoyage de sécurité
 
