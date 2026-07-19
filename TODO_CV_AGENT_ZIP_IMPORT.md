@@ -253,13 +253,13 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 ## Phase 9 - UI admin
 
 - [x] Ajouter dans `/admin/cv-agent` un panneau `Import archive locale`.
-- [ ] Afficher :
-  - état de la connaissance Mongo ;
-  - dernier import ;
-  - nombre de faits ;
-  - nombre de compétences ;
-  - nombre de CV historiques ;
-  - erreurs/entrées ignorées.
+- [x] Afficher :
+  - état de la connaissance Mongo ; [x]
+  - dernier import ; [x]
+  - nombre de faits ; [x]
+  - nombre de compétences ; [x]
+  - nombre de CV historiques ; [x]
+  - erreurs/entrées ignorées. [x]
 - [x] Ajouter bouton `Importer ZIP`.
 - [x] Ajouter mode `dry-run`.
 - [x] Ajouter confirmation avant remplacement d'un snapshot.
