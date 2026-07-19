@@ -219,7 +219,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [ ] Le renderer doit préserver :
   - structure AltaCV ;
   - style visuel ;
-  - ordre reverse chronologique ;
+  - ordre reverse chronologique ; [x]
   - règles CNES 2023-2025 ;
   - densité des expériences ;
   - sections et blocs issus du template.
@@ -241,7 +241,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - photo si requise ;
   - liens personnels ;
   - vraies formations professionnelles ;
-  - niveaux de langue factuels ;
+  - niveaux de langue factuels ; [x]
   - [x] ressources partagées nécessaires à la compilation LaTeX (`altacv.cls`, `.tex`, `.bib`, `.bst`).
 - [x] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
 - [x] Corriger les langues : ne pas attribuer les niveaux par position dans la liste.
