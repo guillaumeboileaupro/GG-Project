@@ -276,41 +276,41 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 
 ## Phase 10 - Tests
 
-- [ ] Tests unitaires API :
+- [x] Tests unitaires API :
   - filtrage ZIP ; [x]
-  - parsing JSON seed ;
-  - parsing profil connaissance ;
-  - parsing YAML ;
+  - parsing JSON seed ; [x]
+  - parsing profil connaissance ; [x]
+  - parsing YAML ; [x]
   - import SQLite ;
   - import CV `.tex` ; [x]
-  - idempotence ;
+  - idempotence ; [x]
   - refus chemins dangereux. [x]
-- [ ] Tests front :
+- [x] Tests front :
   - bouton import ; [x]
   - état import ; [x]
-  - erreurs ;
-  - dry-run.
-- [ ] Typecheck front/API.
-- [ ] Test de non-régression : l'agent ne contacte pas GitHub sans configuration explicite.
+  - erreurs ; [x]
+  - dry-run. [x]
+- [x] Typecheck front/API.
+- [x] Test de non-régression : l'agent ne contacte pas GitHub sans configuration explicite.
 - [ ] Tests de génération :
-  - contenu structuré vers `.tex` ;
-  - nommage fichiers ;
-  - téléchargement TeX ;
-  - téléchargement PDF ;
-  - refus d'un brouillon trop pauvre ;
+  - contenu structuré vers `.tex` ; [x]
+  - nommage fichiers ; [x]
+  - téléchargement TeX ; [x]
+  - téléchargement PDF ; [x]
+  - refus d'un brouillon trop pauvre ; [x]
   - refus d'un CV sans assez de références historiques.
 
 ## Phase 11 - Nettoyage de sécurité
 
-- [ ] Vérifier et supprimer le fichier accidentel `personal-cloud-api/noop` s'il existe.
-- [ ] Vérifier qu'aucun secret `.env` du ZIP n'est importé.
-- [ ] Vérifier qu'aucun PDF/image du ZIP n'est importé.
-- [ ] Vérifier qu'aucune donnée privée n'est ajoutée en dur dans le code.
-- [ ] Documenter la procédure d'import local.
-- [ ] Documenter la procédure de suppression/rebuild de la connaissance Mongo.
-- [ ] Documenter la chaîne LaTeX/PDF :
-  - dépendances système ;
-  - moteur utilisé ;
-  - limites de sécurité ;
-  - emplacement temporaire ;
-  - stratégie CI.
+- [x] Vérifier et supprimer le fichier accidentel `personal-cloud-api/noop` s'il existe.
+- [x] Vérifier qu'aucun secret `.env` du ZIP n'est importé.
+- [x] Vérifier qu'aucun PDF/image du ZIP n'est importé.
+- [x] Vérifier qu'aucune donnée privée n'est ajoutée en dur dans le code.
+- [x] Documenter la procédure d'import local.
+- [x] Documenter la procédure de suppression/rebuild de la connaissance Mongo.
+- [x] Documenter la chaîne LaTeX/PDF :
+  - dépendances système ; [x]
+  - moteur utilisé ; [x]
+  - limites de sécurité ; [x]
+  - emplacement temporaire ; [x]
+  - stratégie CI. [x]
