@@ -243,8 +243,8 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - vraies formations professionnelles ;
   - niveaux de langue factuels ;
   - [x] ressources partagées nécessaires à la compilation LaTeX (`altacv.cls`, `.tex`, `.bib`, `.bst`).
-- [ ] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
-- [ ] Corriger les langues : ne pas attribuer les niveaux par position dans la liste.
+- [x] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
+- [x] Corriger les langues : ne pas attribuer les niveaux par position dans la liste.
 - [x] Compiler CV et lettre dès la génération.
 - [x] Ne mettre `cvDownloadReady` / `letterDownloadReady` à `true` qu'après compilation réussie.
 - [ ] Ne permettre la validation finale qu'après compilation réussie.
