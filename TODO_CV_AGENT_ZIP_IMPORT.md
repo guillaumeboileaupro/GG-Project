@@ -183,15 +183,15 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 ## Phase 7 - Adapter tous les mécanismes agent dans GG-Project
 
 - [ ] Étudier et porter/adaptater la logique de :
-  - `job_agent/profile_store.py` : faits, statuts, confiance, tags ;
-  - `job_agent/decision_profile.py` : décision `yes/partial/no_evidence/unknown/contradictory/rejected` ;
-  - `job_agent/matcher.py` : scores profil, critères, géographie ;
-  - `job_agent/cv_corpus.py` : corpus historique et ranking ;
-  - `job_agent/editorial_guard.py` : contrôle densité/qualité ;
-  - `job_agent/cv_template_parser.py` : parsing des CV références ;
-  - `job_agent/llm_agent.py` : orchestration LLM et règles de prompt.
-- [ ] Ne pas exécuter Python en production.
-- [ ] Ne pas copier aveuglément : traduire les mécanismes dans l'architecture NestJS actuelle.
+  - `job_agent/profile_store.py` : faits, statuts, confiance, tags ; [x]
+  - `job_agent/decision_profile.py` : décision `yes/partial/no_evidence/unknown/contradictory/rejected` ; [x]
+  - `job_agent/matcher.py` : scores profil, critères, géographie ; [x]
+  - `job_agent/cv_corpus.py` : corpus historique et ranking ; [x]
+  - `job_agent/editorial_guard.py` : contrôle densité/qualité ; [x]
+  - `job_agent/cv_template_parser.py` : parsing des CV références ; [x]
+  - `job_agent/llm_agent.py` : orchestration LLM et règles de prompt. [x]
+- [x] Ne pas exécuter Python en production.
+- [x] Ne pas copier aveuglément : traduire les mécanismes dans l'architecture NestJS actuelle.
 - [ ] Maintenir une équivalence fonctionnelle avec l'ancien agent sur :
   - mémoire privée ;
   - entretien ciblé ;
