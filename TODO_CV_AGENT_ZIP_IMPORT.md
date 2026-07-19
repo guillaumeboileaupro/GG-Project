@@ -264,13 +264,13 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Ajouter mode `dry-run`.
 - [x] Ajouter confirmation avant remplacement d'un snapshot.
 - [x] Ne pas afficher de données privées longues par défaut.
-- [ ] Ajouter dans le workflow candidature :
-  - preview du CV généré ;
-  - preview PDF de la lettre, pas seulement le corps texte ;
-  - téléchargement PDF ;
-  - téléchargement TeX ;
-  - bouton régénérer après consigne ;
-  - validation explicite avant génération finale.
+- [x] Ajouter dans le workflow candidature :
+  - preview du CV généré ; [x]
+  - preview PDF de la lettre, pas seulement le corps texte ; [x]
+  - téléchargement PDF ; [x]
+  - téléchargement TeX ; [x]
+  - bouton régénérer après consigne ; [x]
+  - validation explicite avant génération finale. [x]
 - [x] Afficher les CV historiques sélectionnés pour l'offre.
 - [x] Afficher clairement les preuves et décisions du matching déterministe.
 
