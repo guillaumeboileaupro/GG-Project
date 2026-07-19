@@ -142,7 +142,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - `knowledge_separation`
 - [x] Conserver l'ancien objet complet dans `legacyProfileDb` ou équivalent lorsque pertinent.
 - [ ] Importer les 100 messages les plus récents de l'ancienne conversation comme contexte actif si présents.
-- [ ] Parser `profile/*.yaml` et mapper vers les collections existantes ou une collection source.
+- [x] Parser `profile/*.yaml` et mapper vers les collections existantes ou une collection source.
 
 ## Phase 5 - Importer l'ancien SQLite
 
@@ -164,21 +164,21 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 
 ## Phase 6 - Corpus CV historique
 
-- [ ] Importer `applications/**/CV*.tex` seulement.
-- [ ] Exclure PDF et fichiers compilés.
-- [ ] Reprendre la logique de `job_agent/cv_corpus.py` :
-  - extraction de fragments ;
-  - déduplication ;
-  - tokenisation ;
-  - ranking par proximité avec une offre ;
-  - sélection de 3 à 6 références.
-- [ ] Adapter en TypeScript/NestJS.
-- [ ] Stocker les CV historiques en MongoDB avec :
-  - chemin ;
-  - contenu `.tex` ;
-  - tagline si trouvée ;
-  - fragments dédupliqués ;
-  - checksum.
+- [x] Importer `applications/**/CV*.tex` seulement.
+- [x] Exclure PDF et fichiers compilés.
+- [x] Reprendre la logique de `job_agent/cv_corpus.py` :
+  - extraction de fragments ; [x]
+  - déduplication ; [x]
+  - tokenisation ; [x]
+  - ranking par proximité avec une offre ; [x]
+  - sélection de 3 à 6 références. [x]
+- [x] Adapter en TypeScript/NestJS.
+- [x] Stocker les CV historiques en MongoDB avec :
+  - chemin ; [x]
+  - contenu `.tex` ; [x]
+  - tagline si trouvée ; [x]
+  - fragments dédupliqués ; [x]
+  - checksum. [x]
 
 ## Phase 7 - Adapter tous les mécanismes agent dans GG-Project
 
@@ -206,12 +206,12 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 
 ## Phase 8 - Renderer LaTeX et génération PDF
 
-- [ ] Importer les templates LaTeX utiles depuis le ZIP :
-  - `templates/cv/altacv.tex`
-  - templates lettre utiles ;
-  - `altacv.cls`
-  - `sample.bib`, `pubs-authoryear.tex`, `pubs-num.tex` si nécessaires ;
-  - assets nécessaires au template, mais pas les PDF générés.
+- [x] Importer les templates LaTeX utiles depuis le ZIP :
+  - `templates/cv/altacv.tex` [x]
+  - templates lettre utiles ; [x]
+  - `altacv.cls` [x]
+  - `sample.bib`, `pubs-authoryear.tex`, `pubs-num.tex` si nécessaires ; [x]
+  - assets nécessaires au template, mais pas les PDF générés. [x]
 - [x] Stocker les templates dans GG-Project de manière contrôlée, ou en MongoDB si besoin de versionner côté données.
 - [x] Créer/adapter un renderer TypeScript qui prend un brouillon structuré et produit :
   - `cv.tex`
