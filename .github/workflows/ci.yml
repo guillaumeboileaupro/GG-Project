@@ -41,8 +41,8 @@ jobs:
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
       - name: Type hygiene audit
         run: make type-audit-ci
       - uses: actions/setup-node@v4
@@ -96,8 +96,8 @@ jobs:
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -118,9 +118,25 @@ jobs:
       - name: Lint API
         run: npm run lint
         working-directory: personal-cloud-api
-      - name: Test API
-        run: npm run test -- --runInBand
+      - name: Test API with coverage
+        run: |
+          set -o pipefail
+          npm run test:cov -- --runInBand 2>&1 | tee api-test.log
         working-directory: personal-cloud-api
+      - name: Upload API diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-diagnostics
+          path: personal-cloud-api/api-test.log
+          if-no-files-found: warn
+      - name: Upload API coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-coverage
+          path: personal-cloud-api/coverage
+          if-no-files-found: warn
 
   front:
     runs-on: ubuntu-latest
@@ -155,8 +171,8 @@ jobs:
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync --recursive
-          git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -172,11 +188,36 @@ jobs:
         run: npm ci
         working-directory: personal-cloud-front
       - name: Build Front
-        run: npm run build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee front-build.log
         working-directory: personal-cloud-front
+      - name: Upload frontend build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-build-diagnostics
+          path: personal-cloud-front/front-build.log
+          if-no-files-found: warn
       - name: Lint Front
         run: npm run lint
         working-directory: personal-cloud-front
-      - name: Test Front
-        run: npm run test -- --watch=false --browsers=ChromeHeadless
+      - name: Test Front with targeted coverage gate
+        run: |
+          set -o pipefail
+          npm run test:cv-agent:coverage 2>&1 | tee front-test.log
         working-directory: personal-cloud-front
+      - name: Upload frontend test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-test-diagnostics
+          path: personal-cloud-front/front-test.log
+          if-no-files-found: warn
+      - name: Upload frontend coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: front-coverage
+          path: personal-cloud-front/coverage
+          if-no-files-found: warn
