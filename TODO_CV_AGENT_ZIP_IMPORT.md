@@ -248,7 +248,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Compiler CV et lettre dès la génération.
 - [x] Ne mettre `cvDownloadReady` / `letterDownloadReady` à `true` qu'après compilation réussie.
 - [x] Ne permettre la validation finale qu'après compilation réussie.
-- [ ] Stocker en MongoDB le statut réel de compilation, pas seulement la présence du TeX.
+- [x] Stocker en MongoDB le statut réel de compilation, pas seulement la présence du TeX.
 
 ## Phase 9 - UI admin
 
