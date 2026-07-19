@@ -1,0 +1,316 @@
+# TODO - Agent CV : import local ZIP vers MongoDB
+
+## Objectif
+
+Remplacer la logique de synchronisation implicite d'un repo CV externe par un import local, explicite et contrôlé depuis une archive ZIP fournie par Guillaume.
+
+Source analysée :
+
+```text
+/home/gboileau/Documents/CV/Resume_guillaume_boileau_phd.zip
+```
+
+Restitution de contexte à conserver comme référence :
+
+```text
+/home/gboileau/.codex/attachments/365072ba-3303-446d-91d2-0395c693594a/pasted-text.txt
+```
+
+L'agent doit charger sa connaissance depuis MongoDB. Il ne doit pas dépendre automatiquement d'un repo GitHub externe.
+
+Tous les mécanismes utiles de l'ancien agent doivent être adaptés dans GG-Project. L'ancien projet Python sert de référence fonctionnelle, mais GG-Project doit porter la logique dans son architecture actuelle NestJS/Angular/MongoDB.
+
+La génération finale doit produire de vrais fichiers `.tex` et PDF à partir du template LaTeX de Guillaume, notamment le style AltaCV existant. Le LLM ne doit pas écrire librement le LaTeX complet : il doit produire du contenu structuré, puis GG-Project rend ce contenu dans le template verrouillé et compile avec LaTeX.
+
+## Constat
+
+Le ZIP contient le repo agent CV historique complet :
+
+- `job_agent/` : logique Python de l'ancien agent ;
+- `profile/` : profil YAML, compétences, expériences, critères, variantes ;
+- `private_profile_seed_guillaume.json` : seed privé de 56 faits ;
+- `guillaume_profile_connaissance_complete_v4.json` : profil de connaissance complet, 82 compétences ;
+- `guillaume_decision_profile_complete.json` et variantes de décision ;
+- `data/profile.db` : ancienne mémoire SQLite ;
+- `applications/**/CV*.tex` : corpus historique de CV ciblés.
+
+Le document de restitution confirme que la tâche n'est pas une synchronisation continue du dépôt `CV`, mais une migration initiale unique vers MongoDB, puis un fonctionnement autonome dans GG-Project.
+
+Le ZIP contient aussi beaucoup d'éléments à exclure :
+
+- `.venv/`
+- `.git/`
+- `__pycache__/`
+- `.pytest_cache/`
+- PDF générés
+- images
+- fichiers LaTeX compilés (`.aux`, `.log`, `.out`, `.fls`, `.fdb_latexmk`, etc.)
+- binaires.
+
+## Règles
+
+- Ne pas importer le ZIP brut dans Git.
+- Ne pas commiter de base privée ou de dump Mongo.
+- Ne pas synchroniser automatiquement `guillaumeboileaupro/CV`.
+- Ne pas utiliser de source distante implicite.
+- Ne pas importer les PDF/images/binaires.
+- Ne pas inventer de faits pendant l'import.
+- Conserver la provenance : chemin ZIP, type de source, checksum, date d'import.
+- L'import doit être idempotent.
+- L'import doit être limité au propriétaire privé configuré.
+- Tous les mécanismes agent existants doivent être portés/adaptés dans GG-Project lorsqu'ils sont utiles au workflow.
+- La génération PDF doit utiliser les templates LaTeX/AltaCV de Guillaume.
+- Le LLM ne doit jamais produire directement le document LaTeX final complet sans passage par le renderer contrôlé.
+- Les `.tex` générés doivent rester téléchargeables en plus des PDF.
+- La compilation LaTeX doit être reproductible, isolée et vérifiée.
+
+## Phase 1 - Neutraliser la synchro externe implicite
+
+- [x] Supprimer le fallback dur vers `guillaumeboileaupro/CV` dans l'API.
+- [x] Mettre `CV_AGENT_SYNC_SOURCE_ON_START=false` par défaut.
+- [x] Laisser `CV_AGENT_SOURCE_REPOSITORY` vide par défaut.
+- [x] Vérifier que l'agent fonctionne sans repo externe.
+- [x] Ajouter un test : aucune synchro distante n'est lancée si la source n'est pas explicitement configurée.
+- [x] Supprimer ou désactiver la route `/cv-agent/sources/sync` si elle implique une source distante.
+- [x] Supprimer ou remplacer le bouton UI `Resynchroniser le dépôt CV`.
+- [x] Remplacer le vocabulaire `sync` par `import archive locale` / `migration initiale`.
+- [x] Vérifier que le bootstrap ne lance aucune importation distante au démarrage.
+
+## Phase 2 - Créer le modèle Mongo d'import local
+
+- [x] Définir une collection `cv_agent_sources` ou adapter l'existante.
+- [x] Champs minimum :
+  - `userId`
+  - `sourceType`: `zip_archive`, `seed_json`, `decision_profile`, `yaml_profile`, `historical_cv`, `legacy_sqlite`, `agent_logic_reference`
+  - `archiveName`
+  - `path`
+  - `kind`
+  - `content`
+  - `checksum`
+  - `metadata`
+  - `importedAt`
+- [x] Ajouter index unique `userId + path + checksum` ou équivalent.
+- [x] Prévoir suppression/remplacement propre d'un snapshot d'import.
+
+## Phase 3 - Importer le ZIP local contrôlé
+
+- [x] Créer un service backend `CvAgentArchiveImportService`.
+- [x] Lire l'archive ZIP localement ou via upload admin.
+- [x] Refuser les entrées dangereuses :
+  - chemins absolus ;
+  - `..` ;
+  - fichiers trop gros ;
+  - extensions binaires ;
+  - `.venv`, `.git`, caches.
+- [x] Extraire/importer seulement :
+  - `private_profile_seed_guillaume.json`
+  - `guillaume_profile_connaissance_complete_v4.json`
+  - `guillaume_decision_profile*.json`
+  - `profile/*.yaml`
+  - `applications/**/CV*.tex`
+  - fichiers Python utiles de `job_agent/` comme référence de logique, pas comme runtime.
+- [x] Stocker les contenus utiles en MongoDB.
+- [x] Retourner un résumé :
+  - [x] nombre de faits ;
+  - [x] nombre de compétences ;
+  - [x] nombre de CV historiques ;
+  - [x] nombre de fichiers ignorés ;
+  - [x] erreurs éventuelles.
+
+## Phase 4 - Importer la mémoire structurée
+
+- [x] Parser `private_profile_seed_guillaume.json`.
+- [x] Convertir les 56 faits en documents Mongo `cv_agent_knowledge`.
+- [x] Conserver :
+  - `category`
+  - `fact_key`
+  - `value`
+  - `status`
+  - `confidence`
+  - `source_type`
+  - `source_ref`
+  - `source_date`
+  - `tags`
+- [x] Parser `guillaume_profile_connaissance_complete_v4.json`.
+- [x] Importer les 82 compétences comme connaissance de décision.
+- [x] Importer les règles :
+  - `decision_semantics`
+  - `career_preferences`
+  - `hard_rules`
+  - `match_engine_policy`
+  - `knowledge_policy`
+  - `knowledge_separation`
+- [x] Conserver l'ancien objet complet dans `legacyProfileDb` ou équivalent lorsque pertinent.
+- [ ] Importer les 100 messages les plus récents de l'ancienne conversation comme contexte actif si présents.
+- [ ] Parser `profile/*.yaml` et mapper vers les collections existantes ou une collection source.
+
+## Phase 5 - Importer l'ancien SQLite
+
+- [ ] Lire `data/profile.db` depuis le ZIP sans l'écrire durablement dans le repo.
+- [ ] Importer tables utiles :
+  - `facts`
+  - `fact_tags`
+  - `offers`
+  - `questions`
+  - `matches`
+  - `chat_messages`
+- [ ] Mapper vers MongoDB :
+  - faits privés ;
+  - historique de questions ;
+  - historique de matching ;
+  - conversation mémoire.
+- [ ] Gérer les doublons avec checksum/source unique.
+- [ ] Ajouter un test d'import sur fixture SQLite minimale.
+
+## Phase 6 - Corpus CV historique
+
+- [ ] Importer `applications/**/CV*.tex` seulement.
+- [ ] Exclure PDF et fichiers compilés.
+- [ ] Reprendre la logique de `job_agent/cv_corpus.py` :
+  - extraction de fragments ;
+  - déduplication ;
+  - tokenisation ;
+  - ranking par proximité avec une offre ;
+  - sélection de 3 à 6 références.
+- [ ] Adapter en TypeScript/NestJS.
+- [ ] Stocker les CV historiques en MongoDB avec :
+  - chemin ;
+  - contenu `.tex` ;
+  - tagline si trouvée ;
+  - fragments dédupliqués ;
+  - checksum.
+
+## Phase 7 - Adapter tous les mécanismes agent dans GG-Project
+
+- [ ] Étudier et porter/adaptater la logique de :
+  - `job_agent/profile_store.py` : faits, statuts, confiance, tags ;
+  - `job_agent/decision_profile.py` : décision `yes/partial/no_evidence/unknown/contradictory/rejected` ;
+  - `job_agent/matcher.py` : scores profil, critères, géographie ;
+  - `job_agent/cv_corpus.py` : corpus historique et ranking ;
+  - `job_agent/editorial_guard.py` : contrôle densité/qualité ;
+  - `job_agent/cv_template_parser.py` : parsing des CV références ;
+  - `job_agent/llm_agent.py` : orchestration LLM et règles de prompt.
+- [ ] Ne pas exécuter Python en production.
+- [ ] Ne pas copier aveuglément : traduire les mécanismes dans l'architecture NestJS actuelle.
+- [ ] Maintenir une équivalence fonctionnelle avec l'ancien agent sur :
+  - mémoire privée ;
+  - entretien ciblé ;
+  - matching explicable ;
+  - sélection de références historiques ;
+  - synthèse multi-CV ;
+  - contrôle factuel ;
+  - contrôle éditorial ;
+  - génération CV/lettre ;
+  - révision interactive ;
+  - validation humaine avant génération finale.
+
+## Phase 8 - Renderer LaTeX et génération PDF
+
+- [ ] Importer les templates LaTeX utiles depuis le ZIP :
+  - `templates/cv/altacv.tex`
+  - templates lettre utiles ;
+  - `altacv.cls`
+  - `sample.bib`, `pubs-authoryear.tex`, `pubs-num.tex` si nécessaires ;
+  - assets nécessaires au template, mais pas les PDF générés.
+- [ ] Stocker les templates dans GG-Project de manière contrôlée, ou en MongoDB si besoin de versionner côté données.
+- [x] Créer/adapter un renderer TypeScript qui prend un brouillon structuré et produit :
+  - `cv.tex`
+  - `letter.tex`
+- [ ] Le renderer doit préserver :
+  - structure AltaCV ;
+  - style visuel ;
+  - ordre reverse chronologique ;
+  - règles CNES 2023-2025 ;
+  - densité des expériences ;
+  - sections et blocs issus du template.
+- [x] Compiler les `.tex` avec un moteur LaTeX disponible dans l'environnement.
+- [x] Isoler la compilation dans un dossier temporaire.
+- [x] Interdire les commandes LaTeX dangereuses.
+- [x] Nettoyer les fichiers temporaires après compilation.
+- [x] Vérifier que le PDF produit commence par `%PDF`.
+- [x] Exposer les téléchargements :
+  - CV PDF ;
+  - lettre PDF ;
+  - CV `.tex` ;
+  - lettre `.tex`.
+- [x] Ajouter aperçu PDF dans `/admin/cv-agent`.
+- [x] Ajouter tests du renderer sur fixture minimale.
+- [x] Ajouter test de compilation ou mock propre si LaTeX n'est pas disponible en CI.
+- [x] Remplacer la lettre `article` générique par une lettre verrouillée dans l'identité visuelle AltaCV.
+- [ ] Aligner le renderer CV sur le template source réel :
+  - photo si requise ;
+  - liens personnels ;
+  - vraies formations professionnelles ;
+  - niveaux de langue factuels ;
+  - ressources partagées nécessaires.
+- [ ] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
+- [ ] Corriger les langues : ne pas attribuer les niveaux par position dans la liste.
+- [x] Compiler CV et lettre dès la génération.
+- [x] Ne mettre `cvDownloadReady` / `letterDownloadReady` à `true` qu'après compilation réussie.
+- [ ] Ne permettre la validation finale qu'après compilation réussie.
+- [ ] Stocker en MongoDB le statut réel de compilation, pas seulement la présence du TeX.
+
+## Phase 9 - UI admin
+
+- [x] Ajouter dans `/admin/cv-agent` un panneau `Import archive locale`.
+- [ ] Afficher :
+  - état de la connaissance Mongo ;
+  - dernier import ;
+  - nombre de faits ;
+  - nombre de compétences ;
+  - nombre de CV historiques ;
+  - erreurs/entrées ignorées.
+- [x] Ajouter bouton `Importer ZIP`.
+- [x] Ajouter mode `dry-run`.
+- [ ] Ajouter confirmation avant remplacement d'un snapshot.
+- [ ] Ne pas afficher de données privées longues par défaut.
+- [ ] Ajouter dans le workflow candidature :
+  - preview du CV généré ;
+  - preview PDF de la lettre, pas seulement le corps texte ;
+  - téléchargement PDF ;
+  - téléchargement TeX ;
+  - bouton régénérer après consigne ;
+  - validation explicite avant génération finale.
+- [ ] Afficher les CV historiques sélectionnés pour l'offre.
+- [ ] Afficher clairement les preuves et décisions du matching déterministe.
+
+## Phase 10 - Tests
+
+- [ ] Tests unitaires API :
+  - filtrage ZIP ; [x]
+  - parsing JSON seed ;
+  - parsing profil connaissance ;
+  - parsing YAML ;
+  - import SQLite ;
+  - import CV `.tex` ; [x]
+  - idempotence ;
+  - refus chemins dangereux. [x]
+- [ ] Tests front :
+  - bouton import ; [x]
+  - état import ; [x]
+  - erreurs ;
+  - dry-run.
+- [ ] Typecheck front/API.
+- [ ] Test de non-régression : l'agent ne contacte pas GitHub sans configuration explicite.
+- [ ] Tests de génération :
+  - contenu structuré vers `.tex` ;
+  - nommage fichiers ;
+  - téléchargement TeX ;
+  - téléchargement PDF ;
+  - refus d'un brouillon trop pauvre ;
+  - refus d'un CV sans assez de références historiques.
+
+## Phase 11 - Nettoyage de sécurité
+
+- [ ] Vérifier et supprimer le fichier accidentel `personal-cloud-api/noop` s'il existe.
+- [ ] Vérifier qu'aucun secret `.env` du ZIP n'est importé.
+- [ ] Vérifier qu'aucun PDF/image du ZIP n'est importé.
+- [ ] Vérifier qu'aucune donnée privée n'est ajoutée en dur dans le code.
+- [ ] Documenter la procédure d'import local.
+- [ ] Documenter la procédure de suppression/rebuild de la connaissance Mongo.
+- [ ] Documenter la chaîne LaTeX/PDF :
+  - dépendances système ;
+  - moteur utilisé ;
+  - limites de sécurité ;
+  - emplacement temporaire ;
+  - stratégie CI.
