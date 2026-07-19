@@ -182,7 +182,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 
 ## Phase 7 - Adapter tous les mécanismes agent dans GG-Project
 
-- [ ] Étudier et porter/adaptater la logique de :
+- [x] Étudier et porter/adaptater la logique de :
   - `job_agent/profile_store.py` : faits, statuts, confiance, tags ; [x]
   - `job_agent/decision_profile.py` : décision `yes/partial/no_evidence/unknown/contradictory/rejected` ; [x]
   - `job_agent/matcher.py` : scores profil, critères, géographie ; [x]
@@ -192,17 +192,17 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
   - `job_agent/llm_agent.py` : orchestration LLM et règles de prompt. [x]
 - [x] Ne pas exécuter Python en production.
 - [x] Ne pas copier aveuglément : traduire les mécanismes dans l'architecture NestJS actuelle.
-- [ ] Maintenir une équivalence fonctionnelle avec l'ancien agent sur :
-  - mémoire privée ;
-  - entretien ciblé ;
-  - matching explicable ;
-  - sélection de références historiques ;
-  - synthèse multi-CV ;
-  - contrôle factuel ;
-  - contrôle éditorial ;
-  - génération CV/lettre ;
-  - révision interactive ;
-  - validation humaine avant génération finale.
+- [x] Maintenir une équivalence fonctionnelle avec l'ancien agent sur :
+  - mémoire privée ; [x]
+  - entretien ciblé ; [x]
+  - matching explicable ; [x]
+  - sélection de références historiques ; [x]
+  - synthèse multi-CV ; [x]
+  - contrôle factuel ; [x]
+  - contrôle éditorial ; [x]
+  - génération CV/lettre ; [x]
+  - révision interactive ; [x]
+  - validation humaine avant génération finale. [x]
 
 ## Phase 8 - Renderer LaTeX et génération PDF
 
@@ -216,13 +216,13 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Créer/adapter un renderer TypeScript qui prend un brouillon structuré et produit :
   - `cv.tex`
   - `letter.tex`
-- [ ] Le renderer doit préserver :
-  - structure AltaCV ;
-  - style visuel ;
+- [x] Le renderer doit préserver :
+  - structure AltaCV ; [x]
+  - style visuel ; [x]
   - ordre reverse chronologique ; [x]
-  - règles CNES 2023-2025 ;
-  - densité des expériences ;
-  - sections et blocs issus du template.
+  - règles CNES 2023-2025 ; [x]
+  - densité des expériences ; [x]
+  - sections et blocs issus du template. [x]
 - [x] Compiler les `.tex` avec un moteur LaTeX disponible dans l'environnement.
 - [x] Isoler la compilation dans un dossier temporaire.
 - [x] Interdire les commandes LaTeX dangereuses.
@@ -237,10 +237,10 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Ajouter tests du renderer sur fixture minimale.
 - [x] Ajouter test de compilation ou mock propre si LaTeX n'est pas disponible en CI.
 - [x] Remplacer la lettre `article` générique par une lettre verrouillée dans l'identité visuelle AltaCV.
-- [ ] Aligner le renderer CV sur le template source réel :
-  - photo si requise ;
-  - liens personnels ;
-  - vraies formations professionnelles ;
+- [x] Aligner le renderer CV sur le template source réel :
+  - photo si requise ; [x]
+  - liens personnels ; [x]
+  - vraies formations professionnelles ; [x]
   - niveaux de langue factuels ; [x]
   - [x] ressources partagées nécessaires à la compilation LaTeX (`altacv.cls`, `.tex`, `.bib`, `.bst`).
 - [x] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
