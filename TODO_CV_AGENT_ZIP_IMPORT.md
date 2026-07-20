@@ -147,6 +147,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 ## Phase 5 - Importer l'ancien SQLite
 
 - [x] Lire `data/profile.db` depuis le ZIP sans l'écrire durablement dans le repo.
+- [x] Documenter la règle SQLite : toutes les bases SQLite sont refusées, sauf `data/profile.db`, traitée séparément comme mémoire historique à migrer.
 - [x] Importer tables utiles :
   - `facts` [x]
   - `fact_tags` [x]
@@ -216,13 +217,14 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Créer/adapter un renderer TypeScript qui prend un brouillon structuré et produit :
   - `cv.tex`
   - `letter.tex`
-- [x] Le renderer doit préserver :
+- [ ] Le renderer doit préserver :
   - structure AltaCV ; [x]
   - style visuel ; [x]
   - ordre reverse chronologique ; [x]
   - règles CNES 2023-2025 ; [x]
   - densité des expériences ; [x]
-  - sections et blocs issus du template source exact. [x]
+  - sections et blocs issus du template source exact. [ ]
+  - validation visuelle du PDF généré face aux CV AltaCV historiques. [ ]
 - [x] Compiler les `.tex` avec un moteur LaTeX disponible dans l'environnement.
 - [x] Isoler la compilation dans un dossier temporaire.
 - [x] Interdire les commandes LaTeX dangereuses.
@@ -237,12 +239,13 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Ajouter tests du renderer sur fixture minimale.
 - [x] Ajouter test de compilation ou mock propre si LaTeX n'est pas disponible en CI.
 - [x] Remplacer la lettre `article` générique par une lettre verrouillée dans l'identité visuelle AltaCV.
-- [x] Aligner le renderer CV sur le template source réel :
+- [ ] Aligner le renderer CV sur le template source réel :
   - photo si requise ; [x]
   - liens personnels ; [x]
   - vraies formations professionnelles ; [x]
   - niveaux de langue factuels ; [x]
   - [x] ressources partagées nécessaires à la compilation LaTeX (`altacv.cls`, `.tex`, `.bib`, `.bst`).
+  - éviter la reconstruction canonique des sections quand le template source fournit déjà des blocs utilisables. [ ]
 - [x] Corriger `Professional Training` : ne pas le remplir avec `profile.interests`.
 - [x] Corriger les langues : ne pas attribuer les niveaux par position dans la liste.
 - [x] Compiler CV et lettre dès la génération.
@@ -267,6 +270,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 - [x] Ajouter dans le workflow candidature :
   - preview du CV généré ; [x]
   - preview PDF de la lettre, pas seulement le corps texte ; [x]
+  - ouvrir automatiquement l'aperçu lettre après génération/révision quand une lettre est incluse ; [x]
   - téléchargement PDF ; [x]
   - téléchargement TeX ; [x]
   - bouton régénérer après consigne ; [x]
