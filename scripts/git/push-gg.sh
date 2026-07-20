@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-SUBMODULES=(personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared)
+SUBMODULES=(GG-API GG-Front GG-Infra GG-Shared)
 
 git status --porcelain | grep -q . || { echo "clean"; exit 0; }
 

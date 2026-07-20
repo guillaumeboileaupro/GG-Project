@@ -6,11 +6,11 @@ Utiliser ce skill pour toute tâche qui touche à l'organisation du monorepo, au
 
 Le dépôt racine orchestre:
 
-- `personal-cloud-infra`
-- `personal-cloud-api`
-- `personal-cloud-front`
-- `personal-cloud-ai`
-- `personal-cloud-shared`
+- `GG-Infra`
+- `GG-API`
+- `GG-Front`
+- `GG-AI`
+- `GG-Shared`
 - `scripts`
 
 La racine doit rester le point d'entrée opérationnel.

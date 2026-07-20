@@ -1,7 +1,7 @@
 # Detection And Monitoring
 
 Date: 2026-07-12
-Scope: `GG-Project` root + `personal-cloud-api` + `personal-cloud-infra`
+Scope: `GG-Project` root + `GG-API` + `GG-Infra`
 
 ## Objectif
 
@@ -24,10 +24,10 @@ La chaîne de détection existe déjà, mais elle est hétérogène :
 
 Source :
 
-- `personal-cloud-api/src/main.ts`
-- `personal-cloud-api/src/common/security.middleware.ts`
-- `personal-cloud-api/src/auth/auth.service.ts`
-- `personal-cloud-api/src/common/security-event.service.ts`
+- `GG-API/src/main.ts`
+- `GG-API/src/common/security.middleware.ts`
+- `GG-API/src/auth/auth.service.ts`
+- `GG-API/src/common/security-event.service.ts`
 
 Chaîne :
 
@@ -59,10 +59,10 @@ Conservation :
 
 Source :
 
-- `personal-cloud-api/src/common/error-logging.filter.ts`
-- `personal-cloud-api/src/files/filters/multer-exception.filter.ts`
-- `personal-cloud-api/src/main.ts`
-- `personal-cloud-api/src/common/error-log.service.ts`
+- `GG-API/src/common/error-logging.filter.ts`
+- `GG-API/src/files/filters/multer-exception.filter.ts`
+- `GG-API/src/main.ts`
+- `GG-API/src/common/error-log.service.ts`
 
 Chaîne :
 
@@ -124,7 +124,7 @@ Sources actuelles :
 
 Sources :
 
-- `personal-cloud-infra/admin-console/admin_console.py`
+- `GG-Infra/admin-console/admin_console.py`
 - `scripts/security/admin_console_review.sh`
 - `scripts/security/install_admin_console_review_cron.sh`
 

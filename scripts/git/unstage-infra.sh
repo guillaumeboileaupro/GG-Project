@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd personal-cloud-infra
+cd GG-Infra
 git restore --staged .
 git status --porcelain

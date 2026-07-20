@@ -18,7 +18,7 @@ Concrètement, les chemins suivants sont rejetés :
 
 ## Modèle 1: module `files`
 
-Référence : [files.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/files/files.service.ts)
+Référence : [files.service.ts](/home/gboileau/GG-Project/GG-API/src/files/files.service.ts)
 
 Le module `files` travaille dans un espace par utilisateur sous `STORAGE_ROOT`, typiquement :
 
@@ -42,10 +42,10 @@ Effet de sécurité :
 
 Références :
 
-- [storage.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/storage/storage.service.ts)
-- [storage-path.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/storage-path.ts)
-- [storage-volumes.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/storage-volumes.ts)
-- [drive.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/drive/drive.service.ts)
+- [storage.service.ts](/home/gboileau/GG-Project/GG-API/src/storage/storage.service.ts)
+- [storage-path.ts](/home/gboileau/GG-Project/GG-API/src/common/storage-path.ts)
+- [storage-volumes.ts](/home/gboileau/GG-Project/GG-API/src/common/storage-volumes.ts)
+- [drive.service.ts](/home/gboileau/GG-Project/GG-API/src/drive/drive.service.ts)
 
 Ici, l'application manipule un couple :
 

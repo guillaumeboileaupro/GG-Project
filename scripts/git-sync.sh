@@ -4,10 +4,10 @@ set -euo pipefail
 msg="${1:-}"
 
 services=(
-  personal-cloud-api
-  personal-cloud-front
-  personal-cloud-infra
-  personal-cloud-shared
+  GG-API
+  GG-Front
+  GG-Infra
+  GG-Shared
 )
 
 for d in "${services[@]}"; do

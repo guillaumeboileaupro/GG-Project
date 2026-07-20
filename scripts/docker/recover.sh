@@ -36,12 +36,12 @@ find_compose_file() {
     echo "$COMPOSE_FILE"
     return 0
   fi
-  if [[ -f "personal-cloud-infra/docker-compose.local.yml" ]]; then
-    echo "personal-cloud-infra/docker-compose.local.yml"
+  if [[ -f "GG-Infra/docker-compose.local.yml" ]]; then
+    echo "GG-Infra/docker-compose.local.yml"
     return 0
   fi
-  if [[ -f "personal-cloud-infra/docker-compose.yml" ]]; then
-    echo "personal-cloud-infra/docker-compose.yml"
+  if [[ -f "GG-Infra/docker-compose.yml" ]]; then
+    echo "GG-Infra/docker-compose.yml"
     return 0
   fi
   if [[ -f "docker-compose.yml" ]]; then

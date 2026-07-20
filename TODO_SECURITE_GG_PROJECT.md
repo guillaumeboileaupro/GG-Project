@@ -1,4 +1,4 @@
-# TODO sécurité — GG-project / personal-cloud-api
+# TODO sécurité — GG-project / GG-API
 
 ## Priorité immédiate — suite audit/pentest du 2026-07-12
 
@@ -11,7 +11,7 @@ Constat du `2026-07-12` :
 - [x] `make network-exposure-check` : `PASS`
 - [x] `make security-audit` sans stack active : aucun conteneur `gg-project` actif
 - [x] `make domain-dns-check` en local : `WARN` non bloquant
-- [x] `INFRA_ENV_FILE=personal-cloud-infra/.env.prod make domain-dns-check` : `FAIL` sur `api.gg-project.fr`
+- [x] `INFRA_ENV_FILE=GG-Infra/.env.prod make domain-dns-check` : `FAIL` sur `api.gg-project.fr`
 - [x] `make pentest-final` : `FAIL`
 
 Etat reel a traiter :
@@ -62,7 +62,7 @@ Le but n'est pas seulement d'augmenter la couverture Jest. Le but est de verroui
 
 ## État actuel
 
-Il n'y a pas de vrai `TODO` / `FIXME` dans les tests du `personal-cloud-api`.
+Il n'y a pas de vrai `TODO` / `FIXME` dans les tests du `GG-API`.
 
 Aucun test désactivé n'a été identifié :
 
@@ -84,14 +84,14 @@ npm test -- --runInBand
 Le fichier ouvert actuellement est déjà couvert et vert :
 
 ```text
-/home/gboileau/GG-Project/personal-cloud-api/src/common/current-user.decorator.spec.ts
+/home/gboileau/GG-Project/GG-API/src/common/current-user.decorator.spec.ts
 ```
 
 ### État réel observé au 2026-07-09
 
 Cet état remplace les chiffres historiques ci-dessus quand il faut décider du prochain lot.
 
-- Suite backend réellement verte : `37` suites, `379` tests, via `cd personal-cloud-api && npm test -- --runInBand`.
+- Suite backend réellement verte : `37` suites, `379` tests, via `cd GG-API && npm test -- --runInBand`.
 - `jest.config.js` contient maintenant un `collectCoverageFrom` progressif centré sur les fichiers exécutables critiques.
 - Le backlog sécurité n'est donc pas vide, mais il est désormais plus avancé que le texte historique du TODO.
 
@@ -144,7 +144,7 @@ Les domaines les moins couverts en volume sont :
 Point important : la couverture actuelle n'est pas globale, car :
 
 ```text
-/home/gboileau/GG-Project/personal-cloud-api/jest.config.js
+/home/gboileau/GG-Project/GG-API/jest.config.js
 ```
 
 ne contenait pas encore de `collectCoverageFrom` dans son etat historique.
@@ -249,16 +249,16 @@ Tâches :
 Fichiers probables :
 
 ```text
-personal-cloud-api/src/files/*
-personal-cloud-api/src/storage/*
-personal-cloud-api/src/drive/*
-personal-cloud-api/src/shares/*
+GG-API/src/files/*
+GG-API/src/storage/*
+GG-API/src/drive/*
+GG-API/src/shares/*
 ```
 
 Validation :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
@@ -299,9 +299,9 @@ Tâches :
 Fichiers probables :
 
 ```text
-personal-cloud-api/src/config*
-personal-cloud-api/src/main.ts
-personal-cloud-api/.env.example
+GG-API/src/config*
+GG-API/src/main.ts
+GG-API/.env.example
 scripts/**
 Makefile
 ```
@@ -311,7 +311,7 @@ Validation :
 ```bash
 make env-audit
 make security-audit
-cd personal-cloud-api && npm test -- --runInBand
+cd GG-API && npm test -- --runInBand
 ```
 
 Critère de sortie :
@@ -351,16 +351,16 @@ Tâches :
 Fichiers probables :
 
 ```text
-personal-cloud-api/src/auth/*
-personal-cloud-api/src/common/*guard*
-personal-cloud-api/src/common/*strategy*
-personal-cloud-front/src/app/core/auth/*
+GG-API/src/auth/*
+GG-API/src/common/*guard*
+GG-API/src/common/*strategy*
+GG-Front/src/app/core/auth/*
 ```
 
 Validation :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
@@ -399,15 +399,15 @@ Tâches :
 Fichiers probables :
 
 ```text
-personal-cloud-api/src/admin/*
-personal-cloud-api/src/users/*
-personal-cloud-api/src/auth/*guard*
+GG-API/src/admin/*
+GG-API/src/users/*
+GG-API/src/auth/*guard*
 ```
 
 Validation :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
@@ -441,7 +441,7 @@ Tâches :
 Validation :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
@@ -477,7 +477,7 @@ Tâches :
 Validation :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
@@ -511,7 +511,7 @@ Tâches :
 Fichiers probables :
 
 ```text
-personal-cloud-infra/**
+GG-Infra/**
 docker-compose*.yml
 traefik/**
 Makefile
@@ -582,7 +582,7 @@ Tâches Codex :
 Prompt direct :
 
 ```text
-Tu travailles sur GG-Project, dans personal-cloud-api.
+Tu travailles sur GG-Project, dans GG-API.
 Lis AGENT.md puis TODO_SECURITE_GG_PROJECT.md.
 
 Session 1 : sécurité fichiers / path traversal.
@@ -605,7 +605,7 @@ Tests attendus :
 - refus de delete hors racine si le service le permet.
 
 Ne fais aucun reset, aucune suppression de données, aucun appel réseau réel.
-Lance ensuite : cd personal-cloud-api && npm test -- --runInBand.
+Lance ensuite : cd GG-API && npm test -- --runInBand.
 ```
 
 Critère de sortie : suite API complète verte et tests sécurité ajoutés sur un flux fichier central.
@@ -645,7 +645,7 @@ Objectif : verrouiller les flux auth.
 Prompt direct :
 
 ```text
-Tu travailles dans personal-cloud-api.
+Tu travailles dans GG-API.
 Session 3 : auth / refresh / logout / cookies / CSRF.
 
 Lis auth.service, auth.controller, guards et stratégies.
@@ -671,7 +671,7 @@ Objectif : empêcher l'accès admin non autorisé.
 Prompt direct :
 
 ```text
-Tu travailles dans personal-cloud-api.
+Tu travailles dans GG-API.
 Session 4 : admin / rôles / permissions.
 
 Lis admin.controller, users.service et les guards de rôle.
@@ -694,7 +694,7 @@ Objectif : empêcher la fuite de secrets et tokens.
 Prompt direct :
 
 ```text
-Tu travailles dans personal-cloud-api.
+Tu travailles dans GG-API.
 Session 5 : services sensibles Vault / Google / Mail.
 
 Lis vault.service, vaultwarden-bridge.service, mail/google.service et public-contact.service.
@@ -718,7 +718,7 @@ Objectif : limiter les risques d'abus et d'écriture dangereuse.
 Prompt direct :
 
 ```text
-Tu travailles dans personal-cloud-api.
+Tu travailles dans GG-API.
 Session 6 : upload sécurisé.
 
 Lis les controllers/services d'upload.
@@ -746,7 +746,7 @@ Prompt direct :
 Tu travailles sur l'infra GG-Project.
 Session 7 : exposition réseau / Traefik / modules optionnels.
 
-Lis docker-compose, personal-cloud-infra, traefik et Makefile.
+Lis docker-compose, GG-Infra, traefik et Makefile.
 Vérifie :
 - ports exposés ;
 - Swagger non public en prod ;
@@ -792,7 +792,7 @@ Cette shortlist reste utile, mais elle passe après la phase fichiers/path trave
 ### 1. `security.middleware.ts`
 
 ```text
-/home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts
+/home/gboileau/GG-Project/GG-API/src/common/security.middleware.ts
 ```
 
 Priorité maximale pour les headers et protections HTTP.
@@ -924,21 +924,21 @@ Codex doit fournir :
 Commande minimum à lancer après chaque ajout de tests API :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
 Si un seul fichier de test est ajouté, lancer aussi un test ciblé quand possible, par exemple :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- security.middleware.spec.ts --runInBand
 ```
 
 ou :
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- users.service.spec.ts --runInBand
 ```
 

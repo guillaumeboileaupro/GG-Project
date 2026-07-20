@@ -5,19 +5,19 @@ This repository includes an additive HTTPS-based personal file manager (NAS Web 
 ## Run the stack
 
 1. Ensure environment files exist:
-   - `personal-cloud-infra/.env` (required)
-   - optional local override: `personal-cloud-infra/.env.local`
-   - `personal-cloud-api/.env` (optional for local API-only runs)
+   - `GG-Infra/.env` (required)
+   - optional local override: `GG-Infra/.env.local`
+   - `GG-API/.env` (optional for local API-only runs)
 2. Start infrastructure:
-   - `cd personal-cloud-infra`
+   - `cd GG-Infra`
    - `docker compose --env-file .env -f docker-compose.yml up -d --build`
 3. Open app and API:
    - Front: `http://app.localhost`
    - API: `http://api.localhost`
 
 Local orchestration (`make up`) uses:
-- `personal-cloud-infra/.env.local` when present
-- otherwise `personal-cloud-infra/.env`
+- `GG-Infra/.env.local` when present
+- otherwise `GG-Infra/.env`
 
 You can print effective values used by the API with:
 - `make print-api-env`
@@ -25,7 +25,7 @@ You can print effective values used by the API with:
 ## Tests
 
 Frontend:
-- `cd personal-cloud-front`
+- `cd GG-Front`
 - `npm run test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 - `npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 
@@ -35,16 +35,16 @@ Notes:
 - les rapports de couverture restent locaux et ne doivent pas être commités
 
 API:
-- `cd personal-cloud-api`
+- `cd GG-API`
 - `npm test`
 - `npm run test:cov`
 
 Shared:
-- `cd personal-cloud-shared`
+- `cd GG-Shared`
 - `npm test`
 
 Notes:
-- `personal-cloud-shared` a maintenant une base de tests runtime légère, centrée sur le code exécutable réel du package
+- `GG-Shared` a maintenant une base de tests runtime légère, centrée sur le code exécutable réel du package
 - une grande partie du package reste purement typée, donc la couverture utile y est mécaniquement plus limitée au runtime exporté
 - lancer les tests depuis le sous-repo concerné pour éviter de mélanger les dépendances et les rapports
 
@@ -74,10 +74,10 @@ On the target machine:
 ## Required env vars
 
 Runtime configuration files:
-- `personal-cloud-infra/.env`
-- `personal-cloud-infra/.env.local` (optional override)
-- `personal-cloud-infra/.env.prod` (production)
-- `personal-cloud-api/.env` (optional API-only local runs)
+- `GG-Infra/.env`
+- `GG-Infra/.env.local` (optional override)
+- `GG-Infra/.env.prod` (production)
+- `GG-API/.env` (optional API-only local runs)
 
 File feature variables:
 - `STORAGE_ROOT` (default `/data`)
@@ -171,8 +171,8 @@ Behind Traefik (`/api`):
 This repository is prepared for future self-hosting without changing application code later.
 
 Environment separation:
-- local dev: `personal-cloud-infra/.env.local` (optional, falls back to `.env`)
-- production: `personal-cloud-infra/.env.prod`
+- local dev: `GG-Infra/.env.local` (optional, falls back to `.env`)
+- production: `GG-Infra/.env.prod`
 
 Required production variables:
 - `DOMAIN_BASE` (example: `gg-project.fr`)
@@ -196,7 +196,7 @@ IP strategy:
 - no cloud-provider assumption is required
 
 Production start:
-1. Create `personal-cloud-infra/.env.prod` with production values.
+1. Create `GG-Infra/.env.prod` with production values.
 2. Fill production values and strong secrets.
 3. `make up-prod`
 4. Enable optional prod modules only when needed:
@@ -211,7 +211,7 @@ Production HTTPS:
 - enabled only in prod stack (`make up-prod`)
 - HTTP automatically redirects to HTTPS
 - Let's Encrypt certificates are auto-issued and renewed
-- ACME state is persisted at `personal-cloud-infra/traefik/acme/acme.json`
+- ACME state is persisted at `GG-Infra/traefik/acme/acme.json`
 - Vaultwarden is no longer started by default in prod; it is behind the Compose profile `vault`
 
 Local behavior remains unchanged:
@@ -259,10 +259,10 @@ This section complements the existing docs and details what each `make` target d
 
 ### Core variables used by Makefile
 - `COMPOSE`: defaults to `docker compose`.
-- `COMPOSE_FILE`: first existing file among `personal-cloud-infra/docker-compose.local.yml`, `personal-cloud-infra/docker-compose.yml`, `docker-compose.yml`.
-- `INFRA_ENV_FILE`: `personal-cloud-infra/.env.local` if present, otherwise `personal-cloud-infra/.env`.
-- `INFRA_ENV_FILE_PROD`: `personal-cloud-infra/.env.prod`.
-- `COMPOSE_FILE_PROD`: `personal-cloud-infra/docker-compose.prod.yml`.
+- `COMPOSE_FILE`: first existing file among `GG-Infra/docker-compose.local.yml`, `GG-Infra/docker-compose.yml`, `docker-compose.yml`.
+- `INFRA_ENV_FILE`: `GG-Infra/.env.local` if present, otherwise `GG-Infra/.env`.
+- `INFRA_ENV_FILE_PROD`: `GG-Infra/.env.prod`.
+- `COMPOSE_FILE_PROD`: `GG-Infra/docker-compose.prod.yml`.
 
 ### Make command logging and UI
 - Every `make <target>` recipe is wrapped by `scripts/make/run_logged_target.sh`.
@@ -276,16 +276,16 @@ This section complements the existing docs and details what each `make` target d
 
 ### Android APK (Capacitor)
 - `make apk-init`
-  - installs Capacitor packages in `personal-cloud-front`
+  - installs Capacitor packages in `GG-Front`
   - creates `capacitor.config.ts` if missing
-  - adds Android platform (`personal-cloud-front/android`) if missing
+  - adds Android platform (`GG-Front/android`) if missing
 - `make apk-sync`
   - runs Angular production build then `npx cap sync android`
-  - fixes the common error: missing `dist/personal-cloud-front/browser/index.html`
+  - fixes the common error: missing `dist/GG-Front/browser/index.html`
 - `make apk-build`
   - runs `apk-sync`, then `./gradlew assembleDebug`
   - uses local Gradle cache in `.gradle/apk-gradle-home`
-  - output: `personal-cloud-front/android/app/build/outputs/apk/debug/app-debug.apk`
+  - output: `GG-Front/android/app/build/outputs/apk/debug/app-debug.apk`
 - `make apk-release`
   - runs `apk-sync`, then `./gradlew assembleRelease`
   - output: unsigned release APK in `.../release/app-release-unsigned.apk`
@@ -319,7 +319,7 @@ This section complements the existing docs and details what each `make` target d
   - requires `ENV=production`
   - runs `make env-audit` equivalent on `.env.prod` before startup
   - ensures external prod networks/volumes exist
-  - ensures `personal-cloud-infra/traefik/acme/acme.json` exists with secure permissions
+  - ensures `GG-Infra/traefik/acme/acme.json` exists with secure permissions
   - starts prod compose files in detached mode with build
 - `make down-prod`: stops prod stack.
 - `make restart-prod`: `down-prod` then `up-prod`.
@@ -458,8 +458,8 @@ This section complements the existing docs and details what each `make` target d
 - `make git-commit-all`: commit changes in each submodule with one message.
 - `make git-push-all`: pushes submodules then root repo (fails if dirty).
 - `make git-push-gg`: commits/pushes selected root/tooling files and submodule pointers.
-- `make git-dirty-infra`: porcelain status only for `personal-cloud-infra`.
-- `make git-dirty-shared`: porcelain status only for `personal-cloud-shared`.
+- `make git-dirty-infra`: porcelain status only for `GG-Infra`.
+- `make git-dirty-shared`: porcelain status only for `GG-Shared`.
 - `make git-stash-list`: list stashes for infra/shared.
 - `make git-stash-infra`: stash infra work.
 - `make git-stash-shared`: stash shared work.

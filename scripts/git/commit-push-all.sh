@@ -7,10 +7,10 @@ MSG="${1:-}"
 [ -n "$MSG" ] || { echo "${RED}ERROR: msg is required${NC}"; exit 1; }
 
 repos=(
-  personal-cloud-api:main
-  personal-cloud-front:master
-  personal-cloud-infra:main
-  personal-cloud-shared:main
+  GG-API:main
+  GG-Front:master
+  GG-Infra:main
+  GG-Shared:main
 )
 
 fix_origin() {

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Load .env if present (so users don't have to export vars manually)
-ENV_FILE="personal-cloud-infra/.env"
+ENV_FILE="GG-Infra/.env"
 if [[ -f "$ENV_FILE" ]]; then
   set -a
   # shellcheck disable=SC1090
@@ -13,7 +13,7 @@ fi
 PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
 # Volume mongo du compose local
 MONGO_VOLUME="${MONGO_VOLUME:-${PROJECT}_mongo_data}"
-VOLUME_FROM_COMPOSE="$(docker compose -f "${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}" config 2>/dev/null | awk '
+VOLUME_FROM_COMPOSE="$(docker compose -f "${COMPOSE_FILE:-GG-Infra/docker-compose.local.yml}" config 2>/dev/null | awk '
   $0 ~ /^volumes:/ {invol=1; next}
   invol && $0 ~ /^[^ ]/ {invol=0}
   invol && $0 ~ /^  mongo_data:/ {found=1; next}

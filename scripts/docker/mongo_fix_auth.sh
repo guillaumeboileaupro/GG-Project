@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Makefile sets COMPOSE_FILE already; fallback if not.
-COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
+COMPOSE_FILE="${COMPOSE_FILE:-GG-Infra/docker-compose.local.yml}"
 COMPOSE=(docker compose)
 
 trim_wrapped_quotes() {
@@ -30,10 +30,10 @@ read_env_value() {
 # Load required values from env file without sourcing (safe for spaces/special chars).
 ENV_FILE="${INFRA_ENV_FILE:-}"
 if [[ -z "$ENV_FILE" || ! -f "$ENV_FILE" ]]; then
-  if [[ -f "personal-cloud-infra/.env.local" ]]; then
-    ENV_FILE="personal-cloud-infra/.env.local"
-  elif [[ -f "personal-cloud-infra/.env" ]]; then
-    ENV_FILE="personal-cloud-infra/.env"
+  if [[ -f "GG-Infra/.env.local" ]]; then
+    ENV_FILE="GG-Infra/.env.local"
+  elif [[ -f "GG-Infra/.env" ]]; then
+    ENV_FILE="GG-Infra/.env"
   elif [[ -f ".env" ]]; then
     ENV_FILE=".env"
   fi

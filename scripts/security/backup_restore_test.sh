@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${ROOT_DIR}"
 
 PROJECT="${COMPOSE_PROJECT_NAME:-gg-project}"
-INFRA_ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f personal-cloud-infra/.env.local ]]; then echo personal-cloud-infra/.env.local; else echo personal-cloud-infra/.env; fi)}"
+INFRA_ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f GG-Infra/.env.local ]]; then echo GG-Infra/.env.local; else echo GG-Infra/.env; fi)}"
 BACKUP_ROOT="${BACKUP_ROOT:-${ROOT_DIR}/docs/backups}"
 SNAPSHOT_PATH="${BACKUP_SNAPSHOT:-}"
 MONGO_CONTAINER="${PROJECT}_mongo"
@@ -54,7 +54,7 @@ env_value() {
 
 MONGO_USER="$(env_value MONGO_INITDB_ROOT_USERNAME admin)"
 MONGO_PASS="$(env_value MONGO_INITDB_ROOT_PASSWORD change_me)"
-MONGO_DB="$(env_value MONGO_DB personal_cloud)"
+MONGO_DB="$(env_value MONGO_DB gg_project)"
 TEST_DB="restore_smoke_$(date +%s)"
 
 if [[ -z "${TEST_DB}" || "${TEST_DB}" == "${MONGO_DB}" ]]; then

@@ -92,14 +92,14 @@ Routes protegees par `JwtAuthGuard + AdminOnlyGuard` :
 
 ### Publics ou partiellement publics
 
-- [auth.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/auth/auth.controller.ts)
-- [health.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/health/health.controller.ts)
-- [public-contact.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/public-contact/public-contact.controller.ts)
-- [public-shares.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/shares/public-shares.controller.ts)
-- [cv-public.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/cv/cv-public.controller.ts)
-- [oauth.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/oauth.controller.ts)
-- [contacts-google.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/contacts/contacts-google.controller.ts)
-- [cv-linkedin.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/cv/cv-linkedin.controller.ts)
+- [auth.controller.ts](/home/gboileau/GG-Project/GG-API/src/auth/auth.controller.ts)
+- [health.controller.ts](/home/gboileau/GG-Project/GG-API/src/health/health.controller.ts)
+- [public-contact.controller.ts](/home/gboileau/GG-Project/GG-API/src/public-contact/public-contact.controller.ts)
+- [public-shares.controller.ts](/home/gboileau/GG-Project/GG-API/src/shares/public-shares.controller.ts)
+- [cv-public.controller.ts](/home/gboileau/GG-Project/GG-API/src/cv/cv-public.controller.ts)
+- [oauth.controller.ts](/home/gboileau/GG-Project/GG-API/src/mail/oauth.controller.ts)
+- [contacts-google.controller.ts](/home/gboileau/GG-Project/GG-API/src/contacts/contacts-google.controller.ts)
+- [cv-linkedin.controller.ts](/home/gboileau/GG-Project/GG-API/src/cv/cv-linkedin.controller.ts)
 
 ### Prives utilisateur
 
@@ -107,65 +107,65 @@ Routes protegees par `JwtAuthGuard + AdminOnlyGuard` :
 
 ### Admin
 
-- [admin.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/admin/admin.controller.ts)
-- endpoints helper admin dans [cv.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/cv/cv.controller.ts)
+- [admin.controller.ts](/home/gboileau/GG-Project/GG-API/src/admin/admin.controller.ts)
+- endpoints helper admin dans [cv.controller.ts](/home/gboileau/GG-Project/GG-API/src/cv/cv.controller.ts)
 
 ## Guards et strategies auth
 
-- [jwt-auth.guard.ts](/home/gboileau/GG-Project/personal-cloud-api/src/auth/jwt-auth.guard.ts)
-- [refresh-auth.guard.ts](/home/gboileau/GG-Project/personal-cloud-api/src/auth/refresh-auth.guard.ts)
-- [admin.guard.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/admin.guard.ts)
-- [csrf.guard.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/csrf.guard.ts)
-- [jwt.strategy.ts](/home/gboileau/GG-Project/personal-cloud-api/src/auth/jwt.strategy.ts)
-- [refresh.strategy.ts](/home/gboileau/GG-Project/personal-cloud-api/src/auth/refresh.strategy.ts)
-- [security.middleware.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts)
+- [jwt-auth.guard.ts](/home/gboileau/GG-Project/GG-API/src/auth/jwt-auth.guard.ts)
+- [refresh-auth.guard.ts](/home/gboileau/GG-Project/GG-API/src/auth/refresh-auth.guard.ts)
+- [admin.guard.ts](/home/gboileau/GG-Project/GG-API/src/common/admin.guard.ts)
+- [csrf.guard.ts](/home/gboileau/GG-Project/GG-API/src/mail/csrf.guard.ts)
+- [jwt.strategy.ts](/home/gboileau/GG-Project/GG-API/src/auth/jwt.strategy.ts)
+- [refresh.strategy.ts](/home/gboileau/GG-Project/GG-API/src/auth/refresh.strategy.ts)
+- [security.middleware.ts](/home/gboileau/GG-Project/GG-API/src/common/security.middleware.ts)
 
 ## Services qui manipulent des fichiers
 
-- [files.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/files/files.service.ts)
-- [storage.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/storage/storage.service.ts)
-- [drive.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/drive/drive.service.ts)
-- [shares.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/shares/shares.service.ts)
-- [photos.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/photos/photos.service.ts)
-- [raw-develop.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/photos/raw-develop.service.ts)
-- [export.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/settings/export.service.ts)
+- [files.service.ts](/home/gboileau/GG-Project/GG-API/src/files/files.service.ts)
+- [storage.service.ts](/home/gboileau/GG-Project/GG-API/src/storage/storage.service.ts)
+- [drive.service.ts](/home/gboileau/GG-Project/GG-API/src/drive/drive.service.ts)
+- [shares.service.ts](/home/gboileau/GG-Project/GG-API/src/shares/shares.service.ts)
+- [photos.service.ts](/home/gboileau/GG-Project/GG-API/src/photos/photos.service.ts)
+- [raw-develop.service.ts](/home/gboileau/GG-Project/GG-API/src/photos/raw-develop.service.ts)
+- [export.service.ts](/home/gboileau/GG-Project/GG-API/src/settings/export.service.ts)
 
 ## Services qui manipulent secrets, tokens ou donnees personnelles
 
-- [auth.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/auth/auth.service.ts)
-- [users.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/users/users.service.ts)
-- [security.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/settings/security.service.ts)
-- [google.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/google.service.ts)
-- [google-contacts.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/contacts/google-contacts.service.ts)
-- [gmail.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/gmail.service.ts)
-- [mail-accounts.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/mail-accounts.service.ts)
-- [vault.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/vault/vault.service.ts)
-- [vaultwarden-bridge.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/vault/vaultwarden-bridge.service.ts)
-- [public-contact.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/public-contact/public-contact.service.ts)
-- [cv.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/cv/cv.service.ts)
-- [security-event.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/security-event.service.ts)
-- [error-log.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/error-log.service.ts)
+- [auth.service.ts](/home/gboileau/GG-Project/GG-API/src/auth/auth.service.ts)
+- [users.service.ts](/home/gboileau/GG-Project/GG-API/src/users/users.service.ts)
+- [security.service.ts](/home/gboileau/GG-Project/GG-API/src/settings/security.service.ts)
+- [google.service.ts](/home/gboileau/GG-Project/GG-API/src/mail/google.service.ts)
+- [google-contacts.service.ts](/home/gboileau/GG-Project/GG-API/src/contacts/google-contacts.service.ts)
+- [gmail.service.ts](/home/gboileau/GG-Project/GG-API/src/mail/gmail.service.ts)
+- [mail-accounts.service.ts](/home/gboileau/GG-Project/GG-API/src/mail/mail-accounts.service.ts)
+- [vault.service.ts](/home/gboileau/GG-Project/GG-API/src/vault/vault.service.ts)
+- [vaultwarden-bridge.service.ts](/home/gboileau/GG-Project/GG-API/src/vault/vaultwarden-bridge.service.ts)
+- [public-contact.service.ts](/home/gboileau/GG-Project/GG-API/src/public-contact/public-contact.service.ts)
+- [cv.service.ts](/home/gboileau/GG-Project/GG-API/src/cv/cv.service.ts)
+- [security-event.service.ts](/home/gboileau/GG-Project/GG-API/src/common/security-event.service.ts)
+- [error-log.service.ts](/home/gboileau/GG-Project/GG-API/src/common/error-log.service.ts)
 
 ## Fichiers de configuration et exposition
 
 ### API
 
-- [main.ts](/home/gboileau/GG-Project/personal-cloud-api/src/main.ts)
-- [config.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/config.ts)
-- [security.middleware.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts)
-- [jest.config.js](/home/gboileau/GG-Project/personal-cloud-api/jest.config.js)
-- [personal-cloud-api/.env](/home/gboileau/GG-Project/personal-cloud-api/.env)
+- [main.ts](/home/gboileau/GG-Project/GG-API/src/main.ts)
+- [config.ts](/home/gboileau/GG-Project/GG-API/src/common/config.ts)
+- [security.middleware.ts](/home/gboileau/GG-Project/GG-API/src/common/security.middleware.ts)
+- [jest.config.js](/home/gboileau/GG-Project/GG-API/jest.config.js)
+- [GG-API/.env](/home/gboileau/GG-Project/GG-API/.env)
 
 ### Infra / Docker / Traefik
 
-- [docker-compose.yml](/home/gboileau/GG-Project/personal-cloud-infra/docker-compose.yml)
-- [docker-compose.local.yml](/home/gboileau/GG-Project/personal-cloud-infra/docker-compose.local.yml)
-- [docker-compose.prod.yml](/home/gboileau/GG-Project/personal-cloud-infra/docker-compose.prod.yml)
-- [middlewares.yml](/home/gboileau/GG-Project/personal-cloud-infra/traefik/dynamic/middlewares.yml)
-- [tls-options.yml](/home/gboileau/GG-Project/personal-cloud-infra/traefik/dynamic/tls-options.yml)
-- [personal-cloud-infra/.env](/home/gboileau/GG-Project/personal-cloud-infra/.env)
-- [personal-cloud-infra/.env.local](/home/gboileau/GG-Project/personal-cloud-infra/.env.local)
-- [personal-cloud-infra/.env.prod](/home/gboileau/GG-Project/personal-cloud-infra/.env.prod)
+- [docker-compose.yml](/home/gboileau/GG-Project/GG-Infra/docker-compose.yml)
+- [docker-compose.local.yml](/home/gboileau/GG-Project/GG-Infra/docker-compose.local.yml)
+- [docker-compose.prod.yml](/home/gboileau/GG-Project/GG-Infra/docker-compose.prod.yml)
+- [middlewares.yml](/home/gboileau/GG-Project/GG-Infra/traefik/dynamic/middlewares.yml)
+- [tls-options.yml](/home/gboileau/GG-Project/GG-Infra/traefik/dynamic/tls-options.yml)
+- [GG-Infra/.env](/home/gboileau/GG-Project/GG-Infra/.env)
+- [GG-Infra/.env.local](/home/gboileau/GG-Project/GG-Infra/.env.local)
+- [GG-Infra/.env.prod](/home/gboileau/GG-Project/GG-Infra/.env.prod)
 - [Makefile](/home/gboileau/GG-Project/Makefile)
 
 ## Services optionnels exposables
@@ -191,21 +191,21 @@ Routes protegees par `JwtAuthGuard + AdminOnlyGuard` :
 
 ## Fichiers a tester en premier
 
-- [security.middleware.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts)
-- [admin.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/admin/admin.controller.ts)
-- [users.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/users/users.service.ts)
-- [vault.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/vault/vault.service.ts)
-- [mail/google.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/google.service.ts)
-- [calendar.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/calendar/calendar.service.ts)
-- [contacts/google-contacts.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/contacts/google-contacts.service.ts)
-- [gmail.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/gmail.service.ts)
-- [settings/security.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/settings/security.service.ts)
+- [security.middleware.ts](/home/gboileau/GG-Project/GG-API/src/common/security.middleware.ts)
+- [admin.controller.ts](/home/gboileau/GG-Project/GG-API/src/admin/admin.controller.ts)
+- [users.service.ts](/home/gboileau/GG-Project/GG-API/src/users/users.service.ts)
+- [vault.service.ts](/home/gboileau/GG-Project/GG-API/src/vault/vault.service.ts)
+- [mail/google.service.ts](/home/gboileau/GG-Project/GG-API/src/mail/google.service.ts)
+- [calendar.service.ts](/home/gboileau/GG-Project/GG-API/src/calendar/calendar.service.ts)
+- [contacts/google-contacts.service.ts](/home/gboileau/GG-Project/GG-API/src/contacts/google-contacts.service.ts)
+- [gmail.service.ts](/home/gboileau/GG-Project/GG-API/src/mail/gmail.service.ts)
+- [settings/security.service.ts](/home/gboileau/GG-Project/GG-API/src/settings/security.service.ts)
 
 ## Commandes de validation
 
 ```bash
-cd personal-cloud-api && npm test -- --runInBand
-cd personal-cloud-api && npm run test:cov -- --runInBand
+cd GG-API && npm test -- --runInBand
+cd GG-API && npm run test:cov -- --runInBand
 make env-audit
 make security-audit
 make network-exposure-check

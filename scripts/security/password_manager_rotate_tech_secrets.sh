@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${ROOT_DIR}"
 
-TARGET_ENV_FILE="${TARGET_ENV_FILE:-$(if [[ -f personal-cloud-infra/.env.local ]]; then echo personal-cloud-infra/.env.local; else echo personal-cloud-infra/.env; fi)}"
+TARGET_ENV_FILE="${TARGET_ENV_FILE:-$(if [[ -f GG-Infra/.env.local ]]; then echo GG-Infra/.env.local; else echo GG-Infra/.env; fi)}"
 ROTATION_WINDOW_UTC="${ROTATION_WINDOW_UTC:-02:00-03:00}"
 FORCE_ROTATION="${FORCE_ROTATION:-0}"
 ROTATE_MONGO="${ROTATE_MONGO_PASSWORD:-0}"

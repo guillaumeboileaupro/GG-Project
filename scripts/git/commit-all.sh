@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-SUBMODULES=(personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared)
+SUBMODULES=(GG-API GG-Front GG-Infra GG-Shared)
 
 msg="${1:-}"
 if [ -z "$msg" ]; then

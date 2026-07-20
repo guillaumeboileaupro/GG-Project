@@ -7,8 +7,8 @@ cd "${ROOT_DIR}"
 REPORT_DIR="${ROOT_DIR}/docs/security"
 mkdir -p "${REPORT_DIR}"
 
-ENV_FILE_LOCAL="${ROOT_DIR}/personal-cloud-infra/.env.local"
-ENV_FILE_DEFAULT="${ROOT_DIR}/personal-cloud-infra/.env"
+ENV_FILE_LOCAL="${ROOT_DIR}/GG-Infra/.env.local"
+ENV_FILE_DEFAULT="${ROOT_DIR}/GG-Infra/.env"
 if [[ -n "${INFRA_ENV_FILE:-}" ]]; then
   ENV_FILE="${INFRA_ENV_FILE}"
 elif [[ -f "${ENV_FILE_LOCAL}" ]]; then

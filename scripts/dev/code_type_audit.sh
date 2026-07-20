@@ -100,9 +100,9 @@ filter_legit_as_hits() {
 roots=("$@")
 if [[ ${#roots[@]} -eq 0 ]]; then
   candidates=(
-    "personal-cloud-api/src"
-    "personal-cloud-front/src"
-    "personal-cloud-shared/src"
+    "GG-API/src"
+    "GG-Front/src"
+    "GG-Shared/src"
   )
   for candidate in "${candidates[@]}"; do
     [[ -d "${candidate}" ]] && roots+=("${candidate}")

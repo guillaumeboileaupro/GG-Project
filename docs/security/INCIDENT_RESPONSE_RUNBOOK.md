@@ -1,7 +1,7 @@
 # Incident Response Runbook
 
 Date: 2026-07-12
-Scope: `GG-Project` root + `personal-cloud-api` + `personal-cloud-front` + `personal-cloud-infra`
+Scope: `GG-Project` root + `GG-API` + `GG-Front` + `GG-Infra`
 
 ## Objectif
 

@@ -6,14 +6,14 @@ cd "${ROOT_DIR}"
 
 INFRA_ENV_FILE="${INFRA_ENV_FILE:-}"
 if [[ -z "${INFRA_ENV_FILE}" ]]; then
-  if [[ -f "personal-cloud-infra/.env.local" ]]; then
-    INFRA_ENV_FILE="personal-cloud-infra/.env.local"
-  elif [[ -f "personal-cloud-infra/.env" ]]; then
-    INFRA_ENV_FILE="personal-cloud-infra/.env"
-  elif [[ -f "personal-cloud-infra/.env.prod" ]]; then
-    INFRA_ENV_FILE="personal-cloud-infra/.env.prod"
+  if [[ -f "GG-Infra/.env.local" ]]; then
+    INFRA_ENV_FILE="GG-Infra/.env.local"
+  elif [[ -f "GG-Infra/.env" ]]; then
+    INFRA_ENV_FILE="GG-Infra/.env"
+  elif [[ -f "GG-Infra/.env.prod" ]]; then
+    INFRA_ENV_FILE="GG-Infra/.env.prod"
   else
-    INFRA_ENV_FILE="personal-cloud-infra/.env.local"
+    INFRA_ENV_FILE="GG-Infra/.env.local"
   fi
 fi
 

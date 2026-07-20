@@ -1,7 +1,7 @@
 # Hardening Checklist
 
 Date: 2026-07-12
-Scope: `GG-Project` root + `personal-cloud-api` + `personal-cloud-infra`
+Scope: `GG-Project` root + `GG-API` + `GG-Infra`
 
 ## Objectif
 

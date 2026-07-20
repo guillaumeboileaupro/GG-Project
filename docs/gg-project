@@ -264,7 +264,7 @@ lint / typecheck
 
 3) Lint/formatage homogène (API + Front + Shared)
 
-Dans personal-cloud-api/ et personal-cloud-front/, je ne vois pas de config ESLint/Prettier (pas de .eslintrc*, .prettierrc*, etc.).
+Dans GG-API/ et GG-Front/, je ne vois pas de config ESLint/Prettier (pas de .eslintrc*, .prettierrc*, etc.).
 ➡️ Il manque typiquement :
 
 ESLint + Prettier + scripts lint, format, typecheck
@@ -273,9 +273,9 @@ hooks (optionnel) via lint-staged / husky
 
 4) Gestion des secrets / fichiers d’env : points dangereux
 
-personal-cloud-infra/.env est présent dans le ZIP. Si ce fichier contient des secrets, il ne doit normalement jamais être versionné/partagé.
+GG-Infra/.env est présent dans le ZIP. Si ce fichier contient des secrets, il ne doit normalement jamais être versionné/partagé.
 
-Dans l’API (personal-cloud-api/src/common/config.ts), plusieurs secrets ont des defaults du style "change_me" / "change_me_too" / "change_me_session".
+Dans l’API (GG-API/src/common/config.ts), plusieurs secrets ont des defaults du style "change_me" / "change_me_too" / "change_me_session".
 ➡️ Il manque des garde-fous :
 
 refuser de démarrer en production si JWT_SECRET, JWT_REFRESH_SECRET, SESSION_SECRET sont des valeurs par défaut
@@ -310,7 +310,7 @@ scripts de packaging “clean”
 
 7) Sécurité HTTP côté API (recommandé)
 
-Dans personal-cloud-api/src/main.ts, tu as :
+Dans GG-API/src/main.ts, tu as :
 
 CORS avec liste blanche ✅
 

@@ -18,9 +18,9 @@ Ce document sert de phase de cadrage. Il ne remplace pas les contrôles techniqu
 
 ### Niveau P1
 
-- `personal-cloud-api`
+- `GG-API`
   - auth, sessions, MFA, routes admin, uploads, accès croisés
-- `personal-cloud-infra`
+- `GG-Infra`
   - Traefik, exposition réseau, profils optionnels, Docker runtime
 - secrets runtime
   - `JWT_SECRET`, `REFRESH_SECRET`, `SESSION_SECRET`, secrets Mongo/Redis/Mailu/Vaultwarden/Traefik
@@ -31,7 +31,7 @@ Ce document sert de phase de cadrage. Il ne remplace pas les contrôles techniqu
 
 ### Niveau P2
 
-- `personal-cloud-front`
+- `GG-Front`
   - flux auth, callbacks OAuth, logique d'accès
 - intégrations externes
   - Google OAuth / Gmail

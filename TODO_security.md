@@ -6,11 +6,11 @@
 
 ## Etat actuel
 
-Il n'y a pas de vrai `TODO`/`FIXME` dans les tests du `personal-cloud-api`. J'ai aussi vérifié qu'il n'y a pas de tests désactivés (`it.skip`, `test.todo`, etc.).
+Il n'y a pas de vrai `TODO`/`FIXME` dans les tests du `GG-API`. J'ai aussi vérifié qu'il n'y a pas de tests désactivés (`it.skip`, `test.todo`, etc.).
 
 La suite actuelle est saine: `24` suites, `310` tests, tout passe avec `npm test -- --runInBand`.
 
-Le fichier ouvert [current-user.decorator.spec.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/current-user.decorator.spec.ts) est déjà couvert et vert.
+Le fichier ouvert [current-user.decorator.spec.ts](/home/gboileau/GG-Project/GG-API/src/common/current-user.decorator.spec.ts) est déjà couvert et vert.
 
 ## Ce que ça veut dire
 
@@ -25,7 +25,7 @@ Les domaines les moins couverts en volume sont :
 - `admin`: `7`
 - `photos`: `7`
 
-Point important: la couverture actuelle n'est pas globale, parce que [jest.config.js](/home/gboileau/GG-Project/personal-cloud-api/jest.config.js) n'a pas de `collectCoverageFrom`. Le rapport de couverture ne montre donc surtout que les fichiers déjà touchés par les tests existants.
+Point important: la couverture actuelle n'est pas globale, parce que [jest.config.js](/home/gboileau/GG-Project/GG-API/jest.config.js) n'a pas de `collectCoverageFrom`. Le rapport de couverture ne montre donc surtout que les fichiers déjà touchés par les tests existants.
 
 ## Recommandation
 
@@ -33,28 +33,28 @@ Si on veut avancer proprement, ordre conseillé :
 
 ### Sécurité / auth / accès
 
-- [security.middleware.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts)
+- [security.middleware.ts](/home/gboileau/GG-Project/GG-API/src/common/security.middleware.ts)
 - guards/strategies auth encore non testés
-- [users.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/users/users.service.ts)
-- [admin.controller.ts](/home/gboileau/GG-Project/personal-cloud-api/src/admin/admin.controller.ts)
+- [users.service.ts](/home/gboileau/GG-Project/GG-API/src/users/users.service.ts)
+- [admin.controller.ts](/home/gboileau/GG-Project/GG-API/src/admin/admin.controller.ts)
 
 ### Services sensibles
 
-- [vault.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/vault/vault.service.ts)
-- [vaultwarden-bridge.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/vault/vaultwarden-bridge.service.ts)
-- [mail/google.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/mail/google.service.ts)
-- [public-contact.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/public-contact/public-contact.service.ts)
+- [vault.service.ts](/home/gboileau/GG-Project/GG-API/src/vault/vault.service.ts)
+- [vaultwarden-bridge.service.ts](/home/gboileau/GG-Project/GG-API/src/vault/vaultwarden-bridge.service.ts)
+- [mail/google.service.ts](/home/gboileau/GG-Project/GG-API/src/mail/google.service.ts)
+- [public-contact.service.ts](/home/gboileau/GG-Project/GG-API/src/public-contact/public-contact.service.ts)
 
 ### Fonctionnel produit
 
-- [notes.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/notes/notes.service.ts)
-- [photos.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/photos/photos.service.ts)
-- [drive.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/drive/drive.service.ts)
-- [shares.service.ts](/home/gboileau/GG-Project/personal-cloud-api/src/shares/shares.service.ts)
+- [notes.service.ts](/home/gboileau/GG-Project/GG-API/src/notes/notes.service.ts)
+- [photos.service.ts](/home/gboileau/GG-Project/GG-API/src/photos/photos.service.ts)
+- [drive.service.ts](/home/gboileau/GG-Project/GG-API/src/drive/drive.service.ts)
+- [shares.service.ts](/home/gboileau/GG-Project/GG-API/src/shares/shares.service.ts)
 
 ## Avis
 
-Commencer par [security.middleware.ts](/home/gboileau/GG-Project/personal-cloud-api/src/common/security.middleware.ts) puis un service critique parmi `vault` ou `mail`, avant d'attaquer `notes` / `photos` / `drive`.
+Commencer par [security.middleware.ts](/home/gboileau/GG-Project/GG-API/src/common/security.middleware.ts) puis un service critique parmi `vault` ou `mail`, avant d'attaquer `notes` / `photos` / `drive`.
 
 ## Suite possible
 

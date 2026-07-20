@@ -32,35 +32,35 @@ jobs:
           set -euo pipefail
           TOKEN="$(printf '%s' "${SUBMODULES_PAT}" | tr -d '\r\n[:space:]')"
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- personal-cloud-api personal-cloud-shared personal-cloud-infra
-          git submodule update --init --force --depth=1 personal-cloud-api personal-cloud-shared personal-cloud-infra
+          git submodule sync -- GG-API GG-Shared GG-Infra
+          git submodule update --init --force --depth=1 GG-API GG-Shared GG-Infra
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: |
-            personal-cloud-shared/package-lock.json
-            personal-cloud-api/package-lock.json
+            GG-Shared/package-lock.json
+            GG-API/package-lock.json
 
       - name: Build shared package
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
         run: |
           npm ci
           npm run build
 
       - name: Install API dependencies
-        working-directory: personal-cloud-api
+        working-directory: GG-API
         run: npm ci
 
       - name: Build API
-        working-directory: personal-cloud-api
+        working-directory: GG-API
         run: |
           set -o pipefail
           npm run build 2>&1 | tee api-build.log
 
       - name: Test CV agent API with targeted coverage gate
-        working-directory: personal-cloud-api
+        working-directory: GG-API
         run: |
           set -o pipefail
           npm run test:cv-agent:coverage 2>&1 | tee api-test.log
@@ -68,8 +68,8 @@ jobs:
       - name: Validate local TypeScript-only Compose graph
         run: |
           docker compose \
-            -f personal-cloud-infra/docker-compose.local.yml \
-            -f personal-cloud-infra/docker-compose.cv-agent.yml \
+            -f GG-Infra/docker-compose.local.yml \
+            -f GG-Infra/docker-compose.cv-agent.yml \
             config --no-interpolate >/tmp/cv-agent-local-compose.yml
           grep -q '^  api:' /tmp/cv-agent-local-compose.yml
           if grep -q '^  cv-agent:' /tmp/cv-agent-local-compose.yml; then
@@ -80,9 +80,9 @@ jobs:
       - name: Validate production TypeScript-only Compose graph
         run: |
           docker compose \
-            -f personal-cloud-infra/docker-compose.yml \
-            -f personal-cloud-infra/docker-compose.prod.yml \
-            -f personal-cloud-infra/docker-compose.api-cv-agent.yml \
+            -f GG-Infra/docker-compose.yml \
+            -f GG-Infra/docker-compose.prod.yml \
+            -f GG-Infra/docker-compose.api-cv-agent.yml \
             config --no-interpolate >/tmp/cv-agent-prod-compose.yml
           grep -q '^  api:' /tmp/cv-agent-prod-compose.yml
           if grep -q '^  cv-agent:' /tmp/cv-agent-prod-compose.yml; then
@@ -91,7 +91,7 @@ jobs:
           fi
 
       - name: Build Node API image with AltaCV toolchain
-        run: docker build -f personal-cloud-api/Dockerfile -t gg-project-cv-agent-typescript:test .
+        run: docker build -f GG-API/Dockerfile -t gg-project-cv-agent-typescript:test .
 
       - name: Upload diagnostics
         if: always()
@@ -99,6 +99,6 @@ jobs:
         with:
           name: cv-agent-api-diagnostics
           path: |
-            personal-cloud-api/api-build.log
-            personal-cloud-api/api-test.log
+            GG-API/api-build.log
+            GG-API/api-test.log
           if-no-files-found: warn

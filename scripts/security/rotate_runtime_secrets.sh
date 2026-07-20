@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${ROOT_DIR}"
 
-INFRA_ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f personal-cloud-infra/.env.local ]]; then echo personal-cloud-infra/.env.local; else echo personal-cloud-infra/.env; fi)}"
-API_ENV_FILE="${API_ENV_FILE:-personal-cloud-api/.env}"
+INFRA_ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f GG-Infra/.env.local ]]; then echo GG-Infra/.env.local; else echo GG-Infra/.env; fi)}"
+API_ENV_FILE="${API_ENV_FILE:-GG-API/.env}"
 DRY_RUN="${DRY_RUN:-0}"
 SYNC_MONGO="${SYNC_MONGO:-1}"
 DISABLE_GITHUB_TOKEN="${DISABLE_GITHUB_TOKEN:-1}"
@@ -140,7 +140,7 @@ fi
 TRAEFIK_DASHBOARD_USER="$(grep -E '^TRAEFIK_DASHBOARD_USER=' "${INFRA_ENV_FILE}" | tail -n1 | cut -d= -f2- || true)"
 TRAEFIK_DASHBOARD_USER="${TRAEFIK_DASHBOARD_USER:-admin}"
 TRAEFIK_DASHBOARD_USER="${TRAEFIK_DASHBOARD_USER}" TRAEFIK_DASHBOARD_PASS="${TRAEFIK_DASHBOARD_PASS}" \
-  bash "${ROOT_DIR}/personal-cloud-infra/scripts/gen-basic-auth.sh" >/dev/null
+  bash "${ROOT_DIR}/GG-Infra/scripts/gen-basic-auth.sh" >/dev/null
 
 if [[ "${SYNC_MONGO}" == "1" ]]; then
   INFRA_ENV_FILE="${INFRA_ENV_FILE}" bash "${ROOT_DIR}/scripts/docker/mongo_fix_auth.sh"

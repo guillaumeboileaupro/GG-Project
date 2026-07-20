@@ -22,7 +22,7 @@ Payload `POST /analyze`:
 ## Lancer en local
 
 ```bash
-cd personal-cloud-ai
+cd GG-AI
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -32,8 +32,8 @@ uvicorn app.main:app --host 0.0.0.0 --port 8100
 ## Lancer avec Docker
 
 ```bash
-docker build -t personal-cloud-ai ./personal-cloud-ai
-docker run --rm -p 8100:8100 personal-cloud-ai
+docker build -t GG-AI ./GG-AI
+docker run --rm -p 8100:8100 GG-AI
 ```
 
 ## Connexion avec l'API Nest

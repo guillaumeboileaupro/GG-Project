@@ -18,11 +18,11 @@ Toujours respecter cet ordre:
 
 Le workspace racine orchestre plusieurs projets liés:
 
-- `personal-cloud-infra`: Docker Compose, reverse proxy, variables d'environnement, sécurité d'infra.
-- `personal-cloud-api`: backend principal.
-- `personal-cloud-front`: frontend principal.
-- `personal-cloud-ai`: services IA annexes.
-- `personal-cloud-shared`: code partagé.
+- `GG-Infra`: Docker Compose, reverse proxy, variables d'environnement, sécurité d'infra.
+- `GG-API`: backend principal.
+- `GG-Front`: frontend principal.
+- `GG-AI`: services IA annexes.
+- `GG-Shared`: code partagé.
 - `scripts`: automatisation locale, sécurité, démarrage, maintenance.
 
 Le dépôt racine agit comme point d'entrée opérationnel. Les commandes doivent être lancées depuis la racine sauf mention contraire.

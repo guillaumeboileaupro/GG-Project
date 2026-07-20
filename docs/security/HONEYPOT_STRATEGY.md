@@ -1,7 +1,7 @@
 # Honeypot Strategy
 
 Date: 2026-07-12
-Scope: `GG-Project` root + `personal-cloud-infra`
+Scope: `GG-Project` root + `GG-Infra`
 
 ## Objectif
 
@@ -47,7 +47,7 @@ Service :
 
 Implémentation :
 
-- script Python stdlib `personal-cloud-infra/admin-console/admin_console.py`
+- script Python stdlib `GG-Infra/admin-console/admin_console.py`
 - panneau admin factice basse interaction
 - aucun backend réel
 - noms techniques volontairement neutres pour ne pas signaler le rôle du service

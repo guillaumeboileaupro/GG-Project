@@ -34,34 +34,34 @@ jobs:
             exit 1
           fi
           git config --local --unset-all http.https://github.com/.extraheader || true
-          for repo in personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared; do
+          for repo in GG-API GG-Front GG-Infra GG-Shared; do
             if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/${repo}.git" HEAD >/dev/null 2>&1; then
               echo "::error::SUBMODULES_PAT cannot read ${repo}. Grant contents:read to this repo and authorize SSO."
               exit 1
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
-          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git submodule sync -- GG-API GG-Front GG-Infra GG-Shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 GG-API GG-Front GG-Infra GG-Shared
       - name: Type hygiene audit
         run: make type-audit-ci
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: personal-cloud-shared/package-lock.json
+          cache-dependency-path: GG-Shared/package-lock.json
       - name: Install shared dependencies
         run: npm ci
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Build shared
         run: npm run build
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Lint shared
         run: npm run lint
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Test shared
         run: npm run test
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
 
   api:
     runs-on: ubuntu-latest
@@ -89,53 +89,53 @@ jobs:
             exit 1
           fi
           git config --local --unset-all http.https://github.com/.extraheader || true
-          for repo in personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared; do
+          for repo in GG-API GG-Front GG-Infra GG-Shared; do
             if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/${repo}.git" HEAD >/dev/null 2>&1; then
               echo "::error::SUBMODULES_PAT cannot read ${repo}. Grant contents:read to this repo and authorize SSO."
               exit 1
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
-          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git submodule sync -- GG-API GG-Front GG-Infra GG-Shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 GG-API GG-Front GG-Infra GG-Shared
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: personal-cloud-api/package-lock.json
+          cache-dependency-path: GG-API/package-lock.json
       - name: Install shared dependencies (api)
         run: npm ci
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Build shared (api)
         run: npm run build
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Install API dependencies
         run: npm ci
-        working-directory: personal-cloud-api
+        working-directory: GG-API
       - name: Build API
         run: npm run build
-        working-directory: personal-cloud-api
+        working-directory: GG-API
       - name: Lint API
         run: npm run lint
-        working-directory: personal-cloud-api
+        working-directory: GG-API
       - name: Test API with coverage
         run: |
           set -o pipefail
           npm run test:cov -- --runInBand 2>&1 | tee api-test.log
-        working-directory: personal-cloud-api
+        working-directory: GG-API
       - name: Upload API diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: api-test-diagnostics
-          path: personal-cloud-api/api-test.log
+          path: GG-API/api-test.log
           if-no-files-found: warn
       - name: Upload API coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: api-coverage
-          path: personal-cloud-api/coverage
+          path: GG-API/coverage
           if-no-files-found: warn
 
   front:
@@ -164,60 +164,60 @@ jobs:
             exit 1
           fi
           git config --local --unset-all http.https://github.com/.extraheader || true
-          for repo in personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared; do
+          for repo in GG-API GG-Front GG-Infra GG-Shared; do
             if ! git ls-remote "https://x-access-token:${TOKEN}@github.com/guillaumeboileaupro/${repo}.git" HEAD >/dev/null 2>&1; then
               echo "::error::SUBMODULES_PAT cannot read ${repo}. Grant contents:read to this repo and authorize SSO."
               exit 1
             fi
           done
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
-          git -c protocol.version=2 submodule update --init --force --depth=1 personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+          git submodule sync -- GG-API GG-Front GG-Infra GG-Shared
+          git -c protocol.version=2 submodule update --init --force --depth=1 GG-API GG-Front GG-Infra GG-Shared
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: personal-cloud-front/package-lock.json
+          cache-dependency-path: GG-Front/package-lock.json
       - name: Install shared dependencies (front)
         run: npm ci
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Build shared (front)
         run: npm run build
-        working-directory: personal-cloud-shared
+        working-directory: GG-Shared
       - name: Install Front dependencies
         run: npm ci
-        working-directory: personal-cloud-front
+        working-directory: GG-Front
       - name: Build Front
         run: |
           set -o pipefail
           npm run build 2>&1 | tee front-build.log
-        working-directory: personal-cloud-front
+        working-directory: GG-Front
       - name: Upload frontend build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: front-build-diagnostics
-          path: personal-cloud-front/front-build.log
+          path: GG-Front/front-build.log
           if-no-files-found: warn
       - name: Lint Front
         run: npm run lint
-        working-directory: personal-cloud-front
+        working-directory: GG-Front
       - name: Test Front with targeted coverage gate
         run: |
           set -o pipefail
           npm run test:cv-agent:coverage 2>&1 | tee front-test.log
-        working-directory: personal-cloud-front
+        working-directory: GG-Front
       - name: Upload frontend test diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: front-test-diagnostics
-          path: personal-cloud-front/front-test.log
+          path: GG-Front/front-test.log
           if-no-files-found: warn
       - name: Upload frontend coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: front-coverage
-          path: personal-cloud-front/coverage
+          path: GG-Front/coverage
           if-no-files-found: warn

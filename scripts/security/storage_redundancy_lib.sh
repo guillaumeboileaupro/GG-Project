@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${ROOT_DIR}"
 
 PROJECT="${COMPOSE_PROJECT_NAME:-}"
-INFRA_ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f personal-cloud-infra/.env.local ]]; then echo personal-cloud-infra/.env.local; else echo personal-cloud-infra/.env; fi)}"
+INFRA_ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f GG-Infra/.env.local ]]; then echo GG-Infra/.env.local; else echo GG-Infra/.env; fi)}"
 STATE_DIR="${ROOT_DIR}/docs/security/storage-redundancy"
 REDUNDANCY_ENABLED=0
 REDUNDANCY_CONFIG_ENABLED=0

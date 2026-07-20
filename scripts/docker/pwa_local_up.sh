@@ -4,11 +4,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT_DIR"
 
-BASE_COMPOSE_FILE="personal-cloud-infra/docker-compose.local.yml"
-PWA_COMPOSE_FILE="personal-cloud-infra/docker-compose.pwa-local.yml"
+BASE_COMPOSE_FILE="GG-Infra/docker-compose.local.yml"
+PWA_COMPOSE_FILE="GG-Infra/docker-compose.pwa-local.yml"
 
-ENV_FILE_LOCAL="$ROOT_DIR/personal-cloud-infra/.env.local"
-ENV_FILE_DEFAULT="$ROOT_DIR/personal-cloud-infra/.env"
+ENV_FILE_LOCAL="$ROOT_DIR/GG-Infra/.env.local"
+ENV_FILE_DEFAULT="$ROOT_DIR/GG-Infra/.env"
 if [[ -n "${INFRA_ENV_FILE:-}" ]]; then
   ENV_FILE="$INFRA_ENV_FILE"
 elif [[ -f "$ENV_FILE_LOCAL" ]]; then
@@ -44,7 +44,7 @@ export PWA_FRONT_PORT="${PWA_FRONT_PORT:-443}"
 export API_BIND="${API_BIND:-127.0.0.1}"
 export API_HOST_PORT="${API_HOST_PORT:-6000}"
 
-CERT_DIR="$ROOT_DIR/personal-cloud-infra/certs/pwa-local"
+CERT_DIR="$ROOT_DIR/GG-Infra/certs/pwa-local"
 CERT_KEY="$CERT_DIR/pwa-local.key"
 CERT_CRT="$CERT_DIR/pwa-local.crt"
 FINGERPRINT_FILE="$CERT_DIR/.san_fingerprint"

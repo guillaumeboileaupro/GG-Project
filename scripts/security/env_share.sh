@@ -5,12 +5,12 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${ROOT_DIR}"
 
 readonly ALLOWED_ENV_PATHS=(
-  "personal-cloud-infra/.env"
-  "personal-cloud-infra/.env.local"
-  "personal-cloud-infra/.env.prod"
-  "personal-cloud-api/.env"
-  "personal-cloud-api/.env.local"
-  "personal-cloud-api/.env.production"
+  "GG-Infra/.env"
+  "GG-Infra/.env.local"
+  "GG-Infra/.env.prod"
+  "GG-API/.env"
+  "GG-API/.env.local"
+  "GG-API/.env.production"
 )
 
 die() {
@@ -86,12 +86,12 @@ timestamp_utc() {
 }
 
 runtime_infra_env() {
-  if [[ -f "personal-cloud-infra/.env.local" ]]; then
-    echo "personal-cloud-infra/.env.local"
+  if [[ -f "GG-Infra/.env.local" ]]; then
+    echo "GG-Infra/.env.local"
     return 0
   fi
-  if [[ -f "personal-cloud-infra/.env" ]]; then
-    echo "personal-cloud-infra/.env"
+  if [[ -f "GG-Infra/.env" ]]; then
+    echo "GG-Infra/.env"
     return 0
   fi
   echo ""
@@ -112,12 +112,12 @@ list_pack_files() {
   local include_prod="${1:-0}"
   local files=()
 
-  [[ -f "personal-cloud-infra/.env" ]] && files+=("personal-cloud-infra/.env")
-  [[ -f "personal-cloud-infra/.env.local" ]] && files+=("personal-cloud-infra/.env.local")
-  [[ -f "personal-cloud-api/.env" ]] && files+=("personal-cloud-api/.env")
+  [[ -f "GG-Infra/.env" ]] && files+=("GG-Infra/.env")
+  [[ -f "GG-Infra/.env.local" ]] && files+=("GG-Infra/.env.local")
+  [[ -f "GG-API/.env" ]] && files+=("GG-API/.env")
 
-  if is_true "${include_prod}" && [[ -f "personal-cloud-infra/.env.prod" ]]; then
-    files+=("personal-cloud-infra/.env.prod")
+  if is_true "${include_prod}" && [[ -f "GG-Infra/.env.prod" ]]; then
+    files+=("GG-Infra/.env.prod")
   fi
 
   if [[ ${#files[@]} -eq 0 ]]; then
@@ -288,7 +288,7 @@ verify_env_setup() {
 
   infra_runtime_env="$(runtime_infra_env)"
   [[ -n "${infra_runtime_env}" ]] && files+=("${infra_runtime_env}")
-  [[ -f "personal-cloud-api/.env" ]] && files+=("personal-cloud-api/.env")
+  [[ -f "GG-API/.env" ]] && files+=("GG-API/.env")
 
   if [[ ${#files[@]} -eq 0 ]]; then
     die "No runtime env files found."
@@ -315,7 +315,7 @@ Actions:
 Environment variables:
   ENV_SHARE_ARCHIVE_DIR   Output directory for pack (default: /tmp)
   ENV_SHARE_ARCHIVE_NAME  Archive base name without extension
-  ENV_SHARE_INCLUDE_PROD  Include personal-cloud-infra/.env.prod in pack (0/1, default: 0)
+  ENV_SHARE_INCLUDE_PROD  Include GG-Infra/.env.prod in pack (0/1, default: 0)
   ENV_SHARE_ARCHIVE       Input archive path for unpack (.tar.gz.gpg)
   ENV_SHARE_DEST_DIR      Destination directory for unpack (default: repository root)
   ENV_SHARE_SKIP_CHECKSUM Skip checksum verification in unpack (0/1, default: 0)

@@ -306,7 +306,7 @@ Le ZIP contient aussi beaucoup d'éléments à exclure :
 
 ## Phase 11 - Nettoyage de sécurité
 
-- [x] Vérifier et supprimer le fichier accidentel `personal-cloud-api/noop` s'il existe.
+- [x] Vérifier et supprimer le fichier accidentel `GG-API/noop` s'il existe.
 - [x] Vérifier qu'aucun secret `.env` du ZIP n'est importé.
 - [x] Vérifier qu'aucun PDF/image du ZIP n'est importé.
 - [x] Vérifier qu'aucune donnée privée n'est ajoutée en dur dans le code.

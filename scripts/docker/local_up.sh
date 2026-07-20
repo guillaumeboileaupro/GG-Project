@@ -4,12 +4,12 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT_DIR"
 
-COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
-CV_AGENT_COMPOSE_FILE="${CV_AGENT_COMPOSE_FILE:-personal-cloud-infra/docker-compose.cv-agent.yml}"
+COMPOSE_FILE="${COMPOSE_FILE:-GG-Infra/docker-compose.local.yml}"
+CV_AGENT_COMPOSE_FILE="${CV_AGENT_COMPOSE_FILE:-GG-Infra/docker-compose.cv-agent.yml}"
 
 # Canonical env source for local runs.
-ENV_FILE_LOCAL="$ROOT_DIR/personal-cloud-infra/.env.local"
-ENV_FILE_DEFAULT="$ROOT_DIR/personal-cloud-infra/.env"
+ENV_FILE_LOCAL="$ROOT_DIR/GG-Infra/.env.local"
+ENV_FILE_DEFAULT="$ROOT_DIR/GG-Infra/.env"
 if [[ -n "${INFRA_ENV_FILE:-}" ]]; then
   ENV_FILE="$INFRA_ENV_FILE"
 elif [[ -f "$ENV_FILE_LOCAL" ]]; then
@@ -105,7 +105,7 @@ echo "Using DOZZLE_PORT=$DOZZLE_PORT"
 # Ensure front container runs with host user to avoid root-owned npm artifacts.
 export FRONT_UID="${FRONT_UID:-$(id -u)}"
 export FRONT_GID="${FRONT_GID:-$(id -g)}"
-mkdir -p "$ROOT_DIR/personal-cloud-front/node_modules" "$ROOT_DIR/personal-cloud-front/stubs/personal-cloud-shared/node_modules"
+mkdir -p "$ROOT_DIR/GG-Front/node_modules" "$ROOT_DIR/GG-Front/stubs/GG-Shared/node_modules"
 echo "Using FRONT_UID=${FRONT_UID} FRONT_GID=${FRONT_GID}"
 
 # When front profile is requested, self-heal npm permissions/deps automatically
@@ -116,7 +116,7 @@ if [[ "${COMPOSE_PROFILES:-}" == *front* ]]; then
     bash scripts/version/sync_front_version.sh
   fi
   echo "Front profile detected: running npm permission/dependency self-heal..."
-  FULL_CLEAN="${NPM_FIX_FULL_CLEAN:-0}" bash scripts/dev/fix_npm_permissions_front.sh "$ROOT_DIR/personal-cloud-front"
+  FULL_CLEAN="${NPM_FIX_FULL_CLEAN:-0}" bash scripts/dev/fix_npm_permissions_front.sh "$ROOT_DIR/GG-Front"
   if [[ -z "${COMPOSE_SERVICES:-}" ]]; then
     COMPOSE_SERVICES="storage-perms mongo redis docker-proxy api front"
     export COMPOSE_SERVICES

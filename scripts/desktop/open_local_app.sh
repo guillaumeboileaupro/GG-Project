@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT_DIR"
 
-ENV_FILE_LOCAL="$ROOT_DIR/personal-cloud-infra/.env.local"
-ENV_FILE_DEFAULT="$ROOT_DIR/personal-cloud-infra/.env"
+ENV_FILE_LOCAL="$ROOT_DIR/GG-Infra/.env.local"
+ENV_FILE_DEFAULT="$ROOT_DIR/GG-Infra/.env"
 
 if [[ -n "${INFRA_ENV_FILE:-}" ]]; then
   ENV_FILE="$INFRA_ENV_FILE"
@@ -27,7 +27,7 @@ APP_URL="${APP_URL:-http://localhost:4200}"
 START_TARGET="${START_TARGET:-up-front}"
 COMPOSE_SERVICES="${COMPOSE_SERVICES:-storage-perms mongo redis docker-proxy api front}"
 WAIT_SECONDS="${WAIT_SECONDS:-180}"
-COMPOSE_FILE="${COMPOSE_FILE:-personal-cloud-infra/docker-compose.local.yml}"
+COMPOSE_FILE="${COMPOSE_FILE:-GG-Infra/docker-compose.local.yml}"
 COMPOSE_PROFILES="${COMPOSE_PROFILES:-}"
 KEEP_ALIVE_UNTIL_CLOSE="${KEEP_ALIVE_UNTIL_CLOSE:-1}"
 cleanup_done=0

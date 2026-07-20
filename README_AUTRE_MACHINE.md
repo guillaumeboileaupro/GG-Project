@@ -10,10 +10,10 @@ Dossier de travail complet a recopier tel quel:
 
 Fichiers `.env` detectes sur cette machine:
 
-- `personal-cloud-infra/.env`
-- `personal-cloud-infra/.env.local`
-- `personal-cloud-infra/.env.prod`
-- `personal-cloud-api/.env`
+- `GG-Infra/.env`
+- `GG-Infra/.env.local`
+- `GG-Infra/.env.prod`
+- `GG-API/.env`
 
 Conteneurs `gg-project_*` detectes comme actifs:
 
@@ -40,13 +40,13 @@ Volumes Docker `gg-project_*` a emporter:
 
 Volumes historiques detectes sur la machine. Ils ne sont pas ceux du projet actif, mais archivez-les aussi si vous voulez zero perte:
 
-- `personal-cloud-infra_mail_data`
-- `personal-cloud-infra_mail_filter`
-- `personal-cloud-infra_mail_logs`
-- `personal-cloud-infra_mail_state`
-- `personal-cloud-infra_mongo_data`
-- `personal-cloud-infra_storage_data`
-- `personalcloud_mongo_data`
+- `GG-Infra_mail_data`
+- `GG-Infra_mail_filter`
+- `GG-Infra_mail_logs`
+- `GG-Infra_mail_state`
+- `GG-Infra_mongo_data`
+- `GG-Infra_storage_data`
+- `ggproject_mongo_data`
 
 Des backups existent deja dans `docs/backups/`, mais il faut en refaire un juste avant la migration.
 
@@ -133,13 +133,13 @@ done
 
 ```bash
 for volume in \
-  personal-cloud-infra_mail_data \
-  personal-cloud-infra_mail_filter \
-  personal-cloud-infra_mail_logs \
-  personal-cloud-infra_mail_state \
-  personal-cloud-infra_mongo_data \
-  personal-cloud-infra_storage_data \
-  personalcloud_mongo_data
+  GG-Infra_mail_data \
+  GG-Infra_mail_filter \
+  GG-Infra_mail_logs \
+  GG-Infra_mail_state \
+  GG-Infra_mongo_data \
+  GG-Infra_storage_data \
+  ggproject_mongo_data
 do
   docker volume inspect "${volume}" >/dev/null 2>&1 || continue
   docker run --rm \
@@ -177,7 +177,7 @@ cd /home/guillaume/Documents/Private/GG-Project
 2. Verifiez que les fichiers `.env` sont bien presents et ne les regenerez pas:
 
 ```bash
-ls -l personal-cloud-infra/.env personal-cloud-infra/.env.local personal-cloud-infra/.env.prod personal-cloud-api/.env
+ls -l GG-Infra/.env GG-Infra/.env.local GG-Infra/.env.prod GG-API/.env
 ```
 
 3. Verifiez d'abord que les 10 archives de migration sont bien presentes:
@@ -240,13 +240,13 @@ docker run --rm -v gg-project_storage_disk2:/data alpine sh -c 'chown -R 1001:10
 
 ```bash
 for volume in \
-  personal-cloud-infra_mail_data \
-  personal-cloud-infra_mail_filter \
-  personal-cloud-infra_mail_logs \
-  personal-cloud-infra_mail_state \
-  personal-cloud-infra_mongo_data \
-  personal-cloud-infra_storage_data \
-  personalcloud_mongo_data
+  GG-Infra_mail_data \
+  GG-Infra_mail_filter \
+  GG-Infra_mail_logs \
+  GG-Infra_mail_state \
+  GG-Infra_mongo_data \
+  GG-Infra_storage_data \
+  ggproject_mongo_data
 do
   [ -f "${EXPORT_DIR}/${volume}.tar.gz" ] || continue
   docker volume create "${volume}" >/dev/null

@@ -6,7 +6,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## État actuel
 
-- `personal-cloud-front`
+- `GG-Front`
   - Statements: `98.74%`
   - Branches: `95.01%`
   - Functions: `99.18%`
@@ -74,7 +74,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - jalon 2 front atteint sur statements et lines
     - jalon 3 front atteint sur statements et lines
     - jalon 4 front atteint sur statements, branches, functions et lines
-- `personal-cloud-api`
+- `GG-API`
   - Statements: `99.04%`
   - Branches: `95.32%`
   - Functions: `98.01%`
@@ -106,7 +106,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
     - `config.validation.ts` couvert à `100%` statements/functions/lines et `92.3%` branches
     - `users.service.ts` couvert à `100%` statements/functions/lines et `97.14%` branches
     - `mfa.util.ts` monté à `97.29%` statements, `71.42%` branches, `100%` functions et `100%` lines
-- `personal-cloud-shared`
+- `GG-Shared`
   - base de tests runtime créée
   - lot 3 démarré
 
@@ -158,9 +158,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - `tout`
 - inclus:
-  - `personal-cloud-front`
-  - `personal-cloud-api`
-  - `personal-cloud-shared`
+  - `GG-Front`
+  - `GG-API`
+  - `GG-Shared`
 - exclus seulement si explicitement justifié plus tard:
   - fichiers purement générés
   - artefacts de build
@@ -240,22 +240,22 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ### Lot 0 - Base de référence
 
 - Relever la couverture courante de:
-  - `personal-cloud-front`
-  - `personal-cloud-api`
-  - `personal-cloud-shared`
+  - `GG-Front`
+  - `GG-API`
+  - `GG-Shared`
 - Figer les commandes de test et de couverture.
 - Vérifier que les suites sont reproductibles localement.
 - Livrable:
   - un état de référence stable avant toute nouvelle montée en couverture
 - statut:
-  - fait pour `personal-cloud-front`
-  - fait pour `personal-cloud-api`
-  - fait pour `personal-cloud-shared`
+  - fait pour `GG-Front`
+  - fait pour `GG-API`
+  - fait pour `GG-Shared`
 
 ### Lot 1 - Front `core`
 
 - Cible:
-  - `personal-cloud-front/src/app/core`
+  - `GG-Front/src/app/core`
 - Sous-zones:
   - `core/auth`
   - `core/api`
@@ -325,9 +325,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ### Lot 2 - API `auth + files + storage`
 
 - Cible:
-  - `personal-cloud-api/src/auth`
-  - `personal-cloud-api/src/files`
-  - `personal-cloud-api/src/storage`
+  - `GG-API/src/auth`
+  - `GG-API/src/files`
+  - `GG-API/src/storage`
 - Priorité:
   - services métier
   - validateurs
@@ -371,7 +371,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 ### Lot 3 - Shared
 
 - Cible:
-  - `personal-cloud-shared`
+  - `GG-Shared`
 - Travail:
   - créer une vraie base de tests
   - identifier le code réellement exécutable
@@ -546,15 +546,15 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
 - cible:
-  - `personal-cloud-front/src/app/features/photos/raw-develop`
+  - `GG-Front/src/app/features/photos/raw-develop`
 - objectif:
   - maintenir le front au-dessus de `95%` statements
   - conserver le front au-dessus de `95%` lines/functions
   - garder `95%` branches comme cible de finition, sans forcer les branches artificielles
-  - garder `personal-cloud-shared` sur une base de tests réelle et exécutable
+  - garder `GG-Shared` sur une base de tests réelle et exécutable
 - validation:
-  - `cd personal-cloud-front && npm run test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
-  - `cd personal-cloud-front && npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+  - `cd GG-Front && npm run test -- --watch=false --browsers=ChromeHeadlessNoSandbox`
+  - `cd GG-Front && npm run test:cov -- --watch=false --browsers=ChromeHeadlessNoSandbox`
 - sortie attendue:
   - nouveaux specs ciblés
   - couverture front mise à jour
@@ -625,7 +625,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## Shared - Détail
 
-- `personal-cloud-shared` entre dans le périmètre du `95%`.
+- `GG-Shared` entre dans le périmètre du `95%`.
 - Mettre en place une vraie suite de tests.
 - Cibler en priorité:
   - helpers purs

@@ -83,7 +83,7 @@ OPENAI_API_KEY
 
 Il n’existe pas de connexion générique fondée sur `CV_AGENT_API_URL` ou `CV_AGENT_API_KEY`.
 
-Les clés sont transmises au conteneur Node `api` par l’override `personal-cloud-infra/docker-compose.api-cv-agent.yml`. Elles ne sont jamais envoyées au frontend.
+Les clés sont transmises au conteneur Node `api` par l’override `GG-Infra/docker-compose.api-cv-agent.yml`. Elles ne sont jamais envoyées au frontend.
 
 Aucun faux générateur local n’est utilisé lorsqu’un provider est absent ou en erreur.
 

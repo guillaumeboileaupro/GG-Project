@@ -22,8 +22,8 @@ Mise a jour du `2026-07-10` :
 
 Fichiers retires ou corriges dans le depot :
 
-1. `personal-cloud-front/Untitled-1.yml`
-2. `personal-cloud-infra/.env.local.example`
+1. `GG-Front/Untitled-1.yml`
+2. `GG-Infra/.env.local.example`
 
 Important :
 
@@ -40,7 +40,7 @@ Automatisation locale disponible :
 
 Faire immediatement :
 
-1. Revoquer le token GitHub personnel expose dans `personal-cloud-infra/.env.local.example` s'il est encore actif cote GitHub.
+1. Revoquer le token GitHub personnel expose dans `GG-Infra/.env.local.example` s'il est encore actif cote GitHub.
 2. Regenerer le secret Google OAuth client si le `GOOGLE_CLIENT_SECRET` du fichier retire etait reellement actif, puis reporter la nouvelle valeur dans les `.env` non versionnes.
 
 ## Priorite 2
@@ -54,10 +54,10 @@ Faire ensuite :
 ## Validation apres rotation
 
 1. Mettre a jour ou verifier les fichiers non versionnes concerns :
-   - `personal-cloud-infra/.env`
-   - `personal-cloud-infra/.env.local`
-   - `personal-cloud-infra/.env.prod`
-   - `personal-cloud-api/.env` si necessaire
+   - `GG-Infra/.env`
+   - `GG-Infra/.env.local`
+   - `GG-Infra/.env.prod`
+   - `GG-API/.env` si necessaire
 2. Relancer :
    - `make env-audit`
    - `make up` ou `make up-prod` selon l'environnement

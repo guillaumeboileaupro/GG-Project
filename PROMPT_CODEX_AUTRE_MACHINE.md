@@ -15,10 +15,10 @@ Ce que tu dois faire:
    `/home/guillaume/Documents/Private/GG-Project`
 
 2. Verifier que ces fichiers existent et les conserver tels quels:
-   - `personal-cloud-infra/.env`
-   - `personal-cloud-infra/.env.local`
-   - `personal-cloud-infra/.env.prod`
-   - `personal-cloud-api/.env`
+   - `GG-Infra/.env`
+   - `GG-Infra/.env.local`
+   - `GG-Infra/.env.prod`
+   - `GG-API/.env`
 
 3. Lire `README_AUTRE_MACHINE.md` puis executer la restauration de migration documentee dedans.
 

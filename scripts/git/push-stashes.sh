@@ -36,5 +36,5 @@ push_repo() {
   cd - >/dev/null
 }
 
-push_repo personal-cloud-infra main  "WIP infra"
-push_repo personal-cloud-shared main "WIP shared"
+push_repo GG-Infra main  "WIP infra"
+push_repo GG-Shared main "WIP shared"

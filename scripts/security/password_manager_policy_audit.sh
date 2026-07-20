@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f "${ROOT_DIR}/personal-cloud-infra/.env.local" ]]; then echo "${ROOT_DIR}/personal-cloud-infra/.env.local"; else echo "${ROOT_DIR}/personal-cloud-infra/.env"; fi)}"
+ENV_FILE="${INFRA_ENV_FILE:-$(if [[ -f "${ROOT_DIR}/GG-Infra/.env.local" ]]; then echo "${ROOT_DIR}/GG-Infra/.env.local"; else echo "${ROOT_DIR}/GG-Infra/.env"; fi)}"
 POLICY_DOC="${ROOT_DIR}/docs/security/PASSWORD_MANAGER_POLICY.md"
 
 if [[ ! -f "${ENV_FILE}" ]]; then

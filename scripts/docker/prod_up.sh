@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT_DIR"
 
-ENV_FILE_DEFAULT="$ROOT_DIR/personal-cloud-infra/.env.prod"
+ENV_FILE_DEFAULT="$ROOT_DIR/GG-Infra/.env.prod"
 if [[ -n "${INFRA_ENV_FILE:-}" ]]; then
   ENV_FILE="$INFRA_ENV_FILE"
 else
@@ -13,13 +13,13 @@ fi
 
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "Missing prod env file: $ENV_FILE"
-  echo "Create it manually with production values (personal-cloud-infra/.env.prod)"
+  echo "Create it manually with production values (GG-Infra/.env.prod)"
   exit 1
 fi
 
-COMPOSE_FILE_BASE="${COMPOSE_FILE_BASE:-personal-cloud-infra/docker-compose.yml}"
-COMPOSE_FILE_PROD="${COMPOSE_FILE_PROD:-personal-cloud-infra/docker-compose.prod.yml}"
-COMPOSE_FILE_CV_AGENT="${COMPOSE_FILE_CV_AGENT:-personal-cloud-infra/docker-compose.api-cv-agent.yml}"
+COMPOSE_FILE_BASE="${COMPOSE_FILE_BASE:-GG-Infra/docker-compose.yml}"
+COMPOSE_FILE_PROD="${COMPOSE_FILE_PROD:-GG-Infra/docker-compose.prod.yml}"
+COMPOSE_FILE_CV_AGENT="${COMPOSE_FILE_CV_AGENT:-GG-Infra/docker-compose.api-cv-agent.yml}"
 
 read_env_value() {
   local key="$1"

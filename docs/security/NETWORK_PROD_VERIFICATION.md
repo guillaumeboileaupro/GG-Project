@@ -6,7 +6,7 @@
 
 ### Traefik et publication réseau
 
-- En production, [docker-compose.prod.yml](/home/gboileau/GG-Project/personal-cloud-infra/docker-compose.prod.yml) ne publie que :
+- En production, [docker-compose.prod.yml](/home/gboileau/GG-Project/GG-Infra/docker-compose.prod.yml) ne publie que :
   - `80:80`
   - `443:443`
 - Le dashboard Traefik est servi sur `websecure` uniquement.
@@ -26,10 +26,10 @@
 
 ### TLS et middlewares
 
-- [tls-options.yml](/home/gboileau/GG-Project/personal-cloud-infra/traefik/dynamic/tls-options.yml) impose :
+- [tls-options.yml](/home/gboileau/GG-Project/GG-Infra/traefik/dynamic/tls-options.yml) impose :
   - TLS >= 1.2 ;
   - `sniStrict: true`.
-- [middlewares.yml](/home/gboileau/GG-Project/personal-cloud-infra/traefik/dynamic/middlewares.yml) définit :
+- [middlewares.yml](/home/gboileau/GG-Project/GG-Infra/traefik/dynamic/middlewares.yml) définit :
   - `traefik-auth` ;
   - `security-headers` ;
   - `global-ratelimit` ;

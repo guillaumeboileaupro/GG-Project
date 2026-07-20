@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-DEFAULT_FRONT_DIR="${ROOT_DIR}/personal-cloud-front"
-WORKSPACE_FRONT_DIR="/workspace/personal-cloud-front"
+DEFAULT_FRONT_DIR="${ROOT_DIR}/GG-Front"
+WORKSPACE_FRONT_DIR="/workspace/GG-Front"
 
 FRONT_DIR="${1:-}"
 FULL_CLEAN="${FULL_CLEAN:-0}"
@@ -14,8 +14,8 @@ if [[ -z "${FRONT_DIR}" ]]; then
   elif [[ -d "${WORKSPACE_FRONT_DIR}" ]]; then
     FRONT_DIR="${WORKSPACE_FRONT_DIR}"
   else
-    echo "Cannot find personal-cloud-front directory."
-    echo "Usage: $0 [/absolute/or/relative/path/to/personal-cloud-front]"
+    echo "Cannot find GG-Front directory."
+    echo "Usage: $0 [/absolute/or/relative/path/to/GG-Front]"
     exit 1
   fi
 fi
@@ -25,7 +25,7 @@ if [[ ! -d "${FRONT_DIR}" ]]; then
   exit 1
 fi
 
-STUB_DIR="${FRONT_DIR}/stubs/personal-cloud-shared"
+STUB_DIR="${FRONT_DIR}/stubs/GG-Shared"
 if [[ ! -d "${STUB_DIR}" ]]; then
   echo "Invalid stub directory: ${STUB_DIR}"
   exit 1

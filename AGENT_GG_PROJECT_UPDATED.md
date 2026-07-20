@@ -18,11 +18,11 @@ Toujours respecter cet ordre:
 
 Le workspace racine orchestre plusieurs projets liés:
 
-- `personal-cloud-infra`: Docker Compose, reverse proxy, variables d'environnement, sécurité d'infra.
-- `personal-cloud-api`: backend principal.
-- `personal-cloud-front`: frontend principal.
-- `personal-cloud-ai`: services IA annexes.
-- `personal-cloud-shared`: code partagé.
+- `GG-Infra`: Docker Compose, reverse proxy, variables d'environnement, sécurité d'infra.
+- `GG-API`: backend principal.
+- `GG-Front`: frontend principal.
+- `GG-AI`: services IA annexes.
+- `GG-Shared`: code partagé.
 - `scripts`: automatisation locale, sécurité, démarrage, maintenance.
 
 Le dépôt racine agit comme point d'entrée opérationnel. Les commandes doivent être lancées depuis la racine sauf mention contraire.
@@ -59,9 +59,9 @@ Le dépôt racine agit comme point d'entrée opérationnel. Les commandes doiven
 
 ## TODO sécurité et couverture de tests
 
-Le fichier `TODO_SECURITE_GG_PROJECT.md` est la référence pour le backlog sécurité/test du backend `personal-cloud-api`.
+Le fichier `TODO_SECURITE_GG_PROJECT.md` est la référence pour le backlog sécurité/test du backend `GG-API`.
 
-Un agent doit le consulter avant d'ajouter ou modifier des tests dans `personal-cloud-api`, surtout pour les zones suivantes:
+Un agent doit le consulter avant d'ajouter ou modifier des tests dans `GG-API`, surtout pour les zones suivantes:
 
 - sécurité, authentification, autorisation, guards, strategies et middleware;
 - services sensibles comme `vault`, `mail`, `public-contact`, `users` et `admin`;
@@ -79,7 +79,7 @@ Règles spécifiques:
 - Ne pas désactiver un test existant pour faire passer la suite sans justification explicite.
 - Ne pas introduire `it.skip`, `test.skip`, `describe.skip` ou `test.todo` comme solution de contournement.
 
-Ordre de priorité recommandé pour `personal-cloud-api`:
+Ordre de priorité recommandé pour `GG-API`:
 
 1. `src/common/security.middleware.ts`
 2. guards et strategies d'authentification non couverts
@@ -100,17 +100,17 @@ Quand un agent travaille sur cette dette de tests, il doit:
 5. tester les cas sécurité et erreurs avant les cas uniquement nominaux;
 6. lancer la suite ciblée puis, si raisonnable, la suite complète.
 
-Commandes de validation recommandées pour `personal-cloud-api`:
+Commandes de validation recommandées pour `GG-API`:
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- --runInBand
 ```
 
 Si une suite ciblée est préférable:
 
 ```bash
-cd personal-cloud-api
+cd GG-API
 npm test -- <nom-du-fichier>.spec.ts --runInBand
 ```
 
@@ -124,7 +124,7 @@ Avant toute modification:
 2. Lire les fichiers concernés.
 3. Identifier les dépendances runtime touchées.
 4. Définir le plus petit changement possible.
-5. Si le changement touche `personal-cloud-api`, vérifier si `TODO_SECURITE_GG_PROJECT.md` impose une priorité ou une règle de test.
+5. Si le changement touche `GG-API`, vérifier si `TODO_SECURITE_GG_PROJECT.md` impose une priorité ou une règle de test.
 
 Après toute modification:
 
@@ -138,7 +138,7 @@ Après toute modification:
 Quand Codex travaille sur `GG-Project`, il doit appliquer les règles suivantes:
 
 - Commencer par lire `AGENT.md`.
-- Lire `TODO_SECURITE_GG_PROJECT.md` si la tâche touche `personal-cloud-api`, les tests, la sécurité, l'authentification, les secrets ou les accès utilisateur.
+- Lire `TODO_SECURITE_GG_PROJECT.md` si la tâche touche `GG-API`, les tests, la sécurité, l'authentification, les secrets ou les accès utilisateur.
 - Ne pas modifier plusieurs domaines sans nécessité claire.
 - Ne pas corriger un problème de sécurité par un contournement silencieux.
 - Ne pas supprimer ou assouplir une protection existante pour faire passer un test.
@@ -222,8 +222,8 @@ Logs:
 
 Backend API:
 
-- `cd personal-cloud-api && npm test -- --runInBand`
-- `cd personal-cloud-api && npm test -- <nom-du-fichier>.spec.ts --runInBand`
+- `cd GG-API && npm test -- --runInBand`
+- `cd GG-API && npm test -- <nom-du-fichier>.spec.ts --runInBand`
 
 ## Politique sécurité
 
@@ -266,7 +266,7 @@ Pour frontend / backend:
 - Préférer une architecture claire à un correctif rapide opaque.
 - Si une partie du code devient difficile à tester ou à comprendre, réduire la complexité avant d'ajouter de nouvelles couches.
 
-Pour les tests backend `personal-cloud-api`:
+Pour les tests backend `GG-API`:
 
 - Créer les specs à côté du fichier testé quand c'est cohérent avec l'organisation existante.
 - Mock les dépendances externes: Google, Vaultwarden, mail providers, IA, réseau, filesystem si nécessaire.
@@ -288,7 +288,7 @@ Selon la zone modifiée, vérifier au minimum:
 - démarrage local: vérifier que le service visé répond
 - sécurité: `make security-audit` si la stack est lancée
 - logique métier: exécuter les tests disponibles pertinents pour la zone modifiée
-- backend API: `cd personal-cloud-api && npm test -- --runInBand`
+- backend API: `cd GG-API && npm test -- --runInBand`
 - correctif de bug: ajouter ou exécuter un test de non-régression si possible
 
 Si une validation complète n'est pas possible, l'indiquer explicitement.
@@ -340,7 +340,7 @@ Pour `GG-Project`, un agent doit privilégier:
 - l'isolation des services optionnels
 - la sécurité des variables d'environnement
 - des changements réversibles et faciles à auditer
-- la couverture progressive des fichiers sensibles de `personal-cloud-api`
+- la couverture progressive des fichiers sensibles de `GG-API`
 - les tests de sécurité utiles plutôt que la couverture artificielle
 
 Si un besoin concerne seulement l'ouverture locale de l'application, l'agent doit éviter de déclencher des builds lourds inutiles.
@@ -351,7 +351,7 @@ Si un besoin concerne seulement l'ouverture locale de l'application, l'agent doi
 Tu travailles sur GG-Project.
 
 Lis d'abord AGENT.md.
-Si la tâche touche personal-cloud-api, les tests, l'authentification, l'autorisation, les secrets, les logs ou les accès utilisateur, lis aussi TODO_SECURITE_GG_PROJECT.md.
+Si la tâche touche GG-API, les tests, l'authentification, l'autorisation, les secrets, les logs ou les accès utilisateur, lis aussi TODO_SECURITE_GG_PROJECT.md.
 
 Objectif actuel:
 augmenter la couverture de tests sécurité du backend sans casser l'existant.

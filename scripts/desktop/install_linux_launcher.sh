@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DESKTOP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
-ICON_PATH="${ROOT_DIR}/personal-cloud-front/src/favicon.ico"
+ICON_PATH="${ROOT_DIR}/GG-Front/src/favicon.ico"
 EXEC_PATH="${ROOT_DIR}/scripts/desktop/open_local_app.sh"
 
 mkdir -p "$DESKTOP_DIR"

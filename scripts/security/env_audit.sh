@@ -51,10 +51,10 @@ len() {
 files=("$@")
 if [[ ${#files[@]} -eq 0 ]]; then
   default_candidates=(
-    "personal-cloud-infra/.env"
-    "personal-cloud-infra/.env.local"
-    "personal-cloud-infra/.env.prod"
-    "personal-cloud-api/.env"
+    "GG-Infra/.env"
+    "GG-Infra/.env.local"
+    "GG-Infra/.env.prod"
+    "GG-API/.env"
   )
   for f in "${default_candidates[@]}"; do
     [[ -f "${f}" ]] && files+=("${f}")
@@ -317,8 +317,8 @@ for file in "${files[@]}"; do
     fi
   fi
 
-  if [[ -n "$(git -C personal-cloud-infra ls-files --error-unmatch .env 2>/dev/null || true)" ]]; then
-    issues+=("FAIL personal-cloud-infra/.env is tracked in git")
+  if [[ -n "$(git -C GG-Infra ls-files --error-unmatch .env 2>/dev/null || true)" ]]; then
+    issues+=("FAIL GG-Infra/.env is tracked in git")
     fail=$((fail + 1))
   fi
 

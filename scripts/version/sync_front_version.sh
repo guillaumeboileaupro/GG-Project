@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-FRONT_DIR="${ROOT_DIR}/personal-cloud-front"
+FRONT_DIR="${ROOT_DIR}/GG-Front"
 
 count() {
   git -C "$1" rev-list --count HEAD
@@ -13,9 +13,9 @@ short_sha() {
 }
 
 x="$(count "${ROOT_DIR}")"
-y="$(count "${ROOT_DIR}/personal-cloud-api")"
-z="$(count "${ROOT_DIR}/personal-cloud-infra")"
-u="$(count "${ROOT_DIR}/personal-cloud-shared")"
+y="$(count "${ROOT_DIR}/GG-API")"
+z="$(count "${ROOT_DIR}/GG-Infra")"
+u="$(count "${ROOT_DIR}/GG-Shared")"
 front_count="$(count "${FRONT_DIR}")"
 front_sha="$(short_sha "${FRONT_DIR}")"
 

@@ -1,8 +1,8 @@
 COMPOSE ?= docker compose
-COMPOSE_FILE ?= $(firstword $(wildcard personal-cloud-infra/docker-compose.local.yml personal-cloud-infra/docker-compose.yml docker-compose.yml))
-INFRA_ENV_FILE ?= $(if $(wildcard personal-cloud-infra/.env.local),personal-cloud-infra/.env.local,personal-cloud-infra/.env)
-INFRA_ENV_FILE_PROD ?= personal-cloud-infra/.env.prod
-COMPOSE_FILE_PROD ?= personal-cloud-infra/docker-compose.prod.yml
+COMPOSE_FILE ?= $(firstword $(wildcard GG-Infra/docker-compose.local.yml GG-Infra/docker-compose.yml docker-compose.yml))
+INFRA_ENV_FILE ?= $(if $(wildcard GG-Infra/.env.local),GG-Infra/.env.local,GG-Infra/.env)
+INFRA_ENV_FILE_PROD ?= GG-Infra/.env.prod
+COMPOSE_FILE_PROD ?= GG-Infra/docker-compose.prod.yml
 DOZZLE_PORT_SCRIPT ?= scripts/docker/select_dozzle_port.sh
 READ_PATH ?= README.md
 READ_LINES ?= 200
@@ -86,7 +86,7 @@ down-front:
 	$(call run_logged,env COMPOSE_PROFILES=front $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) rm -f -s front down)
 
 down-prod:
-	$(call run_logged,env COMPOSE_PROFILES=mail,ops,vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down)
+	$(call run_logged,env COMPOSE_PROFILES=mail,ops,vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f GG-Infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) down)
 
 restart: down up
 
@@ -113,16 +113,16 @@ password-manager-logs:
 	$(call run_logged,$(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 vaultwarden)
 
 logs-prod:
-	$(call run_logged,env COMPOSE_PROFILES=mail,ops,vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s))
+	$(call run_logged,env COMPOSE_PROFILES=mail,ops,vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f GG-Infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 $(s))
 
 password-manager-up-prod:
-	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; docker network inspect "$${PROJECT}_vault" >/dev/null 2>&1 || docker network create "$${PROJECT}_vault" >/dev/null; docker volume inspect "$${PROJECT}_vaultwarden_data" >/dev/null 2>&1 || docker volume create "$${PROJECT}_vaultwarden_data" >/dev/null; COMPOSE_PROFILES=vault $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d vaultwarden')
+	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; docker network inspect "$${PROJECT}_vault" >/dev/null 2>&1 || docker network create "$${PROJECT}_vault" >/dev/null; docker volume inspect "$${PROJECT}_vaultwarden_data" >/dev/null 2>&1 || docker volume create "$${PROJECT}_vaultwarden_data" >/dev/null; COMPOSE_PROFILES=vault $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f GG-Infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d vaultwarden')
 
 password-manager-down-prod:
-	$(call run_logged,env COMPOSE_PROFILES=vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop vaultwarden)
+	$(call run_logged,env COMPOSE_PROFILES=vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f GG-Infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop vaultwarden)
 
 password-manager-logs-prod:
-	$(call run_logged,env COMPOSE_PROFILES=vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 vaultwarden)
+	$(call run_logged,env COMPOSE_PROFILES=vault $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f GG-Infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 vaultwarden)
 
 password-manager-backup-key-init:
 	$(call run_logged,bash scripts/security/password_manager_init_backup_key.sh)
@@ -174,13 +174,13 @@ admin-console-logs:
 	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE) -f $(COMPOSE_FILE) logs -f --tail=200 admin-console)
 
 admin-console-up-prod:
-	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; for network in "$${PROJECT}_traefik" "$${PROJECT}_admin_console"; do docker network inspect "$${network}" >/dev/null 2>&1 || docker network create "$${network}" >/dev/null; done; docker volume inspect "$${PROJECT}_admin_console_logs" >/dev/null 2>&1 || docker volume create "$${PROJECT}_admin_console_logs" >/dev/null; COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f personal-cloud-infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d traefik admin-console')
+	$(call run_logged,bash -lc 'PROJECT="$$(grep -E "^COMPOSE_PROJECT_NAME=" "$(INFRA_ENV_FILE_PROD)" 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d "\"'"'"'" || true)"; PROJECT="$${PROJECT:-gg-project}"; for network in "$${PROJECT}_traefik" "$${PROJECT}_admin_console"; do docker network inspect "$${network}" >/dev/null 2>&1 || docker network create "$${network}" >/dev/null; done; docker volume inspect "$${PROJECT}_admin_console_logs" >/dev/null 2>&1 || docker volume create "$${PROJECT}_admin_console_logs" >/dev/null; COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file "$(INFRA_ENV_FILE_PROD)" -f GG-Infra/docker-compose.yml -f "$(COMPOSE_FILE_PROD)" up -d traefik admin-console')
 
 admin-console-down-prod:
-	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop admin-console)
+	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f GG-Infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) stop admin-console)
 
 admin-console-logs-prod:
-	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f personal-cloud-infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 admin-console)
+	$(call run_logged,env COMPOSE_PROFILES=admin-console $(COMPOSE) --env-file $(INFRA_ENV_FILE_PROD) -f GG-Infra/docker-compose.yml -f $(COMPOSE_FILE_PROD) logs -f --tail=200 admin-console)
 
 admin-console-review:
 	$(call run_logged,bash scripts/security/admin_console_review.sh)
@@ -284,7 +284,7 @@ npm-fix-perms-front:
 	$(call run_logged,bash scripts/dev/fix_npm_permissions_front.sh)
 
 npm-fix-perms-workspace:
-	$(call run_logged,bash scripts/dev/fix_npm_permissions_front.sh /workspace/personal-cloud-front)
+	$(call run_logged,bash scripts/dev/fix_npm_permissions_front.sh /workspace/GG-Front)
 
 clean:
 	$(call run_logged,bash scripts/docker/clean.sh --project-only)
@@ -305,7 +305,7 @@ mongo-fix-auth:
 
 # ---- Git helpers ----
 
-SUBMODULES := personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared
+SUBMODULES := GG-API GG-Front GG-Infra GG-Shared
 
 .PHONY: git-status git-pull git-sync git-commit-all git-push-all git-push-gg git-dirty git-dirty-infra git-dirty-shared git-sync-all git-stash-list git-install-hooks
 
@@ -338,10 +338,10 @@ git-push-gg:
 	$(call run_logged,bash scripts/git/push-gg.sh)
 
 git-dirty-infra:
-	$(call run_logged,bash -lc "cd personal-cloud-infra && git status --porcelain")
+	$(call run_logged,bash -lc "cd GG-Infra && git status --porcelain")
 
 git-dirty-shared:
-	$(call run_logged,bash -lc "cd personal-cloud-shared && git status --porcelain")
+	$(call run_logged,bash -lc "cd GG-Shared && git status --porcelain")
 
 git-stash-list:
 	$(call run_logged,bash scripts/git/stash-list.sh)

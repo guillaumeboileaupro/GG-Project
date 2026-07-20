@@ -16,7 +16,7 @@ Cette revue s'appuie sur :
 
 - `docs/security/PHASE0_SECURITY_CARTOGRAPHY.md`
 - `docs/security/NETWORK_PROD_VERIFICATION.md`
-- `personal-cloud-infra/docker-compose.prod.yml`
+- `GG-Infra/docker-compose.prod.yml`
 
 ## Résumé exécutif
 

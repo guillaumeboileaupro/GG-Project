@@ -1,7 +1,7 @@
 # Security Audit
 
 Date: 2026-07-12
-Scope: `GG-Project` root, `personal-cloud-api`, `personal-cloud-infra`, root security scripts
+Scope: `GG-Project` root, `GG-API`, `GG-Infra`, root security scripts
 
 ## Scope and method
 
@@ -28,7 +28,7 @@ Result: `PASS`
 
 Notes:
 
-- `personal-cloud-infra/.env`, `.env.local`, `.env.prod` and `personal-cloud-api/.env` passed the repository audit rules.
+- `GG-Infra/.env`, `.env.local`, `.env.prod` and `GG-API/.env` passed the repository audit rules.
 - only informational findings remained on local HTTP development settings.
 
 ### `make security-audit`
@@ -66,9 +66,9 @@ Severity: `CRITICAL`
 
 Evidence:
 
-- `personal-cloud-api/src/auth/auth.service.ts:89-100`
-- `personal-cloud-api/src/auth/auth.service.ts:145-157`
-- `personal-cloud-api/src/auth/auth.controller.ts:25-37`
+- `GG-API/src/auth/auth.service.ts:89-100`
+- `GG-API/src/auth/auth.service.ts:145-157`
+- `GG-API/src/auth/auth.controller.ts:25-37`
 
 What happens:
 
@@ -99,13 +99,13 @@ Severity: `MEDIUM`
 
 Evidence:
 
-- `personal-cloud-infra/docker-compose-backup/docker-compose.local.yml:76`
-- `personal-cloud-infra/docker-compose-backup/docker-compose.local.yml:98`
-- `personal-cloud-infra/docker-compose-backup/docker-compose.local.yml:104`
-- `personal-cloud-infra/docker-compose-backup/docker-compose.yml:116`
-- `personal-cloud-infra/docker-compose-backup/docker-compose.simple.yml:12`
-- `personal-cloud-infra/docker-compose-backup/docker-compose.simple.yml:18`
-- `personal-cloud-infra/docker-compose-backup/docker-compose.simple.yml:39`
+- `GG-Infra/docker-compose-backup/docker-compose.local.yml:76`
+- `GG-Infra/docker-compose-backup/docker-compose.local.yml:98`
+- `GG-Infra/docker-compose-backup/docker-compose.local.yml:104`
+- `GG-Infra/docker-compose-backup/docker-compose.yml:116`
+- `GG-Infra/docker-compose-backup/docker-compose.simple.yml:12`
+- `GG-Infra/docker-compose-backup/docker-compose.simple.yml:18`
+- `GG-Infra/docker-compose-backup/docker-compose.simple.yml:39`
 
 What happens:
 
@@ -135,10 +135,10 @@ Severity: `MEDIUM`
 
 Evidence:
 
-- `personal-cloud-api/src/common/storage-path.ts:8-21`
-- `personal-cloud-api/src/shares/public-shares.controller.ts:24-26`
-- `personal-cloud-api/src/shares/public-shares.controller.ts:42-44`
-- `personal-cloud-api/src/shares/public-shares.controller.ts:55-57`
+- `GG-API/src/common/storage-path.ts:8-21`
+- `GG-API/src/shares/public-shares.controller.ts:24-26`
+- `GG-API/src/shares/public-shares.controller.ts:42-44`
+- `GG-API/src/shares/public-shares.controller.ts:55-57`
 
 What happens:
 

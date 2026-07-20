@@ -21,12 +21,12 @@ add_warning() { WARNINGS+=("$1"); }
 add_info() { INFOS+=("$1"); }
 
 runtime_env_file() {
-  if [[ -f "$ROOT_DIR/personal-cloud-infra/.env.local" ]]; then
-    printf '%s\n' "$ROOT_DIR/personal-cloud-infra/.env.local"
+  if [[ -f "$ROOT_DIR/GG-Infra/.env.local" ]]; then
+    printf '%s\n' "$ROOT_DIR/GG-Infra/.env.local"
     return 0
   fi
-  if [[ -f "$ROOT_DIR/personal-cloud-infra/.env" ]]; then
-    printf '%s\n' "$ROOT_DIR/personal-cloud-infra/.env"
+  if [[ -f "$ROOT_DIR/GG-Infra/.env" ]]; then
+    printf '%s\n' "$ROOT_DIR/GG-Infra/.env"
     return 0
   fi
   return 1
@@ -106,15 +106,15 @@ check_security_baseline() {
   if [[ -x scripts/security/env_audit.sh ]]; then
     local env_out
     local env_files=()
-    local runtime_infra_env="personal-cloud-infra/.env"
-    if [[ -f "personal-cloud-infra/.env.local" ]]; then
-      runtime_infra_env="personal-cloud-infra/.env.local"
+    local runtime_infra_env="GG-Infra/.env"
+    if [[ -f "GG-Infra/.env.local" ]]; then
+      runtime_infra_env="GG-Infra/.env.local"
     fi
     if [[ -f "${runtime_infra_env}" ]]; then
       env_files+=("${runtime_infra_env}")
     fi
-    if [[ -f "personal-cloud-api/.env" ]]; then
-      env_files+=("personal-cloud-api/.env")
+    if [[ -f "GG-API/.env" ]]; then
+      env_files+=("GG-API/.env")
     fi
 
     if [[ ${#env_files[@]} -eq 0 ]]; then
@@ -132,9 +132,9 @@ check_security_baseline() {
     add_info "env audit indisponible (run: make env-audit)"
   fi
 
-  local infra_env_file="personal-cloud-infra/.env"
-  if [[ -f "personal-cloud-infra/.env.local" ]]; then
-    infra_env_file="personal-cloud-infra/.env.local"
+  local infra_env_file="GG-Infra/.env"
+  if [[ -f "GG-Infra/.env.local" ]]; then
+    infra_env_file="GG-Infra/.env.local"
   fi
   local redundancy_enabled
   redundancy_enabled="$(grep -E '^STORAGE_REDUNDANCY_ENABLED=' "${infra_env_file}" 2>/dev/null | tail -n1 | cut -d'=' -f2- | tr '[:upper:]' '[:lower:]' | xargs || true)"
@@ -190,12 +190,12 @@ find_compose_file() {
     echo "$COMPOSE_FILE"
     return 0
   fi
-  if [[ -f "personal-cloud-infra/docker-compose.local.yml" ]]; then
-    echo "personal-cloud-infra/docker-compose.local.yml"
+  if [[ -f "GG-Infra/docker-compose.local.yml" ]]; then
+    echo "GG-Infra/docker-compose.local.yml"
     return 0
   fi
-  if [[ -f "personal-cloud-infra/docker-compose.yml" ]]; then
-    echo "personal-cloud-infra/docker-compose.yml"
+  if [[ -f "GG-Infra/docker-compose.yml" ]]; then
+    echo "GG-Infra/docker-compose.yml"
     return 0
   fi
   if [[ -f "docker-compose.yml" ]]; then
@@ -463,7 +463,7 @@ check_git_state() {
     say "root repo: clean"
   fi
 
-  local submodules=(personal-cloud-api personal-cloud-front personal-cloud-infra personal-cloud-shared)
+  local submodules=(GG-API GG-Front GG-Infra GG-Shared)
   local dirty_count=0
   local sm
   for sm in "${submodules[@]}"; do
