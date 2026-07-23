@@ -32,7 +32,8 @@ Le dépôt `guillaumeboileaupro/CV` a uniquement servi de référence pour porte
 - le registre multi-provider ;
 - les règles anti-invention ;
 - le parcours analyse, questions, validation et génération ;
-- le style et l’ordre des sections du template AltaCV.
+- le style et l’ordre des sections du template AltaCV ;
+- la structure réelle des CV récents rangés sous `applications/<entreprise>/<poste>/`.
 
 ## Règle essentielle de génération
 
@@ -181,6 +182,20 @@ Le renderer TypeScript conserve les caractéristiques de la référence :
 - sections Profile, Target Role Fit, Languages, Education, Professional Training, Projects et Compétences clés ;
 - libellé employeur `CNES` pour l’expérience concernée ;
 - aucune photo ni dépendance vers un fichier externe.
+
+## Compatibilité avec les CV historiques du dépôt CV
+
+Les CV historiques importés depuis `guillaumeboileaupro/CV` peuvent utiliser les libellés anglais du premier template ou les libellés français des versions récentes.
+
+L’analyse du corpus doit accepter au minimum les variantes suivantes :
+
+- `Experience` ou `Expérience` ;
+- `Profile` ou `Profil` ;
+- `Target Role Fit` ou `Adéquation au poste` ;
+- `Projects`, `Projets` ou `Projets principaux` ;
+- `Compétences clés`.
+
+Cette compatibilité évite que les CV récents comme `applications/capgemini/ingenieur-ivvq-logiciel` soient ignorés par l’agent uniquement parce que leurs sections ont été francisées.
 
 ## Mise à jour du CV public
 
