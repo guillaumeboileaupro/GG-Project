@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GG-Project Local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <img src="logo.svg" alt="">
+      <div><strong>GG-Project</strong><span>LOCAL</span></div>
+    </div>
+    <nav>
+      <button class="nav active" data-view="dashboard">Vue d’ensemble</button>
+      <button class="nav" data-view="logs">Journaux</button>
+      <button class="nav" data-view="tools">Outils</button>
+    </nav>
+    <div class="aside-foot"><i></i> Contrôle local sécurisé</div>
+  </aside>
+  <main>
+    <header>
+      <div><p>CONTROL CENTER</p><h1>Bonjour Guillaume.</h1></div>
+      <button id="refresh" class="ghost">Actualiser</button>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="metrics">
+        <article><span>ÉTAT GLOBAL</span><strong id="overall">—</strong></article>
+        <article><span>CONTENEURS ACTIFS</span><strong id="running">—</strong></article>
+        <article><span>SERVICES EN ERREUR</span><strong id="failed">—</strong></article>
+        <article><span>DOCKER</span><strong id="docker">—</strong></article>
+      </div>
+      <div class="card actions">
+        <div class="section-title"><div><span>ACTIONS</span><h2>Piloter GG-Project</h2></div></div>
+        <div class="action-grid">
+          <button class="primary run" data-action="up">Démarrer</button>
+          <button class="primary run" data-action="up-front">Démarrer avec le frontend</button>
+          <button class="secondary run" data-action="open">Ouvrir GG-Project</button>
+          <button class="secondary" id="open-all">Ouvrir les services web</button>
+          <button class="secondary run" data-action="doctor">Diagnostic</button>
+          <button class="danger run" data-action="down">Arrêter</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title"><div><span>INFRASTRUCTURE</span><h2>Services et ports</h2></div><small id="updated"></small></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Service</th><th>Conteneur</th><th>État</th><th>Santé</th><th>Ports</th><th>Adresse</th></tr></thead>
+          <tbody id="services"></tbody>
+        </table></div>
+      </div>
+      <div class="card console-card">
+        <div class="section-title"><div><span>DERNIÈRE COMMANDE</span><h2 id="command">Prêt</h2></div><b id="command-state"></b></div>
+        <pre id="output">GG-Project Local prêt.</pre>
+      </div>
+    </section>
+
+    <section id="logs" class="view">
+      <div class="card full">
+        <div class="section-title"><div><span>JOURNAUX</span><h2>Logs des services</h2></div></div>
+        <div class="toolbar">
+          <select id="log-service"></select>
+          <select id="log-lines"><option>50</option><option>100</option><option selected>200</option><option>500</option><option>1000</option></select>
+          <button class="primary" id="load-logs">Actualiser</button>
+          <button class="secondary" id="follow">Suivre</button>
+          <button class="secondary" id="stop-follow">Arrêter</button>
+          <button class="secondary" id="copy-logs">Copier</button>
+        </div>
+        <pre id="log-output">Sélectionnez un service.</pre>
+      </div>
+    </section>
+
+    <section id="tools" class="view">
+      <div class="card full">
+        <div class="section-title"><div><span>MAINTENANCE</span><h2>Outils du projet</h2></div></div>
+        <div class="tools">
+          <article><div><b>Diagnostic</b><p>Vérifie Docker, Compose et les ports.</p></div><button class="secondary run" data-action="doctor">Exécuter</button></article>
+          <article><div><b>Audit de sécurité</b><p>Contrôle la configuration locale.</p></div><button class="secondary run" data-action="security-audit">Exécuter</button></article>
+          <article><div><b>Audit d’environnement</b><p>Vérifie les variables requises.</p></div><button class="secondary run" data-action="env-audit">Exécuter</button></article>
+          <article><div><b>Environnement API</b><p>Valeurs effectives, secrets masqués.</p></div><button class="secondary run" data-action="print-api-env">Afficher</button></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

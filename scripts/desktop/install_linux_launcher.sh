@@ -6,8 +6,8 @@ DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 DESKTOP_DIR="${DATA_HOME}/applications"
 DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
 ICON_DIR="${DATA_HOME}/icons"
-ICON_PATH="${ICON_DIR}/gg-project-local.png"
-SOURCE_ICON="${ROOT_DIR}/scripts/desktop/gg-project-local.png"
+ICON_PATH="${ICON_DIR}/gg-project-local.svg"
+SOURCE_ICON="${ROOT_DIR}/scripts/desktop/gg-project-local-icon.svg"
 EXEC_PATH="${ROOT_DIR}/scripts/desktop/gg-project-local"
 
 if [[ ! -f "$SOURCE_ICON" ]]; then
@@ -17,7 +17,7 @@ fi
 
 mkdir -p "$DESKTOP_DIR" "$ICON_DIR"
 cp "$SOURCE_ICON" "$ICON_PATH"
-rm -f "${ICON_DIR}/gg-project-local.ico"
+rm -f "${ICON_DIR}/gg-project-local.ico" "${ICON_DIR}/gg-project-local.png"
 
 cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]
@@ -30,6 +30,7 @@ Icon=${ICON_PATH}
 Terminal=false
 Categories=Development;
 StartupNotify=true
+StartupWMClass=GGProjectLocal
 EOF
 
 chmod 755 "$EXEC_PATH"

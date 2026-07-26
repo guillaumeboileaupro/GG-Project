@@ -3,8 +3,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT_DIR"
-if [[ ! -x /usr/bin/python3 ]]; then
-  echo "Python système introuvable : /usr/bin/python3" >&2
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js est requis pour GG-Project Local." >&2
   exit 1
 fi
-exec /usr/bin/python3 -m scripts.desktop.gg_project_local.app
+exec node scripts/desktop/local-launcher/server.mjs
