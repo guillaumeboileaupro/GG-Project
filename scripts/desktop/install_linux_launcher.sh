@@ -6,7 +6,7 @@ DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 DESKTOP_DIR="${DATA_HOME}/applications"
 DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
 ICON_DIR="${DATA_HOME}/icons"
-ICON_PATH="${ICON_DIR}/gg-project-local.svg"
+ICON_PATH="${ICON_DIR}/gg-project-local-v2.svg"
 SOURCE_ICON="${ROOT_DIR}/scripts/desktop/local-launcher/logo-local.svg"
 LIB_DIR="${DATA_HOME}/../lib/gg-project-local"
 EXEC_PATH="${LIB_DIR}/gg-project-local"
@@ -24,7 +24,10 @@ fi
 
 mkdir -p "$DESKTOP_DIR" "$ICON_DIR" "$LIB_DIR"
 cp "$SOURCE_ICON" "$ICON_PATH"
-rm -f "${ICON_DIR}/gg-project-local.ico" "${ICON_DIR}/gg-project-local.png"
+rm -f \
+  "${ICON_DIR}/gg-project-local.svg" \
+  "${ICON_DIR}/gg-project-local.ico" \
+  "${ICON_DIR}/gg-project-local.png"
 gcc -std=c11 -O2 -Wall -Wextra \
   "-DGG_PROJECT_ROOT=\"${ROOT_DIR}\"" \
   "$SOURCE_FILE" -o "$EXEC_PATH" \
