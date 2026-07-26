@@ -19,4 +19,4 @@ if [[ ! -x "$ELECTRON_BIN" || ! -f "$MAIN_FILE" ]]; then
 fi
 
 cd "$LAUNCHER_DIR"
-exec "$ELECTRON_BIN" .
+exec "$ELECTRON_BIN" . --class=gg-project-local
