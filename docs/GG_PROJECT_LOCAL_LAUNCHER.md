@@ -5,16 +5,19 @@ demande. Elle ne crée ni serveur permanent, ni démon, ni démarrage automatiqu
 
 ## Architecture
 
-- `scripts/desktop/local-launcher/gg_project_local.c` contient l'application
-  GTK 3 native, la détection Docker et les actions autorisées.
+- `scripts/desktop/local-launcher/gg_project_local.c` contient la fenêtre
+  GTK 3 native et intègre l'interface avec WebKitGTK.
+- Les fichiers HTML/CSS/JS de `scripts/desktop/local-launcher/` sont ceux de
+  l'interface validée initialement dans Chromium.
 - `scripts/desktop/install_linux_launcher.sh` compile le binaire utilisateur
   avec GTK 3 puis installe l'entrée Ubuntu.
 - Les opérations restent déléguées aux cibles existantes du `Makefile`.
   Aucune commande saisie par l'utilisateur n'est exécutée.
 
 L'interface est une fenêtre GTK native avec les décorations GNOME, comme le
-Terminal. Elle ne lance aucun navigateur et ne crée aucun serveur HTTP. Elle ne
-nécessite ni Electron, ni Chromium, ni Python, ni démon.
+Terminal. WebKitGTK affiche l'interface HTML/CSS à l'identique sans lancer
+Chromium. Un serveur Node écoute uniquement sur `127.0.0.1`, sur un port
+aléatoire, pendant la vie de la fenêtre puis s'arrête avec elle.
 
 ## Installation et désinstallation
 
@@ -64,9 +67,8 @@ Le bouton **Diagnostic** exécute `make doctor`. Toute sortie d'erreur et tout
 code d'échec sont conservés dans l'interface. Docker doit être installé, actif
 et utilisable par l'utilisateur sans `sudo`.
 
-GTK 3 et son compilateur doivent être disponibles. Ubuntu 22.04 fournit les
-bibliothèques utilisées et l'installateur vérifie leur présence sans installer
-de paquet. La fenêtre s'ouvre à `1100 × 780` pixels avec un cadre GNOME natif.
+GTK 3, WebKitGTK 4.0 et leurs fichiers de développement doivent être
+disponibles. La fenêtre s'ouvre à `1100 × 780` pixels avec un cadre GNOME natif.
 
 Le contrôle après fermeture de session ou redémarrage et l'intégration réelle
 au menu GNOME nécessitent une session graphique Ubuntu et restent des

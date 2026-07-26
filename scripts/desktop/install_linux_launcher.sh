@@ -17,8 +17,8 @@ if [[ ! -f "$SOURCE_ICON" ]]; then
   exit 1
 fi
 
-if ! pkg-config --exists gtk+-3.0; then
-  echo "GTK 3 development files are required." >&2
+if ! pkg-config --exists gtk+-3.0 webkit2gtk-4.0; then
+  echo "GTK 3 and WebKitGTK development files are required." >&2
   exit 1
 fi
 
@@ -28,7 +28,7 @@ rm -f "${ICON_DIR}/gg-project-local.ico" "${ICON_DIR}/gg-project-local.png"
 gcc -std=c11 -O2 -Wall -Wextra \
   "-DGG_PROJECT_ROOT=\"${ROOT_DIR}\"" \
   "$SOURCE_FILE" -o "$EXEC_PATH" \
-  $(pkg-config --cflags --libs gtk+-3.0)
+  $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.0)
 
 cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]

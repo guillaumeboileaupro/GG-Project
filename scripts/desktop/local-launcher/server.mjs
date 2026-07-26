@@ -1,0 +1,267 @@
+import { execFile, execFileSync, spawn } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { dirname, extname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HERE, "../../..");
+const ENV_FILE = existsSync(join(ROOT, "GG-Infra/.env.local"))
+  ? join(ROOT, "GG-Infra/.env.local")
+  : join(ROOT, "GG-Infra/.env");
+const COMPOSE_FILE = [
+  "GG-Infra/docker-compose.local.yml",
+  "GG-Infra/docker-compose.yml",
+  "docker-compose.yml",
+].map((path) => join(ROOT, path)).find(existsSync);
+const COMPOSE = [
+  "compose", "--env-file", ENV_FILE, "-f", COMPOSE_FILE, "--profile", "*",
+];
+const ACTIONS = new Map([
+  ["up", ["make", ["up"]]],
+  ["up-front", ["make", ["up-front"]]],
+  ["down", ["make", ["down"]]],
+  ["doctor", ["make", ["doctor"]]],
+  ["security-audit", ["make", ["security-audit"]]],
+  ["env-audit", ["make", ["env-audit"]]],
+  ["print-api-env", ["make", ["print-api-env"]]],
+]);
+const NON_HTTP = ["mongo", "redis", "docker-proxy"];
+const MIME = new Map([
+  [".html", "text/html; charset=utf-8"],
+  [".css", "text/css; charset=utf-8"],
+  [".js", "text/javascript; charset=utf-8"],
+  [".svg", "image/svg+xml"],
+]);
+const state = {
+  busy: false,
+  command: "",
+  output: "GG-Project Local prêt.",
+  returncode: null,
+};
+let shutdownApp = () => {};
+
+function command(file, args) {
+  try {
+    return {
+      code: 0,
+      output: execFileSync(file, args, {
+        cwd: ROOT,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      }),
+    };
+  } catch (error) {
+    return {
+      code: error.status ?? 1,
+      output: `${error.stdout ?? ""}${error.stderr ?? error.message}`,
+    };
+  }
+}
+
+export function maskSecrets(text) {
+  return text.split("\n").map((line) => {
+    const match = line.match(/^(\s*([^:=\s]+)\s*[:=]\s*)(.*)$/);
+    return match && /(secret|password|passwd|token|api[-_]?key|credential)/i.test(match[2])
+      ? `${match[1]}[MASQUÉ]`
+      : line;
+  }).join("\n");
+}
+
+export function parseComposePs(text) {
+  return text.split("\n").filter(Boolean).flatMap((line) => {
+    try {
+      const item = JSON.parse(line);
+      return [{
+        name: item.Service || item.Name,
+        container: item.Name || "",
+        state: item.State || "unknown",
+        health: item.Health || "—",
+        ports: (item.Publishers || []).map((port) => ({
+          internal: port.TargetPort,
+          external: port.PublishedPort || null,
+          protocol: port.Protocol || "tcp",
+        })),
+      }];
+    } catch {
+      return [];
+    }
+  });
+}
+
+export function serviceUrl(service, port) {
+  if (!port.external || NON_HTTP.some((name) => service.name.includes(name))) {
+    return null;
+  }
+  const scheme = [port.internal, port.external].includes(443) ? "https" : "http";
+  return `${scheme}://localhost:${port.external}`;
+}
+
+function status() {
+  if (!COMPOSE_FILE) {
+    return { services: [], errors: ["Aucun fichier Compose local."], running: 0,
+      failed: 0, overall: "arrêté" };
+  }
+  const config = command("docker", [...COMPOSE, "config", "--services"]);
+  const runtime = command("docker", [...COMPOSE, "ps", "--all", "--format", "json"]);
+  const names = config.code === 0 ? config.output.trim().split(/\s+/).filter(Boolean) : [];
+  const active = runtime.code === 0 ? parseComposePs(runtime.output) : [];
+  const byName = new Map(active.map((service) => [service.name, service]));
+  const ordered = [...new Set([...names, ...active.map((service) => service.name)])];
+  const services = ordered.map((name) => byName.get(name) || {
+    name, container: "", state: "absent", health: "—", ports: [],
+  });
+  services.forEach((service) => service.ports.forEach((port) => {
+    port.url = serviceUrl(service, port);
+  }));
+  const errors = [
+    ...(config.code ? [config.output.trim()] : []),
+    ...(runtime.code ? [runtime.output.trim()] : []),
+  ].filter(Boolean);
+  const running = services.filter((service) => service.state === "running").length;
+  const failed = services.filter((service) =>
+    ["exited", "dead"].includes(service.state) || service.health === "unhealthy"
+  ).length;
+  return {
+    services, errors, running, failed,
+    overall: !running ? "arrêté"
+      : running === services.length ? "démarré" : "partiellement démarré",
+  };
+}
+
+function startAction(name) {
+  if (name === "open") {
+    const front = status().services
+      .flatMap((service) => service.name === "front" ? service.ports : [])
+      .map((port) => port.url)
+      .find(Boolean) || "http://localhost:4200";
+    spawn("xdg-open", [front], { detached: true, stdio: "ignore" }).unref();
+    state.command = `xdg-open ${front}`;
+    state.output = `Ouverture de ${front}`;
+    state.returncode = 0;
+    return true;
+  }
+  const action = ACTIONS.get(name);
+  if (!action || state.busy) return false;
+  state.busy = true;
+  state.command = [action[0], ...action[1]].join(" ");
+  state.output = "";
+  state.returncode = null;
+  execFile(action[0], action[1], { cwd: ROOT, encoding: "utf8" },
+    (error, stdout, stderr) => {
+      let output = `${stdout}${stderr}`;
+      if (name === "print-api-env") output = maskSecrets(output);
+      state.output = output || `Commande terminée (code ${error?.code ?? 0}).`;
+      state.returncode = error?.code ?? 0;
+      state.busy = false;
+    });
+  return true;
+}
+
+function json(response, payload, code = 200) {
+  const body = Buffer.from(JSON.stringify(payload));
+  response.writeHead(code, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": body.length,
+    "Cache-Control": "no-store",
+  });
+  response.end(body);
+}
+
+const server = createServer(async (request, response) => {
+  const url = new URL(request.url, "http://127.0.0.1");
+  if (request.method === "GET" && url.pathname === "/api/status") {
+    json(response, status());
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/api/action") {
+    json(response, state);
+    return;
+  }
+  if (request.method === "POST" && url.pathname.startsWith("/api/run/")) {
+    const accepted = startAction(url.pathname.slice(9));
+    json(response, { accepted }, accepted ? 202 : 409);
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/api/logs") {
+    const snapshot = status();
+    const service = url.searchParams.get("service") || "";
+    const lines = Math.min(1000, Math.max(10, Number(url.searchParams.get("lines")) || 200));
+    if (!snapshot.services.some((item) => item.name === service)) {
+      json(response, { error: "Service inconnu." }, 400);
+      return;
+    }
+    const result = command("docker", [
+      ...COMPOSE, "logs", "--no-color", `--tail=${lines}`, service,
+    ]);
+    json(response, { output: result.output, returncode: result.code });
+    return;
+  }
+  if (request.method === "POST" && url.pathname === "/api/open-all") {
+    const services = status().services;
+    const urls = [...new Set(services.flatMap((service) =>
+      service.ports.map((port) => port.url).filter(Boolean)
+    ))];
+    const results = await Promise.all(urls.map(async (target) => {
+      try {
+        const check = await fetch(target, { signal: AbortSignal.timeout(2000) });
+        check.body?.cancel();
+        spawn("xdg-open", [target], { detached: true, stdio: "ignore" }).unref();
+        return { url: target, opened: true };
+      } catch (error) {
+        return { url: target, opened: false, error: error.message };
+      }
+    }));
+    json(response, { results });
+    return;
+  }
+  if (request.method === "POST" && url.pathname === "/api/quit") {
+    json(response, { closing: true });
+    setImmediate(shutdownApp);
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/brand-logo.svg") {
+    const body = readFileSync(join(ROOT, "GG-Front/src/assets/logo-gg-project.svg"));
+    response.writeHead(200, {
+      "Content-Type": "image/svg+xml",
+      "Content-Length": body.length,
+      "Cache-Control": "no-store",
+    });
+    response.end(body);
+    return;
+  }
+  const relative = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+  const target = resolve(HERE, relative);
+  if (!target.startsWith(`${HERE}/`) || !existsSync(target)) {
+    response.writeHead(404).end();
+    return;
+  }
+  const body = readFileSync(target);
+  response.writeHead(200, {
+    "Content-Type": MIME.get(extname(target)) || "application/octet-stream",
+    "Content-Length": body.length,
+  });
+  response.end(body);
+});
+
+export function launch() {
+  server.listen(0, "127.0.0.1", () => {
+    let closing = false;
+    const cleanup = () => {
+      if (closing) return;
+      closing = true;
+      server.close(() => {
+        process.exit(0);
+      });
+    };
+    shutdownApp = cleanup;
+    process.once("SIGTERM", cleanup);
+    process.once("SIGINT", cleanup);
+    process.stdout.write(`http://127.0.0.1:${server.address().port}\n`);
+  });
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  launch();
+}
