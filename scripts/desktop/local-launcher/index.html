@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GG-Project Local</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="window.css">
 </head>
 <body>
   <aside>
@@ -22,7 +23,11 @@
   <main>
     <header>
       <div><p>CONTROL CENTER</p><h1>Bonjour Guillaume.</h1></div>
-      <button id="refresh" class="ghost">Actualiser</button>
+      <div class="header-actions">
+        <button id="refresh" class="ghost">Actualiser</button>
+        <button id="quit" class="window-close"
+                title="Fermer GG-Project Local" aria-label="Fermer">×</button>
+      </div>
     </header>
 
     <section id="dashboard" class="view active">

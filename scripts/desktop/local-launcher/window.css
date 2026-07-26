@@ -1,0 +1,22 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.window-close {
+  width: 42px;
+  height: 42px;
+  padding: 0 0 3px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 12px;
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.window-close:hover {
+  background: #f87171;
+  color: #0f172a;
+}

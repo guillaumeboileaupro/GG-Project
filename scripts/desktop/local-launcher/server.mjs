@@ -40,6 +40,7 @@ const state = {
   output: "GG-Project Local prêt.",
   returncode: null,
 };
+let shutdownApp = () => {};
 
 function command(file, args) {
   try {
@@ -215,6 +216,11 @@ const server = createServer(async (request, response) => {
     json(response, { results });
     return;
   }
+  if (request.method === "POST" && url.pathname === "/api/quit") {
+    json(response, { closing: true });
+    setImmediate(shutdownApp);
+    return;
+  }
   const relative = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
   const target = resolve(HERE, relative);
   if (!target.startsWith(`${HERE}/`) || !existsSync(target)) {
@@ -245,16 +251,23 @@ export function launch() {
       `--app=http://127.0.0.1:${server.address().port}`,
       "--class=GGProjectLocal",
       `--user-data-dir=${profile}`,
+      "--window-size=1100,780",
+      "--disable-background-mode",
+      "--disable-extensions",
       "--no-first-run",
       "--no-default-browser-check",
     ], { stdio: "ignore" });
+    let closing = false;
     const cleanup = () => {
-      if (!browser.killed) browser.kill("SIGTERM");
+      if (closing) return;
+      closing = true;
+      if (browser.exitCode === null) browser.kill("SIGTERM");
       server.close(() => {
         rmSync(profile, { recursive: true, force: true });
         process.exit(0);
       });
     };
+    shutdownApp = cleanup;
     browser.once("exit", cleanup);
     process.once("SIGTERM", cleanup);
     process.once("SIGINT", cleanup);

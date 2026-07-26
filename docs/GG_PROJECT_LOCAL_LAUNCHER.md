@@ -66,6 +66,8 @@ et utilisable par l'utilisateur sans `sudo`.
 
 Chromium, Chromium Browser ou Google Chrome doit être disponible pour le mode
 fenêtre sans barre de navigation et le regroupement sous l'icône du lanceur.
+La fenêtre s'ouvre à `1100 × 780` pixels et l'interface reste responsive sur
+les écrans plus petits.
 
 Le contrôle après fermeture de session ou redémarrage et l'intégration réelle
 au menu GNOME nécessitent une session graphique Ubuntu et restent des
