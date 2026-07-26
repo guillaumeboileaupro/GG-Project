@@ -1,0 +1,17 @@
+{
+  "name": "gg-project-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Graphical local launcher for GG-Project",
+  "main": "dist/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc && cp src/index.html dist/index.html && cp src/styles.css dist/styles.css",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^33.0.0",
+    "typescript": "^5.7.0"
+  }
+}
