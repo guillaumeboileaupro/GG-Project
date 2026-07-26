@@ -1,0 +1,29 @@
+.tool-result {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.tool-result .section-title {
+  margin-bottom: 12px;
+}
+
+#tool-state {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+#tool-output {
+  min-height: 180px;
+  max-height: calc(100vh - 500px);
+  margin: 0;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #09111e;
+  color: #b9d3ff;
+  font: 12px "DejaVu Sans Mono", monospace;
+  white-space: pre-wrap;
+}

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="logo-size.css">
   <link rel="stylesheet" href="form-controls.css">
   <link rel="stylesheet" href="service-links.css">
+  <link rel="stylesheet" href="tool-result.css">
 </head>
 <body>
   <aside>
@@ -98,6 +99,13 @@
           <article><div><b>Audit de sécurité</b><p>Contrôle la configuration locale.</p></div><button class="secondary run" data-action="security-audit">Exécuter</button></article>
           <article><div><b>Audit d’environnement</b><p>Vérifie les variables requises.</p></div><button class="secondary run" data-action="env-audit">Exécuter</button></article>
           <article><div><b>Environnement API</b><p>Valeurs effectives, secrets masqués.</p></div><button class="secondary run" data-action="print-api-env">Afficher</button></article>
+        </div>
+        <div class="tool-result">
+          <div class="section-title">
+            <div><span>RÉSULTAT</span><h2 id="tool-command">Prêt</h2></div>
+            <b id="tool-state"></b>
+          </div>
+          <pre id="tool-output">Choisissez un outil de maintenance.</pre>
         </div>
       </div>
     </section>
