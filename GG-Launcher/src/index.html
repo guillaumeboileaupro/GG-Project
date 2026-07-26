@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'"
+    />
+    <title>GG-Project Local</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <img
+          class="logo"
+          src="../assets/gg-project.svg"
+          alt="Logo GG-Project"
+        />
+        <div>
+          <p class="eyebrow">APPLICATION LOCALE</p>
+          <h1 id="title">GG-Project</h1>
+          <p class="subtitle">
+            Lance la stack locale et ouvre l'application sans terminal.
+          </p>
+        </div>
+      </section>
+
+      <section class="status-card" aria-live="polite">
+        <div class="status-row">
+          <span id="status-badge" class="status-badge" data-status="idle">
+            Prêt
+          </span>
+          <p id="app-url" class="app-url">http://localhost:4200</p>
+        </div>
+        <p id="status-message" class="status-message">
+          Prêt à lancer GG-Project
+        </p>
+        <div id="progress" class="progress" hidden>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="actions" aria-label="Commandes de lancement">
+        <button id="start-button" class="button button-primary" type="button">
+          Lancer GG-Project
+        </button>
+        <button id="stop-button" class="button button-secondary" type="button" disabled>
+          Arrêter les services
+        </button>
+      </section>
+
+      <button
+        id="logs-toggle"
+        class="logs-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="logs-panel"
+      >
+        Afficher les détails
+      </button>
+
+      <section id="logs-panel" class="logs-panel" hidden>
+        <pre id="logs" class="logs" aria-label="Journal de lancement"></pre>
+      </section>
+
+      <p class="footer-note">
+        Les services démarrés par ce lanceur sont arrêtés proprement quand la
+        fenêtre est fermée.
+      </p>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
