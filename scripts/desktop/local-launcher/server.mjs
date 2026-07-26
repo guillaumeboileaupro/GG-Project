@@ -7,25 +7,34 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../../..");
-const ENV_FILE = existsSync(join(ROOT, "GG-Infra/.env.local"))
+const MODE = process.env.GG_LAUNCHER_MODE === "prod" ? "prod" : "local";
+const IS_PROD = MODE === "prod";
+const ENV_FILE = IS_PROD
+  ? join(ROOT, "GG-Infra/.env.prod")
+  : existsSync(join(ROOT, "GG-Infra/.env.local"))
   ? join(ROOT, "GG-Infra/.env.local")
   : join(ROOT, "GG-Infra/.env");
-const COMPOSE_FILE = [
+const LOCAL_COMPOSE_FILE = [
   "GG-Infra/docker-compose.local.yml",
   "GG-Infra/docker-compose.yml",
   "docker-compose.yml",
 ].map((path) => join(ROOT, path)).find(existsSync);
+const COMPOSE_FILES = IS_PROD
+  ? [join(ROOT, "GG-Infra/docker-compose.yml"),
+     join(ROOT, "GG-Infra/docker-compose.prod.yml")]
+  : [LOCAL_COMPOSE_FILE];
 const COMPOSE = [
-  "compose", "--env-file", ENV_FILE, "-f", COMPOSE_FILE, "--profile", "*",
+  "compose", "--env-file", ENV_FILE,
+  ...COMPOSE_FILES.flatMap((file) => ["-f", file]), "--profile", "*",
 ];
 const ACTIONS = new Map([
-  ["up", ["make", ["up"]]],
-  ["up-front", ["make", ["up-front"]]],
-  ["down", ["make", ["down"]]],
+  ["up", ["make", [IS_PROD ? "up-prod" : "up"]]],
+  ["up-front", ["make", [IS_PROD ? "up-prod" : "up-front"]]],
+  ["down", ["make", [IS_PROD ? "down-prod" : "down"]]],
   ["doctor", ["make", ["doctor"]]],
   ["security-audit", ["make", ["security-audit"]]],
   ["env-audit", ["make", ["env-audit"]]],
-  ["print-api-env", ["make", ["print-api-env"]]],
+  ["print-api-env", ["make", [IS_PROD ? "print-api-env-prod" : "print-api-env"]]],
 ]);
 const NON_HTTP = ["mongo", "redis", "docker-proxy"];
 const MIME = new Map([
@@ -37,7 +46,7 @@ const MIME = new Map([
 const state = {
   busy: false,
   command: "",
-  output: "GG-Project Local prêt.",
+  output: `GG-Project ${IS_PROD ? "Prod" : "Local"} prêt.`,
   returncode: null,
 };
 let shutdownApp = () => {};
@@ -99,7 +108,7 @@ export function serviceUrl(service, port) {
 }
 
 function status() {
-  if (!COMPOSE_FILE) {
+  if (COMPOSE_FILES.some((file) => !file || !existsSync(file))) {
     return { services: [], errors: ["Aucun fichier Compose local."], running: 0,
       failed: 0, overall: "arrêté" };
   }
@@ -231,13 +240,30 @@ const server = createServer(async (request, response) => {
     response.end(body);
     return;
   }
+  if (request.method === "GET" && url.pathname === "/logo-local.svg" &&
+      IS_PROD) {
+    const body = readFileSync(join(HERE, "logo-prod.svg"));
+    response.writeHead(200, {
+      "Content-Type": "image/svg+xml",
+      "Content-Length": body.length,
+      "Cache-Control": "no-store",
+    });
+    response.end(body);
+    return;
+  }
   const relative = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
   const target = resolve(HERE, relative);
   if (!target.startsWith(`${HERE}/`) || !existsSync(target)) {
     response.writeHead(404).end();
     return;
   }
-  const body = readFileSync(target);
+  let body = readFileSync(target);
+  if (IS_PROD && relative === "index.html") {
+    body = Buffer.from(body.toString()
+      .replaceAll("GG-Project Local", "GG-Project Prod")
+      .replace("<span>LOCAL</span>", "<span>PROD</span>")
+      .replace("<body>", "<body data-mode=\"prod\">"));
+  }
   response.writeHead(200, {
     "Content-Type": MIME.get(extname(target)) || "application/octet-stream",
     "Content-Length": body.length,

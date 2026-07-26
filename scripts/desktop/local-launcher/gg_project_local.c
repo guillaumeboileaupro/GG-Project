@@ -30,7 +30,7 @@ static gboolean on_web_close(WebKitWebView *view, gpointer user_data) {
   return TRUE;
 }
 
-static gchar *start_local_server(App *app, GError **error) {
+static gchar *start_local_server(App *app, gboolean production, GError **error) {
   gchar *server_path = g_build_filename(
       GG_PROJECT_ROOT, "scripts", "desktop", "local-launcher", "server.mjs",
       NULL);
@@ -38,6 +38,8 @@ static gchar *start_local_server(App *app, GError **error) {
   GSubprocessLauncher *launcher = g_subprocess_launcher_new(
       G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_PIPE);
   g_subprocess_launcher_set_cwd(launcher, GG_PROJECT_ROOT);
+  g_subprocess_launcher_setenv(launcher, "GG_LAUNCHER_MODE",
+                               production ? "prod" : "local", TRUE);
   app->server = g_subprocess_launcher_spawnv(launcher, arguments, error);
   g_object_unref(launcher);
   g_free(server_path);
@@ -59,14 +61,17 @@ static gchar *start_local_server(App *app, GError **error) {
 }
 
 int main(int argc, char **argv) {
+  gboolean production = argc > 1 && g_strcmp0(argv[1], "--prod") == 0;
+  g_set_prgname(production ? "GGProjectProd" : "GGProjectLocal");
   gtk_init(&argc, &argv);
   App app = {0};
   GError *error = NULL;
-  gchar *url = start_local_server(&app, &error);
+  gchar *url = start_local_server(&app, production, &error);
   if (!url) {
     GtkWidget *dialog = gtk_message_dialog_new(
         NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-        "GG-Project Local ne peut pas démarrer :\n%s",
+        "GG-Project %s ne peut pas démarrer :\n%s",
+        production ? "Prod" : "Local",
         error ? error->message : "erreur inconnue");
     gtk_dialog_run(GTK_DIALOG(dialog));
     gtk_widget_destroy(dialog);
@@ -75,13 +80,14 @@ int main(int argc, char **argv) {
   }
 
   app.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(app.window), "GG-Project Local");
+  gtk_window_set_title(GTK_WINDOW(app.window),
+                       production ? "GG-Project Prod" : "GG-Project Local");
   gtk_window_set_default_size(GTK_WINDOW(app.window), 1100, 780);
   gtk_window_set_position(GTK_WINDOW(app.window), GTK_WIN_POS_CENTER);
   gtk_window_set_resizable(GTK_WINDOW(app.window), TRUE);
   gchar *icon = g_build_filename(
       GG_PROJECT_ROOT, "scripts", "desktop", "local-launcher",
-      "logo-local.svg", NULL);
+      production ? "logo-prod.svg" : "logo-local.svg", NULL);
   gtk_window_set_icon_from_file(GTK_WINDOW(app.window), icon, NULL);
   g_free(icon);
 

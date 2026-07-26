@@ -1,0 +1,52 @@
+<svg width="256" height="256" viewBox="0 0 256 256"
+     xmlns="http://www.w3.org/2000/svg"
+     preserveAspectRatio="xMidYMid meet">
+
+  <defs>
+    <linearGradient id="gg-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#21364f"/>
+      <stop offset="100%" stop-color="#4fd1c5"/>
+    </linearGradient>
+
+    <linearGradient id="gg-pink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fond carré avec marges de sécurité -->
+  <rect x="8" y="8" width="240" height="240" rx="46"
+        fill="#0f172a"/>
+
+  <!-- Logo GG centré -->
+  <g transform="translate(18 52)"
+     fill="none"
+     stroke-width="14"
+     stroke-linecap="round">
+
+    <path d="M80 85c-28 0-50-22-50-50S52-15 80-15s50 22 50 50H80"
+          stroke="url(#gg-blue)"/>
+
+    <path d="M120 15h20c28 0 50 22 50 50s-22 50-50 50-50-22-50-50h50"
+          stroke="url(#gg-pink)"/>
+
+    <path d="M109 32c-3.5-4.5-11-2.5-11 4 0 5.2 5.7 9.4 11 13.1 5.3-3.7 11-7.9 11-13.1 0-6.5-7.5-8.5-11-4z"
+          fill="#f472b6"
+          stroke="none"/>
+  </g>
+
+  <!-- Badge prod -->
+  <rect x="55" y="184" width="146" height="52" rx="26"
+        fill="#162238"
+        stroke="#48bbb4"
+        stroke-width="3"/>
+  
+  <text x="128" y="220"
+        text-anchor="middle"
+        fill="#e7eefc"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="34"
+        font-weight="800"
+        letter-spacing="2">PROD</text>
+
+</svg>

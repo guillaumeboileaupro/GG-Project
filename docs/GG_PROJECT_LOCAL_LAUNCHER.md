@@ -41,6 +41,12 @@ Rechercher ensuite **GG-Project Local** dans le menu des applications Ubuntu.
 L'application peut être ajoutée aux favoris du dock. Le fichier `.desktop`
 utilise le chemin absolu du dépôt et ne dépend pas du répertoire courant.
 
+L'installation ajoute aussi **GG-Project Prod** avec `logo-prod.svg`. Cette
+seconde entrée utilise exclusivement `.env.prod`, les fichiers Compose de
+production et les cibles `make up-prod`, `make down-prod`,
+`make print-api-env-prod` et `make logs-prod`. Les démarrages et arrêts
+production demandent une confirmation explicite.
+
 La désinstallation retire uniquement ces deux fichiers. Elle ne touche ni aux
 conteneurs, ni aux volumes, ni aux données.
 
