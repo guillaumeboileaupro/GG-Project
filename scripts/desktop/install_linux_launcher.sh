@@ -6,8 +6,8 @@ DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 DESKTOP_DIR="${DATA_HOME}/applications"
 DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
 ICON_DIR="${DATA_HOME}/icons"
-ICON_PATH="${ICON_DIR}/gg-project-local.ico"
-SOURCE_ICON="${ROOT_DIR}/GG-Front/src/favicon.ico"
+ICON_PATH="${ICON_DIR}/gg-project-local.png"
+SOURCE_ICON="${ROOT_DIR}/GG-Front/src/assets/favicon/android-chrome-512x512.png"
 EXEC_PATH="${ROOT_DIR}/scripts/desktop/gg-project-local"
 
 if [[ ! -f "$SOURCE_ICON" ]]; then
@@ -17,6 +17,7 @@ fi
 
 mkdir -p "$DESKTOP_DIR" "$ICON_DIR"
 cp "$SOURCE_ICON" "$ICON_PATH"
+rm -f "${ICON_DIR}/gg-project-local.ico"
 
 cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]

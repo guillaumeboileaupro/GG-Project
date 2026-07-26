@@ -79,7 +79,7 @@ class LauncherCoreTests(unittest.TestCase):
             self.assertIn(f"Exec={repo}/scripts/desktop/gg-project-local", desktop)
             self.assertIn("Terminal=false", desktop)
             self.assertTrue(
-                (Path(directory) / "icons/gg-project-local.ico").is_file()
+                (Path(directory) / "icons/gg-project-local.png").is_file()
             )
 
     def test_follow_process_is_stopped(self):

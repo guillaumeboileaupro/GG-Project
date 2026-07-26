@@ -8,7 +8,7 @@ import threading
 import urllib.request
 import webbrowser
 from datetime import datetime
-from tkinter import BOTH, END, LEFT, X, StringVar, Tk, messagebox
+from tkinter import BOTH, END, LEFT, X, PhotoImage, StringVar, Tk, messagebox
 from tkinter import ttk
 from tkinter.scrolledtext import ScrolledText
 
@@ -50,6 +50,28 @@ class Launcher:
     def _build(self) -> None:
         self.root.title("GG-Project Local")
         self.root.geometry("1100x760")
+        self.root.minsize(920, 640)
+        self._configure_brand_theme()
+        header = ttk.Frame(self.root, style="Header.TFrame", padding=(18, 10))
+        header.pack(fill=X)
+        logo_path = (
+            self.repo
+            / "GG-Front/src/assets/favicon/android-chrome-512x512.png"
+        )
+        self.logo_image = PhotoImage(file=logo_path).subsample(8, 8)
+        self.app_icon = PhotoImage(file=logo_path)
+        self.root.iconphoto(True, self.app_icon)
+        ttk.Label(
+            header, image=self.logo_image, style="Header.TLabel"
+        ).pack(side=LEFT, padx=(0, 12))
+        brand = ttk.Frame(header, style="Header.TFrame")
+        brand.pack(side=LEFT)
+        ttk.Label(
+            brand, text="GG-Project", style="Brand.TLabel"
+        ).pack(anchor="w")
+        ttk.Label(
+            brand, text="LOCAL CONTROL CENTER", style="BrandSub.TLabel"
+        ).pack(anchor="w")
         tabs = ttk.Notebook(self.root)
         tabs.pack(fill=BOTH, expand=True, padx=8, pady=8)
         dashboard = ttk.Frame(tabs, padding=8)
@@ -58,21 +80,33 @@ class Launcher:
         tabs.add(dashboard, text="État et services")
         tabs.add(logs, text="Logs")
         tabs.add(tools, text="Outils")
-        ttk.Label(dashboard, textvariable=self.status).pack(fill=X)
+        ttk.Label(
+            dashboard, textvariable=self.status, style="Status.TLabel",
+            padding=(12, 10),
+        ).pack(fill=X)
         actions = ttk.Frame(dashboard)
         actions.pack(fill=X, pady=8)
         for label in list(ACTIONS)[:5]:
+            style = "Danger.TButton" if label == "Arrêter GG-Project" else (
+                "Primary.TButton" if label.startswith("Démarrer") else
+                "Secondary.TButton"
+            )
             button = ttk.Button(
-                actions, text=label,
+                actions, text=label, style=style,
                 command=lambda name=label: self.run_action(name),
             )
             button.pack(side=LEFT, padx=3)
             self.action_buttons.append(button)
-        ttk.Button(actions, text="Actualiser", command=self.refresh).pack(
+        ttk.Button(
+            actions, text="Actualiser", style="Secondary.TButton",
+            command=self.refresh,
+        ).pack(
             side=LEFT, padx=3
         )
-        ttk.Button(actions, text="Ouvrir tous les services web",
-                   command=self.open_all).pack(side=LEFT, padx=3)
+        ttk.Button(
+            actions, text="Ouvrir tous les services web",
+            style="Primary.TButton", command=self.open_all,
+        ).pack(side=LEFT, padx=3)
         columns = ("service", "container", "state", "health", "internal",
                    "external", "protocol", "url")
         self.table = ttk.Treeview(
@@ -92,6 +126,7 @@ class Launcher:
         ttk.Button(row, text="Copier l'adresse",
                    command=self.copy_selected).pack(side=LEFT, padx=3)
         self.output = ScrolledText(dashboard, height=9, wrap="word")
+        self._style_text(self.output)
         self.output.pack(fill=BOTH, expand=True)
 
         controls = ttk.Frame(logs)
@@ -114,6 +149,7 @@ class Launcher:
                 side=LEFT, padx=3
             )
         self.logs_text = ScrolledText(logs, wrap="none")
+        self._style_text(self.logs_text)
         self.logs_text.pack(fill=BOTH, expand=True, pady=8)
         descriptions = {
             "Diagnostic": "Vérifie Docker, Compose, ports et prérequis.",
@@ -132,6 +168,105 @@ class Launcher:
                 row, text="Exécuter",
                 command=lambda name=label: self.run_action(name),
             ).pack(side=LEFT)
+
+    def _configure_brand_theme(self) -> None:
+        style = ttk.Style(self.root)
+        style.theme_use("clam")
+        colors = {
+            "bg": "#0f172a",
+            "surface": "#111d2f",
+            "surface_2": "#15253b",
+            "text": "#e7eefc",
+            "muted": "#9db0cf",
+            "border": "#1f314b",
+            "blue": "#5aa9f2",
+            "green": "#48bbb4",
+            "pink": "#f672a5",
+            "danger": "#f87171",
+        }
+        self.colors = colors
+        self.root.configure(background=colors["bg"])
+        style.configure(".", background=colors["bg"], foreground=colors["text"],
+                        font=("Segoe UI", 10))
+        style.configure("TFrame", background=colors["bg"])
+        style.configure("Header.TFrame", background=colors["surface"])
+        style.configure("Header.TLabel", background=colors["surface"])
+        style.configure(
+            "Brand.TLabel", background=colors["surface"],
+            foreground=colors["text"], font=("Segoe UI", 18, "bold"),
+        )
+        style.configure(
+            "BrandSub.TLabel", background=colors["surface"],
+            foreground=colors["green"], font=("Segoe UI", 8, "bold"),
+        )
+        style.configure(
+            "Status.TLabel", background=colors["surface_2"],
+            foreground=colors["muted"],
+        )
+        style.configure(
+            "TNotebook", background=colors["bg"], borderwidth=0,
+        )
+        style.configure(
+            "TNotebook.Tab", background=colors["surface"],
+            foreground=colors["muted"], padding=(18, 9), borderwidth=0,
+        )
+        style.map(
+            "TNotebook.Tab",
+            background=[("selected", colors["surface_2"])],
+            foreground=[("selected", colors["green"])],
+        )
+        style.configure(
+            "TButton", background=colors["surface_2"],
+            foreground=colors["text"], bordercolor=colors["border"],
+            padding=(11, 8), relief="flat",
+        )
+        style.map("TButton", background=[("active", "#1a2c45")])
+        style.configure(
+            "Primary.TButton", background=colors["green"],
+            foreground=colors["bg"], bordercolor=colors["green"],
+            font=("Segoe UI", 9, "bold"),
+        )
+        style.map("Primary.TButton", background=[("active", colors["blue"])])
+        style.configure(
+            "Secondary.TButton", background=colors["surface_2"],
+            foreground="#b9d3ff", bordercolor=colors["border"],
+        )
+        style.configure(
+            "Danger.TButton", background=colors["surface_2"],
+            foreground=colors["danger"], bordercolor=colors["danger"],
+        )
+        style.configure(
+            "Treeview", background=colors["surface"],
+            fieldbackground=colors["surface"], foreground=colors["text"],
+            rowheight=30, bordercolor=colors["border"],
+        )
+        style.configure(
+            "Treeview.Heading", background=colors["surface_2"],
+            foreground=colors["muted"], relief="flat",
+            font=("Segoe UI", 9, "bold"),
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", "#306875")],
+            foreground=[("selected", colors["text"])],
+        )
+        style.configure(
+            "TCombobox", fieldbackground=colors["surface_2"],
+            background=colors["surface_2"], foreground=colors["text"],
+            arrowcolor=colors["green"], bordercolor=colors["border"],
+        )
+        style.configure(
+            "TLabel", background=colors["bg"], foreground=colors["text"],
+        )
+
+    def _style_text(self, widget: ScrolledText) -> None:
+        widget.configure(
+            background=self.colors["surface"], foreground=self.colors["text"],
+            insertbackground=self.colors["green"],
+            selectbackground="#306875", relief="flat",
+            highlightthickness=1, highlightbackground=self.colors["border"],
+            font=("DejaVu Sans Mono", 9),
+        )
 
     def _append(self, text: str) -> None:
         self.output.insert(END, text.rstrip() + "\n")
