@@ -14,7 +14,6 @@ import type {
 } from "./types";
 
 const repositoryRoot = path.resolve(__dirname, "../..");
-const launcherRoot = path.join(repositoryRoot, "GG-Launcher");
 const launcherHtml = path.join(__dirname, "index.html");
 const preloadScript = path.join(__dirname, "preload.js");
 
@@ -76,7 +75,7 @@ function runCommand(command: string, args: readonly string[]): Promise<void> {
     const child = spawn(command, [...args], {
       cwd: repositoryRoot,
       env: process.env,
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["ignore", "pipe", "pipe"] as const,
     });
 
     child.stdout.setEncoding("utf8");
