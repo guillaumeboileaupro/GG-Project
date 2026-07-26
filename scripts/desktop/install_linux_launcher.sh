@@ -7,7 +7,7 @@ DESKTOP_DIR="${DATA_HOME}/applications"
 DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
 ICON_DIR="${DATA_HOME}/icons"
 ICON_PATH="${ICON_DIR}/gg-project-local.svg"
-SOURCE_ICON="${ROOT_DIR}/scripts/desktop/gg-project-local-icon.svg"
+SOURCE_ICON="${ROOT_DIR}/scripts/desktop/local-launcher/logo-local.svg"
 EXEC_PATH="${ROOT_DIR}/scripts/desktop/gg-project-local"
 
 if [[ ! -f "$SOURCE_ICON" ]]; then

@@ -31,6 +31,9 @@ L'installation utilisateur, sans `sudo`, crée uniquement :
 - `~/.local/share/icons/gg-project-local.svg` (monogramme officiel sans fond,
   avec la mention `LOCAL`)
 
+La source unique de cette icône est
+`scripts/desktop/local-launcher/logo-local.svg`.
+
 Rechercher ensuite **GG-Project Local** dans le menu des applications Ubuntu.
 L'application peut être ajoutée aux favoris du dock. Le fichier `.desktop`
 utilise le chemin absolu du dépôt et ne dépend pas du répertoire courant.
