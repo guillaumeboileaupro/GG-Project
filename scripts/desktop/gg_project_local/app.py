@@ -56,7 +56,7 @@ class Launcher:
         header.pack(fill=X)
         logo_path = (
             self.repo
-            / "GG-Front/src/assets/favicon/android-chrome-512x512.png"
+            / "scripts/desktop/gg-project-local.png"
         )
         self.logo_image = PhotoImage(file=logo_path).subsample(8, 8)
         self.app_icon = PhotoImage(file=logo_path)

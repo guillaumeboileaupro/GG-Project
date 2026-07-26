@@ -81,6 +81,11 @@ class LauncherCoreTests(unittest.TestCase):
             self.assertTrue(
                 (Path(directory) / "icons/gg-project-local.png").is_file()
             )
+            icon = Path(directory) / "icons/gg-project-local.png"
+            self.assertEqual(
+                icon.read_bytes(),
+                (repo / "scripts/desktop/gg-project-local.png").read_bytes(),
+            )
 
     def test_follow_process_is_stopped(self):
         process = subprocess.Popen(

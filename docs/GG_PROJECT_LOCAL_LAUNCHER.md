@@ -27,7 +27,8 @@ make uninstall-local-launcher
 L'installation utilisateur, sans `sudo`, crée uniquement :
 
 - `~/.local/share/applications/gg-project-local.desktop`
-- `~/.local/share/icons/gg-project-local.png` (asset officiel 512 × 512 du frontend)
+- `~/.local/share/icons/gg-project-local.png` (symbole officiel 512 × 512,
+  sans fond)
 
 Rechercher ensuite **GG-Project Local** dans le menu des applications Ubuntu.
 L'application peut être ajoutée aux favoris du dock. Le fichier `.desktop`

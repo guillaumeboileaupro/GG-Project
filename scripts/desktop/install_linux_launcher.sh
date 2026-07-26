@@ -7,7 +7,7 @@ DESKTOP_DIR="${DATA_HOME}/applications"
 DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
 ICON_DIR="${DATA_HOME}/icons"
 ICON_PATH="${ICON_DIR}/gg-project-local.png"
-SOURCE_ICON="${ROOT_DIR}/GG-Front/src/assets/favicon/android-chrome-512x512.png"
+SOURCE_ICON="${ROOT_DIR}/scripts/desktop/gg-project-local.png"
 EXEC_PATH="${ROOT_DIR}/scripts/desktop/gg-project-local"
 
 if [[ ! -f "$SOURCE_ICON" ]]; then
