@@ -223,6 +223,20 @@ function serviceLogo(name) {
   </svg>`;
 }
 
+function officialServiceLogo(name) {
+  const normalized = name.toLowerCase();
+  const filename = normalized.includes("dozzle") ? "dozzle.svg"
+    : normalized.includes("mongo") ? "mongodb.svg"
+    : normalized.includes("redis") ? "redis.svg"
+    : normalized.includes("docker") ? "docker.svg"
+    : normalized.includes("vaultwarden") ? "vaultwarden.svg"
+    : normalized.includes("traefik") ? "traefik.svg"
+    : normalized.includes("mailu") ? "mailu.svg"
+    : normalized === "front" || normalized.includes("front-pwa") ? "angular.svg"
+    : null;
+  return filename ? join(HERE, "service-logos", filename) : null;
+}
+
 const server = createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   if (request.method === "GET" && url.pathname === "/api/status") {
@@ -234,7 +248,11 @@ const server = createServer(async (request, response) => {
     return;
   }
   if (request.method === "GET" && url.pathname === "/api/service-logo") {
-    const body = Buffer.from(serviceLogo(url.searchParams.get("name") || "?"));
+    const name = url.searchParams.get("name") || "?";
+    const official = officialServiceLogo(name);
+    const body = official && existsSync(official)
+      ? readFileSync(official)
+      : Buffer.from(serviceLogo(name));
     response.writeHead(200, {
       "Content-Type": "image/svg+xml",
       "Content-Length": body.length,
