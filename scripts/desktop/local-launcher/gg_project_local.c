@@ -9,6 +9,10 @@
 typedef struct {
   GtkWidget *window;
   GtkWidget *status;
+  GtkWidget *overall_value;
+  GtkWidget *running_value;
+  GtkWidget *failed_value;
+  GtkWidget *docker_value;
   GtkWidget *output;
   GtkWidget *logs;
   GtkWidget *service_combo;
@@ -146,6 +150,15 @@ static void refresh_services(App *app) {
       overall, running, failed, g_date_time_format(g_date_time_new_now_local(),
                                                    "%H:%M:%S"));
   gtk_label_set_text(GTK_LABEL(app->status), status);
+  gtk_label_set_text(GTK_LABEL(app->overall_value), overall);
+  gchar *running_text = g_strdup_printf("%d", running);
+  gchar *failed_text = g_strdup_printf("%d", failed);
+  gtk_label_set_text(GTK_LABEL(app->running_value), running_text);
+  gtk_label_set_text(GTK_LABEL(app->failed_value), failed_text);
+  gtk_label_set_text(GTK_LABEL(app->docker_value),
+                     docker_code == 0 && ps_code == 0 ? "Actif" : "Indisponible");
+  g_free(running_text);
+  g_free(failed_text);
   g_free(status);
   if (config_code != 0 || ps_code != 0)
     set_text(app->output, runtime);
@@ -288,6 +301,55 @@ static void on_destroy(GtkWidget *widget, gpointer user_data) {
   gtk_main_quit();
 }
 
+static GtkWidget *card_new(const gchar *eyebrow, const gchar *heading,
+                           GtkWidget *content) {
+  GtkWidget *card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+  gtk_style_context_add_class(gtk_widget_get_style_context(card), "card");
+  GtkWidget *title = gtk_label_new(NULL);
+  gchar *markup = g_strdup_printf(
+      "<span size='small' weight='bold' color='#48bbb4'>%s</span>\n"
+      "<span size='large' weight='bold'>%s</span>", eyebrow, heading);
+  gtk_label_set_markup(GTK_LABEL(title), markup);
+  gtk_label_set_xalign(GTK_LABEL(title), 0);
+  g_free(markup);
+  gtk_box_pack_start(GTK_BOX(card), title, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(card), content, TRUE, TRUE, 0);
+  return card;
+}
+
+static GtkWidget *metric_new(const gchar *label, GtkWidget **value) {
+  GtkWidget *metric = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
+  gtk_style_context_add_class(gtk_widget_get_style_context(metric), "metric");
+  GtkWidget *caption = gtk_label_new(NULL);
+  gchar *markup = g_strdup_printf(
+      "<span size='small' weight='bold' color='#9db0cf'>%s</span>", label);
+  gtk_label_set_markup(GTK_LABEL(caption), markup);
+  gtk_label_set_xalign(GTK_LABEL(caption), 0);
+  g_free(markup);
+  *value = gtk_label_new("—");
+  gtk_label_set_xalign(GTK_LABEL(*value), 0);
+  gtk_style_context_add_class(gtk_widget_get_style_context(*value),
+                              "metric-value");
+  gtk_box_pack_start(GTK_BOX(metric), caption, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(metric), *value, FALSE, FALSE, 0);
+  return metric;
+}
+
+static void change_page(GtkButton *button, gpointer user_data) {
+  GtkStack *stack = user_data;
+  const gchar *page = g_object_get_data(G_OBJECT(button), "page");
+  gtk_stack_set_visible_child_name(stack, page);
+}
+
+static GtkWidget *nav_button(GtkStack *stack, const gchar *label,
+                             const gchar *page) {
+  GtkWidget *button = gtk_button_new_with_label(label);
+  gtk_style_context_add_class(gtk_widget_get_style_context(button), "nav");
+  g_object_set_data(G_OBJECT(button), "page", (gpointer)page);
+  g_signal_connect(button, "clicked", G_CALLBACK(change_page), stack);
+  return button;
+}
+
 int main(int argc, char **argv) {
   gtk_init(&argc, &argv);
   App app = {0};
@@ -308,19 +370,32 @@ int main(int argc, char **argv) {
 
   GtkCssProvider *css = gtk_css_provider_new();
   gtk_css_provider_load_from_data(css,
-      "*{font-family:'Segoe UI',sans-serif;font-size:14px}"
-      "window{background:#0f172a;color:#e7eefc}"
-      "headerbar{background:#111d2f;color:#e7eefc;border-bottom:1px solid #1f314b}"
-      "notebook tab{padding:10px 18px;background:#111d2f;color:#9db0cf}"
-      "notebook tab:checked{color:#48bbb4;background:#15253b}"
+      "*{font-family:'Segoe UI',sans-serif;font-size:14px;color:#e7eefc}"
+      "window,.content{background:#0f172a}"
+      ".sidebar{background:#0b1424;border-right:1px solid #1f314b;padding:18px}"
+      ".brand{padding:4px 2px 26px 2px}"
+      ".nav{background:transparent;color:#9db0cf;border:0;border-radius:10px;"
+      "padding:12px 14px}"
+      ".nav:hover,.nav:focus{background:#15253b;color:#e7eefc;"
+      "border-left:3px solid #48bbb4}"
+      ".header{padding:4px 0 14px 0}"
+      ".card,.metric{background:#111d2f;border:1px solid #1f314b;"
+      "border-radius:16px;padding:18px}"
+      ".metric-value{font-size:22px;font-weight:bold}"
       "button{background:#15253b;color:#b9d3ff;border:1px solid #1f314b;"
       "border-radius:10px;padding:9px 13px}"
-      "button.primary{background:#48bbb4;color:#0f172a;font-weight:bold}"
+      "button:hover{background:#1a2c45}"
+      "button.primary{background:#48bbb4;color:#0f172a;font-weight:bold;"
+      "border-color:#48bbb4}"
       "button.danger{color:#f87171;border-color:#f87171}"
-      "treeview,textview{background:#111d2f;color:#e7eefc}"
-      "treeview header button{color:#9db0cf;font-weight:bold}"
-      ".status{background:#15253b;color:#9db0cf;padding:12px;"
-      "border-radius:10px}", -1, NULL);
+      "treeview,textview{background:#111d2f;color:#e7eefc;border:0}"
+      "treeview:selected{background:#306875}"
+      "treeview header button{background:#15253b;color:#9db0cf;"
+      "font-weight:bold;border:0}"
+      ".status{background:#15253b;color:#9db0cf;padding:10px;"
+      "border-radius:10px}"
+      "combobox button,combobox entry{background:#15253b;color:#e7eefc}", -1,
+      NULL);
   gtk_style_context_add_provider_for_screen(
       gdk_screen_get_default(), GTK_STYLE_PROVIDER(css),
       GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
@@ -335,25 +410,85 @@ int main(int argc, char **argv) {
   g_free(icon);
   g_signal_connect(app.window, "destroy", G_CALLBACK(on_destroy), &app);
 
-  GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
-  gtk_container_set_border_width(GTK_CONTAINER(root), 16);
+  GtkWidget *root = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
   gtk_container_add(GTK_CONTAINER(app.window), root);
-  GtkWidget *title = gtk_label_new(NULL);
-  gtk_label_set_markup(GTK_LABEL(title),
-      "<span size='xx-large' weight='bold'>GG-Project Local</span>\n"
-      "<span color='#48bbb4'>CONTROL CENTER</span>");
-  gtk_label_set_xalign(GTK_LABEL(title), 0);
-  gtk_box_pack_start(GTK_BOX(root), title, FALSE, FALSE, 0);
+
+  GtkWidget *sidebar = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
+  gtk_widget_set_size_request(sidebar, 225, -1);
+  gtk_style_context_add_class(gtk_widget_get_style_context(sidebar), "sidebar");
+  gtk_box_pack_start(GTK_BOX(root), sidebar, FALSE, FALSE, 0);
+  GtkWidget *brand = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+  gtk_style_context_add_class(gtk_widget_get_style_context(brand), "brand");
+  gchar *brand_path = g_build_filename(
+      GG_PROJECT_ROOT, "GG-Front", "src", "assets", "logo-gg-project.svg", NULL);
+  GdkPixbuf *brand_pixbuf = gdk_pixbuf_new_from_file_at_scale(
+      brand_path, 56, 44, TRUE, NULL);
+  GtkWidget *brand_image = gtk_image_new_from_pixbuf(brand_pixbuf);
+  if (brand_pixbuf) g_object_unref(brand_pixbuf);
+  g_free(brand_path);
+  GtkWidget *brand_text = gtk_label_new(NULL);
+  gtk_label_set_markup(GTK_LABEL(brand_text),
+      "<span size='large' weight='bold'>GG-Project</span>\n"
+      "<span size='small' weight='bold' color='#48bbb4'>LOCAL</span>");
+  gtk_label_set_xalign(GTK_LABEL(brand_text), 0);
+  gtk_box_pack_start(GTK_BOX(brand), brand_image, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(brand), brand_text, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(sidebar), brand, FALSE, FALSE, 0);
+
+  GtkWidget *stack = gtk_stack_new();
+  gtk_stack_set_transition_type(GTK_STACK(stack),
+                                GTK_STACK_TRANSITION_TYPE_CROSSFADE);
+  gtk_box_pack_start(GTK_BOX(sidebar),
+      nav_button(GTK_STACK(stack), "Vue d’ensemble", "dashboard"),
+      FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(sidebar),
+      nav_button(GTK_STACK(stack), "Journaux", "logs"), FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(sidebar),
+      nav_button(GTK_STACK(stack), "Outils", "tools"), FALSE, FALSE, 0);
+
+  GtkWidget *content = gtk_box_new(GTK_ORIENTATION_VERTICAL, 14);
+  gtk_container_set_border_width(GTK_CONTAINER(content), 28);
+  gtk_style_context_add_class(gtk_widget_get_style_context(content), "content");
+  gtk_box_pack_start(GTK_BOX(root), content, TRUE, TRUE, 0);
+  GtkWidget *header = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
+  gtk_style_context_add_class(gtk_widget_get_style_context(header), "header");
+  GtkWidget *control = gtk_label_new(NULL);
+  gtk_label_set_markup(GTK_LABEL(control),
+      "<span size='small' weight='bold' color='#48bbb4'>CONTROL CENTER</span>");
+  gtk_label_set_xalign(GTK_LABEL(control), 0);
+  GtkWidget *hello = gtk_label_new(NULL);
+  gtk_label_set_markup(GTK_LABEL(hello),
+      "<span size='xx-large' weight='bold'>Bonjour Guillaume.</span>");
+  gtk_label_set_xalign(GTK_LABEL(hello), 0);
+  gtk_box_pack_start(GTK_BOX(header), control, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(header), hello, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(content), header, FALSE, FALSE, 0);
+
   app.status = gtk_label_new("Actualisation…");
   gtk_label_set_xalign(GTK_LABEL(app.status), 0);
   gtk_style_context_add_class(gtk_widget_get_style_context(app.status),
                               "status");
-  gtk_box_pack_start(GTK_BOX(root), app.status, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(content), app.status, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(content), stack, TRUE, TRUE, 0);
 
-  GtkWidget *tabs = gtk_notebook_new();
-  gtk_box_pack_start(GTK_BOX(root), tabs, TRUE, TRUE, 0);
-  GtkWidget *dashboard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
-  gtk_container_set_border_width(GTK_CONTAINER(dashboard), 12);
+  GtkWidget *dashboard_scroll = gtk_scrolled_window_new(NULL, NULL);
+  GtkWidget *dashboard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 16);
+  gtk_container_set_border_width(GTK_CONTAINER(dashboard), 2);
+  gtk_container_add(GTK_CONTAINER(dashboard_scroll), dashboard);
+  gtk_stack_add_named(GTK_STACK(stack), dashboard_scroll, "dashboard");
+
+  GtkWidget *metrics = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 14);
+  gtk_box_set_homogeneous(GTK_BOX(metrics), TRUE);
+  gtk_box_pack_start(GTK_BOX(metrics),
+      metric_new("ÉTAT GLOBAL", &app.overall_value), TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(metrics),
+      metric_new("CONTENEURS ACTIFS", &app.running_value), TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(metrics),
+      metric_new("SERVICES EN ERREUR", &app.failed_value), TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(metrics),
+      metric_new("DOCKER", &app.docker_value), TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(dashboard), metrics, FALSE, FALSE, 0);
+
   GtkWidget *actions = gtk_flow_box_new();
   gtk_flow_box_set_selection_mode(GTK_FLOW_BOX(actions), GTK_SELECTION_NONE);
   gtk_flow_box_insert(GTK_FLOW_BOX(actions),
@@ -369,7 +504,8 @@ int main(int argc, char **argv) {
   GtkWidget *refresh = gtk_button_new_with_label("Actualiser");
   g_signal_connect(refresh, "clicked", G_CALLBACK(refresh_clicked), &app);
   gtk_flow_box_insert(GTK_FLOW_BOX(actions), refresh, -1);
-  gtk_box_pack_start(GTK_BOX(dashboard), actions, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(dashboard),
+      card_new("ACTIONS", "Piloter GG-Project", actions), FALSE, FALSE, 0);
 
   app.services = gtk_list_store_new(5, G_TYPE_STRING, G_TYPE_STRING,
                                     G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING);
@@ -382,17 +518,19 @@ int main(int argc, char **argv) {
                                                  "text", index, NULL));
   }
   GtkWidget *tree_scroll = gtk_scrolled_window_new(NULL, NULL);
-  gtk_widget_set_size_request(tree_scroll, -1, 330);
+  gtk_widget_set_size_request(tree_scroll, -1, 300);
   gtk_container_add(GTK_CONTAINER(tree_scroll), tree);
-  gtk_box_pack_start(GTK_BOX(dashboard), tree_scroll, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(dashboard),
+      card_new("INFRASTRUCTURE", "Services et ports", tree_scroll),
+      TRUE, TRUE, 0);
   GtkWidget *output_scroll = scroll_text(&app.output);
   gtk_widget_set_size_request(output_scroll, -1, 150);
-  gtk_box_pack_start(GTK_BOX(dashboard), output_scroll, TRUE, TRUE, 0);
-  gtk_notebook_append_page(GTK_NOTEBOOK(tabs), dashboard,
-                           gtk_label_new("État et services"));
+  gtk_box_pack_start(GTK_BOX(dashboard),
+      card_new("DERNIÈRE COMMANDE", "Résultat", output_scroll),
+      FALSE, TRUE, 0);
 
   GtkWidget *logs_page = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
-  gtk_container_set_border_width(GTK_CONTAINER(logs_page), 12);
+  gtk_container_set_border_width(GTK_CONTAINER(logs_page), 2);
   GtkWidget *logs_tools = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
   app.service_combo = gtk_combo_box_text_new();
   app.lines_combo = gtk_combo_box_text_new();
@@ -414,8 +552,25 @@ int main(int argc, char **argv) {
   gtk_box_pack_start(GTK_BOX(logs_tools), stop, FALSE, FALSE, 0);
   gtk_box_pack_start(GTK_BOX(logs_page), logs_tools, FALSE, FALSE, 0);
   gtk_box_pack_start(GTK_BOX(logs_page), scroll_text(&app.logs), TRUE, TRUE, 0);
-  gtk_notebook_append_page(GTK_NOTEBOOK(tabs), logs_page,
-                           gtk_label_new("Logs"));
+  gtk_stack_add_named(GTK_STACK(stack),
+      card_new("JOURNAUX", "Logs des services", logs_page), "logs");
+
+  GtkWidget *tools_page = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+  gtk_container_set_border_width(GTK_CONTAINER(tools_page), 2);
+  gtk_box_pack_start(GTK_BOX(tools_page),
+      button_new(&app, "Diagnostic", "doctor", "secondary"), FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(tools_page),
+      button_new(&app, "Audit de sécurité", "security-audit", "secondary"),
+      FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(tools_page),
+      button_new(&app, "Audit d’environnement", "env-audit", "secondary"),
+      FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(tools_page),
+      button_new(&app, "Environnement API", "print-api-env", "secondary"),
+      FALSE, FALSE, 0);
+  gtk_stack_add_named(GTK_STACK(stack),
+      card_new("MAINTENANCE", "Outils du projet", tools_page), "tools");
+  gtk_stack_set_visible_child_name(GTK_STACK(stack), "dashboard");
 
   gtk_widget_show_all(app.window);
   refresh_services(&app);
