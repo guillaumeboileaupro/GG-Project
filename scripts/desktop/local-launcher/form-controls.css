@@ -1,0 +1,34 @@
+html {
+  color-scheme: dark;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 92px;
+  padding: 10px 38px 10px 14px;
+  border: 1px solid #243a5a !important;
+  border-radius: 10px;
+  background-color: #15253b !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #9db0cf 50%),
+    linear-gradient(135deg, #9db0cf 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: #e7eefc !important;
+  -webkit-text-fill-color: #e7eefc;
+}
+
+select:hover,
+select:focus {
+  border-color: #48bbb4 !important;
+  outline: 2px solid rgba(72, 187, 180, 0.18);
+}
+
+select option {
+  background-color: #15253b;
+  color: #e7eefc;
+}
