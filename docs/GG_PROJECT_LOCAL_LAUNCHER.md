@@ -33,6 +33,9 @@ L'installation utilisateur, sans `sudo`, crée uniquement :
 
 La source unique de cette icône est
 `scripts/desktop/local-launcher/logo-local.svg`.
+Elle est réservée à Ubuntu, au dock et à l'icône de fenêtre. L'en-tête de
+l'interface utilise le logo habituel
+`GG-Front/src/assets/logo-gg-project.svg`.
 
 Rechercher ensuite **GG-Project Local** dans le menu des applications Ubuntu.
 L'application peut être ajoutée aux favoris du dock. Le fichier `.desktop`

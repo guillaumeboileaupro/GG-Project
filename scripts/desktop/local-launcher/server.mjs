@@ -221,6 +221,16 @@ const server = createServer(async (request, response) => {
     setImmediate(shutdownApp);
     return;
   }
+  if (request.method === "GET" && url.pathname === "/brand-logo.svg") {
+    const body = readFileSync(join(ROOT, "GG-Front/src/assets/logo-gg-project.svg"));
+    response.writeHead(200, {
+      "Content-Type": "image/svg+xml",
+      "Content-Length": body.length,
+      "Cache-Control": "no-store",
+    });
+    response.end(body);
+    return;
+  }
   const relative = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
   const target = resolve(HERE, relative);
   if (!target.startsWith(`${HERE}/`) || !existsSync(target)) {
