@@ -4,9 +4,15 @@ import test from "node:test";
 import {
   maskSecrets,
   matchesMode,
+  normalizeUrl,
   parseComposePs,
   serviceUrl,
 } from "../scripts/desktop/local-launcher/server.mjs";
+
+test("normalise les liens avant leur ouverture dans Firefox", () => {
+  assert.equal(normalizeUrl("http://localhost:8222"), "http://localhost:8222/");
+  assert.equal(normalizeUrl("adresse-invalide"), "");
+});
 
 test("parse les services et ports Compose", () => {
   const service = parseComposePs(JSON.stringify({

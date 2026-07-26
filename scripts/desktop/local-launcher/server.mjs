@@ -51,11 +51,26 @@ const state = {
 };
 let shutdownApp = () => {};
 
+export function normalizeUrl(target) {
+  try {
+    return new URL(target).href;
+  } catch {
+    return "";
+  }
+}
+
 function openFirefox(target) {
-  spawn("firefox", ["--new-tab", target], {
-    detached: true,
-    stdio: "ignore",
-  }).unref();
+  return new Promise((resolveOpen) => {
+    const browser = spawn("firefox", ["--new-tab", target], {
+      detached: true,
+      stdio: "ignore",
+    });
+    browser.once("error", (error) => resolveOpen({ opened: false, error: error.message }));
+    browser.once("spawn", () => {
+      browser.unref();
+      resolveOpen({ opened: true, browser: "firefox" });
+    });
+  });
 }
 
 function command(file, args) {
@@ -290,8 +305,8 @@ const server = createServer(async (request, response) => {
       try {
         const check = await fetch(target, { signal: AbortSignal.timeout(2000) });
         check.body?.cancel();
-        openFirefox(target);
-        return { url: target, opened: true };
+        const opened = await openFirefox(target);
+        return { url: target, ...opened };
       } catch (error) {
         return { url: target, opened: false, error: error.message };
       }
@@ -300,16 +315,16 @@ const server = createServer(async (request, response) => {
     return;
   }
   if (request.method === "POST" && url.pathname === "/api/open-url") {
-    const target = url.searchParams.get("url") || "";
+    const target = normalizeUrl(url.searchParams.get("url") || "");
     const allowed = new Set(status().services.flatMap((service) =>
-      service.ports.map((port) => port.url).filter(Boolean)
+      service.ports.map((port) => normalizeUrl(port.url)).filter(Boolean)
     ));
     if (!allowed.has(target)) {
       json(response, { opened: false, error: "Adresse de service inconnue." }, 400);
       return;
     }
-    openFirefox(target);
-    json(response, { opened: true, browser: "firefox" });
+    const result = await openFirefox(target);
+    json(response, result, result.opened ? 200 : 500);
     return;
   }
   if (request.method === "POST" && url.pathname === "/api/quit") {
