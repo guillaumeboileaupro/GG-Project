@@ -32,11 +32,15 @@ test("parse les services et ports Compose", () => {
 
 test("construit les URL web et exclut MongoDB", () => {
   assert.equal(
-    serviceUrl({ name: "api" }, { internal: 3000, external: 6000 }),
-    "http://localhost:6000",
+    serviceUrl({ name: "front" }, { internal: 4200, external: 4200 }),
+    "http://localhost:4200",
   );
   assert.equal(
     serviceUrl({ name: "mongo" }, { internal: 27017, external: 27021 }),
+    null,
+  );
+  assert.equal(
+    serviceUrl({ name: "api" }, { internal: 3000, external: 6000 }),
     null,
   );
 });

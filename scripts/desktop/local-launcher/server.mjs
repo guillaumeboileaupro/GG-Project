@@ -37,6 +37,7 @@ const ACTIONS = new Map([
   ["print-api-env", ["make", [IS_PROD ? "print-api-env-prod" : "print-api-env"]]],
 ]);
 const NON_HTTP = ["mongo", "redis", "docker-proxy"];
+const FIREFOX_BLOCKED_PORTS = new Set([6000]);
 const MIME = new Map([
   [".html", "text/html; charset=utf-8"],
   [".css", "text/css; charset=utf-8"],
@@ -135,7 +136,8 @@ export function matchesMode(service, production) {
 }
 
 export function serviceUrl(service, port) {
-  if (!port.external || NON_HTTP.some((name) => service.name.includes(name))) {
+  if (!port.external || FIREFOX_BLOCKED_PORTS.has(port.external) ||
+      NON_HTTP.some((name) => service.name.includes(name))) {
     return null;
   }
   const scheme = [port.internal, port.external].includes(443) ? "https" : "http";
