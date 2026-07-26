@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="window.css">
   <link rel="stylesheet" href="logo-size.css">
   <link rel="stylesheet" href="form-controls.css">
+  <link rel="stylesheet" href="service-links.css">
 </head>
 <body>
   <aside>
@@ -18,6 +19,7 @@
     </div>
     <nav>
       <button class="nav active" data-view="dashboard">Vue d’ensemble</button>
+      <button class="nav" data-view="service-links">Services</button>
       <button class="nav" data-view="logs">Journaux</button>
       <button class="nav" data-view="tools">Outils</button>
     </nav>
@@ -61,6 +63,15 @@
       <div class="card console-card">
         <div class="section-title"><div><span>DERNIÈRE COMMANDE</span><h2 id="command">Prêt</h2></div><b id="command-state"></b></div>
         <pre id="output">GG-Project Local prêt.</pre>
+      </div>
+    </section>
+
+    <section id="service-links" class="view">
+      <div class="card full">
+        <div class="section-title">
+          <div><span>ACCÈS RAPIDE</span><h2>Services GG-Project</h2></div>
+        </div>
+        <div id="service-cards" class="service-cards"></div>
       </div>
     </section>
 

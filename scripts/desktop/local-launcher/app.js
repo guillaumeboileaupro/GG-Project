@@ -3,10 +3,23 @@ document.querySelectorAll(".nav").forEach(button=>button.onclick=()=>{document.q
 async function request(url,options){const response=await fetch(url,options);return response.json()}
 function ports(service){return(service.ports||[]).map(p=>p.external?`${p.external} → ${p.internal}/${p.protocol}`:`${p.internal}/${p.protocol}`).join("<br>")||"—"}
 function addresses(service){return(service.ports||[]).map(p=>p.url?`<a href="${p.url}" target="_blank">${p.url}</a>`:p.external?`localhost:${p.external}`:"").filter(Boolean).join("<br>")||"—"}
+function serviceCards(services){
+  return services.map(service=>{
+    const url=(service.ports||[]).map(port=>port.url).find(Boolean);
+    const content=`<img src="/api/service-logo?name=${encodeURIComponent(service.name)}" alt="">
+      <span class="service-card-copy"><strong>${service.name}</strong><small>${url||"Service interne"}</small></span>
+      <span class="service-card-state ${service.state}">${service.state}</span>
+      ${url?'<span class="service-card-arrow">↗</span>':""}`;
+    return url
+      ? `<a class="service-card" href="${url}" target="_blank" title="Ouvrir ${service.name}">${content}</a>`
+      : `<article class="service-card internal" title="Aucune interface web exposée">${content}</article>`;
+  }).join("");
+}
 async function refresh(){
   try{
     const data=await request("/api/status");$("overall").textContent=data.overall;$("running").textContent=data.running;$("failed").textContent=data.failed;$("docker").textContent=data.errors.length?"Indisponible":"Actif";$("updated").textContent=new Date().toLocaleTimeString("fr-FR");
     $("services").innerHTML=data.services.map(s=>`<tr><td><b>${s.name}</b></td><td>${s.container||"—"}</td><td><span class="badge ${s.state}">${s.state}</span></td><td>${s.health}</td><td>${ports(s)}</td><td>${addresses(s)}</td></tr>`).join("");
+    $("service-cards").innerHTML=serviceCards(data.services);
     const select=$("log-service"),current=select.value;select.innerHTML=data.services.map(s=>`<option>${s.name}</option>`).join("");if(current&&data.services.some(s=>s.name===current))select.value=current
   }catch(error){$("docker").textContent="Erreur";$("output").textContent=error}
 }

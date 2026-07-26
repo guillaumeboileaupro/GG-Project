@@ -1,0 +1,63 @@
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 86px;
+  padding: 15px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.service-card[href]:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: #192d46;
+}
+
+.service-card img {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+}
+
+.service-card-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.service-card-copy strong { font-size: 15px; }
+.service-card-copy small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-card-state {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.service-card-state.running { color: var(--green); }
+.service-card-state.exited,
+.service-card-state.dead { color: var(--danger); }
+.service-card-arrow { color: var(--green); font-size: 20px; }
+.service-card.internal { opacity: .78; }

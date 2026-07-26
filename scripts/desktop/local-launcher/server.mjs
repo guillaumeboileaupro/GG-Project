@@ -194,6 +194,28 @@ function json(response, payload, code = 200) {
   response.end(body);
 }
 
+function serviceLogo(name) {
+  const normalized = name.toLowerCase();
+  const style = normalized.includes("mongo") ? ["#47a248", "M"]
+    : normalized.includes("redis") ? ["#dc382d", "R"]
+    : normalized.includes("docker") || normalized.includes("dozzle") ? ["#2496ed", "D"]
+    : normalized.includes("vault") ? ["#175ddc", "V"]
+    : normalized.includes("mail") ? ["#8b5cf6", "M"]
+    : normalized.includes("photo") ? ["#ec4899", "AI"]
+    : normalized.includes("front") ? ["#dd1b16", "F"]
+    : normalized.includes("api") ? ["#48bbb4", "API"]
+    : normalized.includes("worker") ? ["#f59e0b", "W"]
+    : normalized.includes("traefik") ? ["#24a1c1", "T"]
+    : ["#64748b", name.slice(0, 2).toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "?"];
+  const [color, mark] = style;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="13" fill="${color}"/>
+    <rect x="1" y="1" width="46" height="46" rx="12" fill="none" stroke="#fff" stroke-opacity=".2"/>
+    <text x="24" y="29" text-anchor="middle" fill="#fff" font-family="sans-serif"
+      font-size="${mark.length > 2 ? 12 : 18}" font-weight="700">${mark}</text>
+  </svg>`;
+}
+
 const server = createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   if (request.method === "GET" && url.pathname === "/api/status") {
@@ -202,6 +224,16 @@ const server = createServer(async (request, response) => {
   }
   if (request.method === "GET" && url.pathname === "/api/action") {
     json(response, state);
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/api/service-logo") {
+    const body = Buffer.from(serviceLogo(url.searchParams.get("name") || "?"));
+    response.writeHead(200, {
+      "Content-Type": "image/svg+xml",
+      "Content-Length": body.length,
+      "Cache-Control": "no-store",
+    });
+    response.end(body);
     return;
   }
   if (request.method === "POST" && url.pathname.startsWith("/api/run/")) {
