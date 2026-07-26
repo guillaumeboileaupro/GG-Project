@@ -1,0 +1,30 @@
+.badge::before,
+.service-card-state::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 7px rgba(245, 158, 11, .75);
+  content: "";
+}
+
+.badge.running::before,
+.service-card-state.running::before {
+  background: var(--green);
+  box-shadow: 0 0 7px rgba(72, 187, 180, .8);
+}
+
+.badge.exited::before,
+.badge.dead::before,
+.service-card-state.exited::before,
+.service-card-state.dead::before {
+  background: var(--danger);
+  box-shadow: 0 0 7px rgba(248, 113, 113, .8);
+}
+
+.service-card-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
