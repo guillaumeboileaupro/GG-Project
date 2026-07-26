@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   maskSecrets,
+  matchesMode,
   parseComposePs,
   serviceUrl,
 } from "../scripts/desktop/local-launcher/server.mjs";
@@ -32,6 +33,19 @@ test("construit les URL web et exclut MongoDB", () => {
     serviceUrl({ name: "mongo" }, { internal: 27017, external: 27021 }),
     null,
   );
+});
+
+test("sépare strictement les conteneurs locaux et production", () => {
+  const local = {
+    configFiles: "/repo/GG-Infra/docker-compose.local.yml",
+  };
+  const prod = {
+    configFiles: "/repo/GG-Infra/docker-compose.yml,/repo/GG-Infra/docker-compose.prod.yml",
+  };
+  assert.equal(matchesMode(local, false), true);
+  assert.equal(matchesMode(local, true), false);
+  assert.equal(matchesMode(prod, false), false);
+  assert.equal(matchesMode(prod, true), true);
 });
 
 test("masque les secrets", () => {

@@ -85,6 +85,9 @@ export function parseComposePs(text) {
       return [{
         name: item.Service || item.Name,
         container: item.Name || "",
+        configFiles: typeof item.Labels === "string"
+          ? item.Labels
+          : JSON.stringify(item.Labels || {}),
         state: item.State || "unknown",
         health: item.Health || "—",
         ports: (item.Publishers || []).map((port) => ({
@@ -99,6 +102,16 @@ export function parseComposePs(text) {
   });
 }
 
+export function matchesMode(service, production) {
+  const marker = production
+    ? "docker-compose.prod.yml"
+    : (LOCAL_COMPOSE_FILE?.endsWith("docker-compose.local.yml")
+      ? "docker-compose.local.yml"
+      : "docker-compose.yml");
+  const hasProd = service.configFiles.includes("docker-compose.prod.yml");
+  return service.configFiles.includes(marker) && (production || !hasProd);
+}
+
 export function serviceUrl(service, port) {
   if (!port.external || NON_HTTP.some((name) => service.name.includes(name))) {
     return null;
@@ -109,13 +122,16 @@ export function serviceUrl(service, port) {
 
 function status() {
   if (COMPOSE_FILES.some((file) => !file || !existsSync(file))) {
-    return { services: [], errors: ["Aucun fichier Compose local."], running: 0,
+    return { services: [], errors: [`Aucun fichier Compose ${MODE}.`], running: 0,
       failed: 0, overall: "arrêté" };
   }
   const config = command("docker", [...COMPOSE, "config", "--services"]);
   const runtime = command("docker", [...COMPOSE, "ps", "--all", "--format", "json"]);
   const names = config.code === 0 ? config.output.trim().split(/\s+/).filter(Boolean) : [];
-  const active = runtime.code === 0 ? parseComposePs(runtime.output) : [];
+  const active = runtime.code === 0
+    ? parseComposePs(runtime.output).filter((service) =>
+      matchesMode(service, IS_PROD))
+    : [];
   const byName = new Map(active.map((service) => [service.name, service]));
   const ordered = [...new Set([...names, ...active.map((service) => service.name)])];
   const services = ordered.map((name) => byName.get(name) || {
@@ -201,9 +217,10 @@ const server = createServer(async (request, response) => {
       json(response, { error: "Service inconnu." }, 400);
       return;
     }
-    const result = command("docker", [
-      ...COMPOSE, "logs", "--no-color", `--tail=${lines}`, service,
-    ]);
+    const selected = snapshot.services.find((item) => item.name === service);
+    const result = selected?.container
+      ? command("docker", ["logs", `--tail=${lines}`, selected.container])
+      : { code: 0, output: "Service absent pour ce mode." };
     json(response, { output: result.output, returncode: result.code });
     return;
   }

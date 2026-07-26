@@ -11,8 +11,10 @@ typedef struct {
 } App;
 
 static void stop_server(App *app) {
-  if (app->server && !g_subprocess_get_if_exited(app->server))
+  if (app->server) {
     g_subprocess_force_exit(app->server);
+    g_subprocess_wait(app->server, NULL, NULL);
+  }
   g_clear_object(&app->server);
 }
 
