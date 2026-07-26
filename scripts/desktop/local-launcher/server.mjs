@@ -51,6 +51,13 @@ const state = {
 };
 let shutdownApp = () => {};
 
+function openFirefox(target) {
+  spawn("firefox", ["--new-tab", target], {
+    detached: true,
+    stdio: "ignore",
+  }).unref();
+}
+
 function command(file, args) {
   try {
     return {
@@ -161,8 +168,8 @@ function startAction(name) {
       .flatMap((service) => service.name === "front" ? service.ports : [])
       .map((port) => port.url)
       .find(Boolean) || "http://localhost:4200";
-    spawn("xdg-open", [front], { detached: true, stdio: "ignore" }).unref();
-    state.command = `xdg-open ${front}`;
+    openFirefox(front);
+    state.command = `firefox --new-tab ${front}`;
     state.output = `Ouverture de ${front}`;
     state.returncode = 0;
     return true;
@@ -265,13 +272,26 @@ const server = createServer(async (request, response) => {
       try {
         const check = await fetch(target, { signal: AbortSignal.timeout(2000) });
         check.body?.cancel();
-        spawn("xdg-open", [target], { detached: true, stdio: "ignore" }).unref();
+        openFirefox(target);
         return { url: target, opened: true };
       } catch (error) {
         return { url: target, opened: false, error: error.message };
       }
     }));
     json(response, { results });
+    return;
+  }
+  if (request.method === "POST" && url.pathname === "/api/open-url") {
+    const target = url.searchParams.get("url") || "";
+    const allowed = new Set(status().services.flatMap((service) =>
+      service.ports.map((port) => port.url).filter(Boolean)
+    ));
+    if (!allowed.has(target)) {
+      json(response, { opened: false, error: "Adresse de service inconnue." }, 400);
+      return;
+    }
+    openFirefox(target);
+    json(response, { opened: true, browser: "firefox" });
     return;
   }
   if (request.method === "POST" && url.pathname === "/api/quit") {
