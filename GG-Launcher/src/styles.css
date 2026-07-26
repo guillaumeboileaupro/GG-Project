@@ -1,0 +1,246 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #0b1120;
+  color: #e5eefc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 620px;
+  min-height: 560px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgb(37 99 235 / 24%), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgb(236 72 153 / 18%), transparent 32%),
+    linear-gradient(145deg, #0b1120, #111827 56%, #0f172a);
+}
+
+button {
+  font: inherit;
+}
+
+.shell {
+  width: min(100%, 680px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 42px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.logo {
+  width: 86px;
+  height: 86px;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 28%));
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #93c5fd;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  max-width: 420px;
+  margin: 10px 0 0;
+  color: #aebbd0;
+  line-height: 1.55;
+}
+
+.status-card {
+  padding: 22px;
+  border: 1px solid rgb(148 163 184 / 18%);
+  border-radius: 18px;
+  background: rgb(15 23 42 / 72%);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(16px);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(59 130 246 / 18%);
+  color: #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.status-badge[data-status="ready"] {
+  background: rgb(34 197 94 / 18%);
+  color: #bbf7d0;
+}
+
+.status-badge[data-status="starting"],
+.status-badge[data-status="stopping"] {
+  background: rgb(245 158 11 / 18%);
+  color: #fde68a;
+}
+
+.status-badge[data-status="error"] {
+  background: rgb(239 68 68 / 18%);
+  color: #fecaca;
+}
+
+.app-url {
+  overflow: hidden;
+  margin: 0;
+  color: #7f8da3;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-message {
+  margin: 18px 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.progress {
+  position: relative;
+  height: 5px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(148 163 184 / 16%);
+}
+
+.progress span {
+  position: absolute;
+  inset: 0 auto 0 -35%;
+  width: 35%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+  animation: progress-slide 1.25s ease-in-out infinite;
+}
+
+@keyframes progress-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(390%);
+  }
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #3b82f6, #7c3aed 58%, #db2777);
+  color: white;
+  box-shadow: 0 12px 26px rgb(59 130 246 / 24%);
+}
+
+.button-secondary {
+  border: 1px solid rgb(148 163 184 / 18%);
+  background: rgb(30 41 59 / 76%);
+  color: #dce7f8;
+}
+
+.logs-toggle {
+  display: block;
+  margin: 22px auto 0;
+  border: 0;
+  background: transparent;
+  color: #93c5fd;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logs-panel {
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(148 163 184 / 14%);
+  border-radius: 13px;
+  background: rgb(2 6 23 / 72%);
+}
+
+.logs {
+  height: 170px;
+  margin: 0;
+  padding: 15px;
+  overflow: auto;
+  color: #cbd5e1;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.log-line {
+  display: inline;
+}
+
+.log-error {
+  color: #fca5a5;
+}
+
+.footer-note {
+  margin: 22px 0 0;
+  color: #718096;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
