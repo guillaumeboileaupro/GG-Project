@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">GG-Project</title>
+  <desc id="desc">Monogramme GG avec coeur central</desc>
+  <defs>
+    <linearGradient id="background" x1="60" y1="52" x2="452" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/>
+      <stop offset="0.56" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="120" y1="120" x2="390" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="122" fill="url(#background)" filter="url(#shadow)"/>
+  <path d="M249 144c-25-27-61-42-99-42-78 0-132 58-132 154s54 154 132 154c38 0 74-15 99-42v-98h-91v58h34v19c-12 9-26 13-42 13-42 0-70-38-70-104s28-104 70-104c24 0 44 10 60 29l39-37Z" transform="translate(60 0) scale(.82)" fill="none" stroke="url(#stroke)" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M249 144c-25-27-61-42-99-42-78 0-132 58-132 154s54 154 132 154c38 0 74-15 99-42v-98h-91v58h34v19c-12 9-26 13-42 13-42 0-70-38-70-104s28-104 70-104c24 0 44 10 60 29l39-37Z" transform="translate(244 0) scale(.82)" fill="none" stroke="url(#stroke)" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M256 333c-9-18-39-19-48 2-10 25 20 46 48 65 28-19 58-40 48-65-9-21-39-20-48-2Z" fill="#ffffff"/>
+</svg>
