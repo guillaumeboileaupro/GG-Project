@@ -68,6 +68,10 @@ open-local-app:
 install-local-launcher:
 	$(call run_logged,bash scripts/desktop/install_linux_launcher.sh)
 
+.PHONY: uninstall-local-launcher
+uninstall-local-launcher:
+	$(call run_logged,bash scripts/desktop/uninstall_linux_launcher.sh)
+
 pwa-local:
 	$(call run_logged,bash $(PWA_LOCAL_UP_SCRIPT))
 
