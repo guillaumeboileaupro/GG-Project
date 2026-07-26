@@ -23,4 +23,6 @@ const api: LauncherApi = {
   },
 };
 
-contextBridge.exposeInMainWorld("ggLauncher", api);
+if (window.location.protocol === "file:") {
+  contextBridge.exposeInMainWorld("ggLauncher", api);
+}
