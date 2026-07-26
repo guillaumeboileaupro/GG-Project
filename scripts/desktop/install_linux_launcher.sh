@@ -31,7 +31,7 @@ fi
 mkdir -p "$DESKTOP_DIR" "$ICON_DIR"
 
 printf '%s\n' "Installation des dépendances du lanceur graphique..."
-npm --prefix "$LAUNCHER_DIR" install --no-audit --no-fund
+npm --prefix "$LAUNCHER_DIR" install --no-audit --no-fund --package-lock=false
 
 printf '%s\n' "Compilation du lanceur TypeScript..."
 npm --prefix "$LAUNCHER_DIR" run build
