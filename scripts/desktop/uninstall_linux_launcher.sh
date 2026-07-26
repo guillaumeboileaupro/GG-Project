@@ -7,6 +7,8 @@ rm -f \
   "$DATA_HOME/icons/gg-project-local.svg" \
   "$DATA_HOME/icons/gg-project-local.png" \
   "$DATA_HOME/icons/gg-project-local.ico"
+rm -f "$DATA_HOME/../lib/gg-project-local/gg-project-local"
+rmdir "$DATA_HOME/../lib/gg-project-local" 2>/dev/null || true
 
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database "$DATA_HOME/applications" >/dev/null 2>&1 || true

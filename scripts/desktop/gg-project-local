@@ -3,8 +3,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT_DIR"
-if ! command -v node >/dev/null 2>&1; then
-  echo "Node.js est requis pour GG-Project Local." >&2
+APP_BINARY="${XDG_DATA_HOME:-$HOME/.local/share}/../lib/gg-project-local/gg-project-local"
+if [[ ! -x "$APP_BINARY" ]]; then
+  echo "Lanceur natif absent. Exécutez : make install-local-launcher" >&2
   exit 1
 fi
-exec node scripts/desktop/local-launcher/server.mjs
+exec "$APP_BINARY"

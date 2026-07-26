@@ -8,16 +8,27 @@ DESKTOP_FILE="${DESKTOP_DIR}/gg-project-local.desktop"
 ICON_DIR="${DATA_HOME}/icons"
 ICON_PATH="${ICON_DIR}/gg-project-local.svg"
 SOURCE_ICON="${ROOT_DIR}/scripts/desktop/local-launcher/logo-local.svg"
-EXEC_PATH="${ROOT_DIR}/scripts/desktop/gg-project-local"
+LIB_DIR="${DATA_HOME}/../lib/gg-project-local"
+EXEC_PATH="${LIB_DIR}/gg-project-local"
+SOURCE_FILE="${ROOT_DIR}/scripts/desktop/local-launcher/gg_project_local.c"
 
 if [[ ! -f "$SOURCE_ICON" ]]; then
   echo "Icône GG-Project introuvable." >&2
   exit 1
 fi
 
-mkdir -p "$DESKTOP_DIR" "$ICON_DIR"
+if ! pkg-config --exists gtk+-3.0; then
+  echo "GTK 3 development files are required." >&2
+  exit 1
+fi
+
+mkdir -p "$DESKTOP_DIR" "$ICON_DIR" "$LIB_DIR"
 cp "$SOURCE_ICON" "$ICON_PATH"
 rm -f "${ICON_DIR}/gg-project-local.ico" "${ICON_DIR}/gg-project-local.png"
+gcc -std=c11 -O2 -Wall -Wextra \
+  "-DGG_PROJECT_ROOT=\"${ROOT_DIR}\"" \
+  "$SOURCE_FILE" -o "$EXEC_PATH" \
+  $(pkg-config --cflags --libs gtk+-3.0)
 
 cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]

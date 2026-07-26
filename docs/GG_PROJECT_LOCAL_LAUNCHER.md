@@ -5,18 +5,16 @@ demande. Elle ne crée ni serveur permanent, ni démon, ni démarrage automatiqu
 
 ## Architecture
 
-- `scripts/desktop/gg-project-local` lance l'application avec Node.js.
-- `scripts/desktop/local-launcher/server.mjs` fournit l'API locale éphémère et ouvre le
-  control center dans une fenêtre navigateur dédiée.
-- `scripts/desktop/local-launcher/` contient l'interface, la détection Docker,
-  les actions autorisées et le masquage des secrets.
+- `scripts/desktop/local-launcher/gg_project_local.c` contient l'application
+  GTK 3 native, la détection Docker et les actions autorisées.
+- `scripts/desktop/install_linux_launcher.sh` compile le binaire utilisateur
+  avec GTK 3 puis installe l'entrée Ubuntu.
 - Les opérations restent déléguées aux cibles existantes du `Makefile`.
   Aucune commande saisie par l'utilisateur n'est exécutée.
 
-L'interface utilise HTML/CSS natif pour reprendre fidèlement les tokens visuels
-du frontend. Le serveur HTTP écoute uniquement sur `127.0.0.1`, sur un port
-aléatoire, et s'arrête avec la fenêtre. Il ne nécessite ni Electron, ni
-dépendance supplémentaire, ni Python, ni démon.
+L'interface est une fenêtre GTK native avec les décorations GNOME, comme le
+Terminal. Elle ne lance aucun navigateur et ne crée aucun serveur HTTP. Elle ne
+nécessite ni Electron, ni Chromium, ni Python, ni démon.
 
 ## Installation et désinstallation
 
@@ -30,12 +28,11 @@ L'installation utilisateur, sans `sudo`, crée uniquement :
 - `~/.local/share/applications/gg-project-local.desktop`
 - `~/.local/share/icons/gg-project-local.svg` (monogramme officiel sans fond,
   avec la mention `LOCAL`)
+- `~/.local/lib/gg-project-local/gg-project-local`
 
 La source unique de cette icône est
 `scripts/desktop/local-launcher/logo-local.svg`.
-Elle est réservée à Ubuntu, au dock et à l'icône de fenêtre. L'en-tête de
-l'interface utilise le logo habituel
-`GG-Front/src/assets/logo-gg-project.svg`.
+Elle est réservée à Ubuntu, au dock et à l'icône de fenêtre.
 
 Rechercher ensuite **GG-Project Local** dans le menu des applications Ubuntu.
 L'application peut être ajoutée aux favoris du dock. Le fichier `.desktop`
@@ -67,10 +64,9 @@ Le bouton **Diagnostic** exécute `make doctor`. Toute sortie d'erreur et tout
 code d'échec sont conservés dans l'interface. Docker doit être installé, actif
 et utilisable par l'utilisateur sans `sudo`.
 
-Chromium, Chromium Browser ou Google Chrome doit être disponible pour le mode
-fenêtre sans barre de navigation et le regroupement sous l'icône du lanceur.
-La fenêtre s'ouvre à `1100 × 780` pixels et l'interface reste responsive sur
-les écrans plus petits.
+GTK 3 et son compilateur doivent être disponibles. Ubuntu 22.04 fournit les
+bibliothèques utilisées et l'installateur vérifie leur présence sans installer
+de paquet. La fenêtre s'ouvre à `1100 × 780` pixels avec un cadre GNOME natif.
 
 Le contrôle après fermeture de session ou redémarrage et l'intégration réelle
 au menu GNOME nécessitent une session graphique Ubuntu et restent des
