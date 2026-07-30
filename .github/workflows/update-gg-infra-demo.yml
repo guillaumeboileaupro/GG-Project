@@ -1,0 +1,64 @@
+name: Update GG-Infra Demo Pointer
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-gg-infra-demo.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-submodule:
+    runs-on: [self-hosted, Linux, X64, gg-project, local-ci]
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          submodules: false
+          fetch-depth: 0
+
+      - name: Require private repository token
+        run: |
+          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
+            echo "::error::Missing SUBMODULES_PAT"
+            exit 1
+          fi
+
+      - name: Update GG-Infra pointer
+        env:
+          SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
+          TARGET_SHA: 3e6701dc644c28fce690f2149eeef8f029146067
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+
+          TOKEN="$(printf '%s' "${SUBMODULES_PAT}" | tr -d '\r\n[:space:]')"
+          if [ "${#TOKEN}" -lt 20 ]; then
+            echo "::error::SUBMODULES_PAT appears invalid"
+            exit 1
+          fi
+
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "git@github.com:"
+
+          git submodule sync -- GG-Infra
+          git -c protocol.version=2 submodule update --init --force GG-Infra
+          git -C GG-Infra fetch origin "${TARGET_SHA}"
+          git -C GG-Infra checkout --detach "${TARGET_SHA}"
+
+          git add GG-Infra
+          git rm .github/workflows/update-gg-infra-demo.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(infra): update demo deployment pointer"
+          git push origin "HEAD:${TARGET_BRANCH}"
+
+      - name: Clean temporary Git configuration
+        if: always()
+        run: |
+          git config --global --unset-all url."https://x-access-token:${{ secrets.SUBMODULES_PAT }}@github.com/".insteadOf || true
