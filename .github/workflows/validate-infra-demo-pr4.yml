@@ -1,0 +1,75 @@
+name: Validate GG-Infra Demo PR 4
+
+on:
+  push:
+    branches:
+      - agent/validate-infra-demo-pr4
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-demo:
+    runs-on: [self-hosted, Linux, X64, gg-project, local-ci]
+    steps:
+      - name: Checkout validation branch
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Require private repository token
+        run: |
+          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
+            echo "::error::Missing SUBMODULES_PAT"
+            exit 1
+          fi
+
+      - name: Checkout GG-Infra PR branch
+        uses: actions/checkout@v4
+        with:
+          repository: guillaumeboileaupro/GG-Infra
+          ref: agent/public-demo-stack
+          token: ${{ secrets.SUBMODULES_PAT }}
+          path: validation/GG-Infra
+          fetch-depth: 1
+
+      - name: Prepare non-secret validation environment
+        working-directory: validation/GG-Infra
+        run: |
+          cp .env.demo.example .env.demo
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('.env.demo')
+          content = path.read_text()
+          replacements = {
+              'CHANGE_ME@example.com': 'ci-demo@gg-project.fr',
+              'CHANGE_ME_LONG_RANDOM_MONGO_PASSWORD': 'ci_mongo_0123456789abcdef0123456789',
+              'CHANGE_ME_LONG_RANDOM_REDIS_PASSWORD': 'ci_redis_0123456789abcdef0123456789',
+              'CHANGE_ME_AT_LEAST_32_CHARACTERS': None,
+          }
+          content = content.replace('CHANGE_ME@example.com', 'ci-demo@gg-project.fr')
+          content = content.replace('CHANGE_ME_LONG_RANDOM_MONGO_PASSWORD', 'ci_mongo_0123456789abcdef0123456789')
+          content = content.replace('CHANGE_ME_LONG_RANDOM_REDIS_PASSWORD', 'ci_redis_0123456789abcdef0123456789')
+          secrets = iter([
+              'ci_jwt_0123456789abcdef0123456789abcdef',
+              'ci_refresh_0123456789abcdef0123456789abcdef',
+              'ci_session_0123456789abcdef0123456789abcdef',
+          ])
+          content = content.replace('CHANGE_ME_AT_LEAST_32_CHARACTERS', lambda: next(secrets)) if False else content
+          for value in secrets:
+              content = content.replace('CHANGE_ME_AT_LEAST_32_CHARACTERS', value, 1)
+          path.write_text(content)
+          PY
+
+      - name: Validate scripts and Compose graph
+        working-directory: validation/GG-Infra
+        run: |
+          bash -n scripts/demo-validate.sh scripts/demo-up.sh scripts/demo-reset.sh
+          ENV_FILE="$PWD/.env.demo" bash scripts/demo-validate.sh
+
+      - name: Clean temporary validation secrets
+        if: always()
+        run: rm -f validation/GG-Infra/.env.demo
