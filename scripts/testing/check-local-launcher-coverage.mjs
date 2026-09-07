@@ -18,7 +18,7 @@ if (result.status !== 0) {
 }
 
 const row = output.split("\n").find((line) =>
-  line.includes("scripts/desktop/local-launcher/server.mjs")
+  /(^|\s)server\.mjs\s*\|/.test(line)
 );
 const metrics = row?.match(/\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|/);
 if (!metrics) {
