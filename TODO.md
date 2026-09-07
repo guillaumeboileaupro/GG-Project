@@ -6,6 +6,14 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 ## État actuel
 
+- `scripts/desktop/local-launcher`
+  - Lines: `98.74%`
+  - Branches: `95.50%`
+  - Functions: `95.74%`
+  - statut:
+    - seuil minimum de `95%` atteint sur les lignes, branches et fonctions
+    - garde-fou automatisé disponible avec `make test-local-launcher`
+    - serveur HTTP, erreurs, sélection et exclusion des ports, normalisation des URL, modes local/production et ouverture Firefox couverts
 - `GG-Front`
   - Statements: `98.74%`
   - Branches: `95.01%`
@@ -158,6 +166,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 
 - `tout`
 - inclus:
+  - `scripts/desktop/local-launcher`
   - `GG-Front`
   - `GG-API`
   - `GG-Shared`
@@ -173,6 +182,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `95%` branches
   - `95%` functions
   - `95%` lines
+- le seuil s'applique aussi à tout nouveau code exécutable ajouté à la racine, notamment `scripts/desktop/local-launcher`
 - règle pragmatique pour les branches:
   - `95%` branches reste une cible de finition
   - ne pas bloquer un lot uniquement sur des branches défensives peu réalistes
@@ -233,9 +243,10 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - `albums.component.ts` est couvert à `100%`
   - `notes.component.ts` est remonté au-dessus de `92%` branches
   - `share-panel.component.ts`, `advanced-section.component.ts` et `raw-develop.service.ts` ont reçu des tests de branches ciblés
-- `Lot 7 - Finition et seuils`: terminé
+- `Lot 7 - Finition et seuils`: en cours
   - seuil global front `95%` atteint sur les quatre métriques
   - seuil global API `95%` atteint sur les quatre métriques
+  - seuil bloquant du lanceur local ajouté à la CI
 
 ### Lot 0 - Base de référence
 
@@ -539,7 +550,9 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Livrable:
   - `95%` atteint ou écart résiduel précisément documenté
 - statut:
-  - non commencé
+  - en cours
+  - seuil bloquant du lanceur local activé en CI via `make test-local-launcher`
+  - seuils CI globaux Front/API/Shared restant à confirmer ou à ajouter dans leurs dépôts respectifs
 
 ## Prochain lot recommandé
 

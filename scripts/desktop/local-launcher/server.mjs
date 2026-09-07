@@ -60,7 +60,7 @@ export function normalizeUrl(target) {
   }
 }
 
-function openFirefox(target) {
+export function openFirefox(target) {
   return new Promise((resolveOpen) => {
     const browser = spawn("firefox", ["--new-tab", target], {
       detached: true,
@@ -74,7 +74,7 @@ function openFirefox(target) {
   });
 }
 
-function command(file, args) {
+export function command(file, args) {
   try {
     return {
       code: 0,
@@ -144,7 +144,7 @@ export function serviceUrl(service, port) {
   return `${scheme}://localhost:${port.external}`;
 }
 
-function status() {
+export function status() {
   if (COMPOSE_FILES.some((file) => !file || !existsSync(file))) {
     return { services: [], errors: [`Aucun fichier Compose ${MODE}.`], running: 0,
       failed: 0, overall: "arrêté" };
@@ -179,7 +179,7 @@ function status() {
   };
 }
 
-function startAction(name) {
+export function startAction(name) {
   if (name === "open") {
     const front = status().services
       .flatMap((service) => service.name === "front" ? service.ports : [])
@@ -218,7 +218,7 @@ function json(response, payload, code = 200) {
   response.end(body);
 }
 
-function serviceLogo(name) {
+export function serviceLogo(name) {
   const normalized = name.toLowerCase();
   const style = normalized.includes("mongo") ? ["#47a248", "M"]
     : normalized.includes("redis") ? ["#dc382d", "R"]
@@ -240,7 +240,7 @@ function serviceLogo(name) {
   </svg>`;
 }
 
-function officialServiceLogo(name) {
+export function officialServiceLogo(name) {
   const normalized = name.toLowerCase();
   const filename = normalized.includes("dozzle") ? "dozzle.svg"
     : normalized.includes("mongo") ? "mongodb.svg"
@@ -254,7 +254,7 @@ function officialServiceLogo(name) {
   return filename ? join(HERE, "service-logos", filename) : null;
 }
 
-const server = createServer(async (request, response) => {
+export const server = createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   if (request.method === "GET" && url.pathname === "/api/status") {
     json(response, status());
@@ -375,14 +375,14 @@ const server = createServer(async (request, response) => {
   response.end(body);
 });
 
-export function launch() {
+export function launch({ exit = (code) => process.exit(code) } = {}) {
   server.listen(0, "127.0.0.1", () => {
     let closing = false;
     const cleanup = () => {
       if (closing) return;
       closing = true;
       server.close(() => {
-        process.exit(0);
+        exit(0);
       });
     };
     shutdownApp = cleanup;

@@ -70,7 +70,7 @@ is_legit_as_content() {
     return 0
   fi
 
-  # JSON/object-shape bridge casts (tracked by unknown audit separately).
+  # JSON/object-shape bridge casts are reported by the unknown audit separately.
   if [[ "${content}" =~ [[:space:]]as[[:space:]]+Record\< ]]; then
     return 0
   fi
@@ -169,13 +169,12 @@ hard_fail=0
 soft_fail=0
 warning_only=0
 block_any=0
-block_unknown=0
 
 if [[ "${any_count}" -gt 0 ]]; then
   red "NOT NORMAL: forbidden any usage detected (${any_count})"
   printf '%s\n' "${any_hits}"
   echo
-  # "any" is always blocking, even in local non-blocking mode.
+  # any bypasses type checking and remains blocking.
   hard_fail=1
   block_any=1
 else
@@ -200,12 +199,12 @@ else
 fi
 
 if [[ "${unknown_count}" -gt 0 ]]; then
-  red "NOT NORMAL: unknown usages detected (${unknown_count})"
+  yellow "REVIEW: unknown usages detected (${unknown_count})"
   printf '%s\n' "${unknown_hits}"
   echo
-  # "unknown" is also blocking in every mode.
-  hard_fail=1
-  block_unknown=1
+  # unknown is the safe alternative to any for values that still need validation.
+  # Keep it visible in reports, but do not fail CI merely because it is used.
+  warning_only=1
 else
   green "OK: no unknown usages found"
 fi
@@ -216,12 +215,10 @@ if [[ "${REPORT_ONLY}" == "1" ]] && { [[ "${hard_fail}" -ne 0 ]] || [[ "${soft_f
 fi
 
 if [[ "${hard_fail}" -ne 0 ]]; then
-  if [[ "${block_any}" -eq 1 && "${block_unknown}" -eq 1 ]]; then
-    red "Type hygiene audit failed (forbidden any/unknown usage)."
-  elif [[ "${block_any}" -eq 1 ]]; then
+  if [[ "${block_any}" -eq 1 ]]; then
     red "Type hygiene audit failed (forbidden any usage)."
   else
-    red "Type hygiene audit failed (forbidden unknown usage)."
+    red "Type hygiene audit failed."
   fi
   exit 1
 fi
@@ -232,7 +229,7 @@ if [[ "${soft_fail}" -ne 0 ]]; then
 fi
 
 if [[ "${warning_only}" -ne 0 ]]; then
-  yellow "Type hygiene audit found issues (non-blocking mode, except any/unknown)."
+  yellow "Type hygiene audit found non-blocking findings."
   exit 0
 fi
 

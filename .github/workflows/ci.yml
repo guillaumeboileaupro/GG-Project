@@ -43,8 +43,14 @@ jobs:
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           git submodule sync -- GG-API GG-Front GG-Infra GG-Shared
           git -c protocol.version=2 submodule update --init --force --depth=1 GG-API GG-Front GG-Infra GG-Shared
+      - name: Install type audit dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ripgrep
       - name: Type hygiene audit
         run: make type-audit-ci
+      - name: Test local launcher coverage gate
+        run: make test-local-launcher
       - uses: actions/setup-node@v4
         with:
           node-version: 20
