@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   shared:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, gg-project, local-ci]
     steps:
       - name: Ensure submodule PAT is configured
         run: |
@@ -45,6 +45,8 @@ jobs:
           git -c protocol.version=2 submodule update --init --force --depth=1 GG-API GG-Front GG-Infra GG-Shared
       - name: Type hygiene audit
         run: make type-audit-ci
+      - name: Test local launcher coverage gate
+        run: make test-local-launcher
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -64,7 +66,7 @@ jobs:
         working-directory: GG-Shared
 
   api:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, gg-project, local-ci]
     needs: shared
     steps:
       - name: Ensure submodule PAT is configured
@@ -139,7 +141,7 @@ jobs:
           if-no-files-found: warn
 
   front:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, gg-project, local-ci]
     needs: shared
     steps:
       - name: Ensure submodule PAT is configured

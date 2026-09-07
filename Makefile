@@ -30,7 +30,7 @@ ifndef COMPOSE_FILE
 $(error No docker-compose file found)
 endif
 
-.PHONY: help read make-logs make-logs-ui make-logs-clear up up-front front-up open-local-app install-local-launcher pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max runtime-secrets-rotate npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test backup-restore-volume-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening admin-console-up admin-console-down admin-console-logs admin-console-up-prod admin-console-down-prod admin-console-logs-prod admin-console-review admin-console-review-cron git-help git-helper
+.PHONY: help read make-logs make-logs-ui make-logs-clear test-local-launcher up up-front front-up open-local-app install-local-launcher pwa-local pwa-local-down pwa-prod down down-front restart restart-front logs doctor type-audit type-audit-strict type-audit-report type-audit-ci type-audit-ci-strict security-audit security-audit-cron docker-autoupdate-cron os-auto-updates host-hardening env-audit env-share-pack env-share-unpack env-share-verify domain-dns-check domain-dns-check-cron network-exposure-check security-max runtime-secrets-rotate npm-fix-perms-front npm-fix-perms-workspace clean reset recover git-sync print-api-env up-prod down-prod restart-prod logs-prod print-api-env-prod backup-create backup-restore-test backup-restore-volume-test pentest-final storage-redundancy-sync storage-redundancy-verify storage-redundancy-repair storage-redundancy-cron storage-disks-detect password-manager-up password-manager-down password-manager-logs password-manager-up-prod password-manager-down-prod password-manager-logs-prod password-manager-backup-key-init password-manager-backup-encrypted password-manager-backup-cron password-manager-restore-test password-manager-restore-cron password-manager-monitor password-manager-monitor-cron password-manager-policy-audit password-manager-fail2ban password-manager-rotate-secrets password-manager-admin-review password-manager-admin-review-cron password-manager-hardening admin-console-up admin-console-down admin-console-logs admin-console-up-prod admin-console-down-prod admin-console-logs-prod admin-console-review admin-console-review-cron git-help git-helper
 
 help:
 	$(call run_logged,bash $(MAKE_HELP_SCRIPT))
@@ -53,6 +53,9 @@ make-logs-ui:
 
 make-logs-clear:
 	@bash $(MAKE_CLEAR_LOGS_SCRIPT) "$(MAKE_LOG_FILE)" "$(MAKE_LOG_MIRROR_FILE)"
+
+test-local-launcher:
+	@node scripts/testing/check-local-launcher-coverage.mjs
 
 up:
 	$(call run_logged,bash scripts/docker/local_up.sh)
