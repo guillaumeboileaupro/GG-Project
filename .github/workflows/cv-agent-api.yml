@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   cv-agent-api:
-    runs-on: [self-hosted, Linux, X64, gg-project, local-ci]
+    runs-on: ubuntu-latest
     steps:
       - name: Require private submodule token
         run: |
