@@ -1,47 +1,49 @@
-# GG-Project - Instructions pour les agents
+# GG-Project — instructions Codex
 
-Ce depot coordonne l'application de cloud personnel et ses sous-depots `GG-API`, `GG-Front`, `GG-Shared` et `GG-Infra`. Les sous-depots restent les sources de verite de leur code et de leurs tests.
+Ce dépôt coordonne `GG-API`, `GG-Front`, `GG-Shared` et `GG-Infra` comme sous-modules Git, ainsi que `GG-AI` directement. Les dépôts composants restent propriétaires de leur code et de leurs tests. Lire aussi `AGENT.md`; en cas de conflit, conserver la règle la plus restrictive.
 
-## Priorite absolue : suivre les preuves
+## Méthode obligatoire
 
-Appliquer le skill global `evidence-driven-development` (depuis `~/Documents/Tools/my-skills/skills/evidence-driven-development/SKILL.md` si disponible), puis `token-efficiency`. Les skills ne doivent pas etre copies et diverger entre depots.
+Appliquer le skill global `evidence-driven-development`, puis `agent-token-efficiency`. Une seule mission, un seul agent actif et au plus une PR ouverte pour le flux coordonné, sauf décision explicite du propriétaire.
 
-- Une seule mission active et un seul agent actif dans l'ensemble GG-Project. Une seule PR/MR ouverte par workflow coordonne, sauf autorisation explicite du proprietaire.
-- Claude : investigations et validations d'environnement lorsque missionne. Codex : corrections et developpement lorsque missionne. Une affectation differente doit etre explicite. Aucun prompt ne doit nommer deux agents responsables.
-- Aucun travail non demande ou speculatif. Examiner le comportement et les preuves avant de modifier le code. Ne pas repeter des tests couvrant deja le meme SHA et la meme configuration.
-- Le proprietaire autorise les operations sur les appareils, deploiements, changements d'infrastructure, environnements prives, secrets, donnees et toute fusion.
-- Un probleme non confirme reste une hypothese. Les statuts CI PASS, INSTALLED, HARDWARE PASS, PARTIAL, FAIL et NOT RUN ne sont jamais interchangeables.
-- Tests cibles d'abord ; CI, revues, audits et controles de securite obligatoires ensuite. Ne jamais contourner un garde-fou.
-- Une correction minimale par PR/MR. Pas de refactoring annexe, pas de changement d'architecture sans preuve et accord.
-- A la fin, fournir resultat, chemin des fichiers, SHA, tests, preuve reelle, limites, PR/MR et prochaine action. Nettoyer seulement les artefacts temporaires crees dans la mission.
-- Dans chaque bilan, un seul tableau global du temps restant avec les colonnes `Priorite | Travail restant | Responsable | Temps restant (min / max / med.)` ; valeurs en heures. Le coordinateur estime, les agents apportent des faits. Retirer les travaux termines ou abandonnes ; ne pas doubler les estimations. Ne pas inventer d'heures pour de simples possibilites.
+- Vérifier branche, worktrees, modifications, PR et CI avant d'écrire. Réutiliser une branche existante.
+- Diagnostiquer avant de corriger. Un TODO ancien n'est pas une preuve de défaut actuel.
+- Ne développer que sur exigence explicite, défaut reproduit ou garde-fou applicable. Changement et tests minimaux.
+- Claude mène un diagnostic seulement lorsqu'il est explicitement missionné; Codex développe ou corrige. Un prompt ne désigne qu'un responsable.
+- Le propriétaire décide des priorités, estimations, fusions, déploiements et opérations sur secrets, données, réseau ou appareils.
+- Distinguer `IMPLEMENTED`, `CI PASS`, `MERGED`, `INTEGRATION PASS`, `HARDWARE PASS`, `PARTIAL`, `FAIL` et `NOT RUN`.
+- Ne jamais modifier les données réelles, supprimer un volume, déployer ou fusionner sans autorisation.
+- Finir par : fichiers, SHA/PR, tests locaux, CI, matériel/environnement, risques, nettoyage, décisions et prochaine action.
 
-## Architecture a conserver
+## Portée par dépôt
 
-- `GG-Front` : interface Angular, navigation, UX, authentification du client et appels a l'API.
-- `GG-API` : NestJS, authentification/autorisations, regles metier, fichiers et stockage. Aucun contournement de la couche API par une nouvelle integration.
-- `GG-Shared` : contrats et types partages. Faire evoluer les contrats seulement si necessaire.
-- `GG-Infra` : Docker Compose, reverse proxy, isolation reseau, stockage persistant et secrets.
-- `GG-Project` : orchestration, documentation, commandes Make et cadre transversal. Eviter d'y dupliquer le code des sous-depots.
+- **GG-Front** : Angular 19, composants standalone, navigation/PWA et appels HTTP. Pas de règle métier serveur ni d'accès direct au stockage.
+- **GG-API** : NestJS 11, JWT/ACL, services métier et accès fichiers. Le `JwtAuthGuard` global reste le défaut; seules les routes intentionnellement publiques utilisent `@Public()`.
+- **GG-Shared** : source des contrats TypeScript communs. Construire `GG-Shared` avant les consommateurs; ne pas y placer de logique applicative.
+- **GG-Infra** : Compose, Traefik, MongoDB, Redis, volumes, réseaux et secrets. Préserver l'isolation, la persistance et les profils optionnels.
+- **GG-Project** : coordination, Make, scripts, documentation et CI transversale. `GG-AI` reste un service optionnel directement suivi ici.
 
-Les flux de fichiers restent scopes a l'utilisateur, soumis a l'ACL et aux protections de chemin existantes. Ne jamais exposer un volume Docker, un jeton, un secret ou un repertoire utilisateur a un editeur tiers sans validation explicite. Ne pas modifier les volumes persistants ni demarrer un service en production sans autorisation.
+Après un commit dans un sous-module, le pointeur racine doit être mis à jour séparément. Ne jamais déplacer une responsabilité entre dépôts sans justification et accord.
 
-## Skills pertinents selon le travail
+## Sécurité des fichiers et intégrations
 
-Charger seulement les skills necessaires, en plus des deux fondamentaux :
-- `git-worktree-pr-workflow`, `conventional-commits-pr`, `agent-handoff-review` : Git et passation.
-- `api-contract-testing`, `typescript-no-any`, `solid-code-design` : API, Angular, types et contrats.
-- `docker-compose-operations`, `dependency-update-review`, `github-ci-diagnosis` : infrastructure et CI.
-- `privacy-first-local-ai`, `hardware-safety` : traitements locaux, secrets, appareils et donnees.
-- `responsive-accessibility-review`, `ui-component-design` : interface et experience utilisateur.
-- `development-reporting`, `dashboard-maintenance` : bilans, seulement si applicable.
+Conserver le cloisonnement utilisateur, ACL, validation des chemins relatifs, limites type/taille, JWT, secrets hors Git et volumes privés. Aucun outil tiers ne reçoit un chemin interne, un jeton GG, un cookie ou un fichier privé sans consentement explicite et contrat vérifié.
 
-Les skills sont installes globalement avec `bash ~/Documents/Tools/my-skills/scripts/install.sh` ; si un skill manque, le signaler sans inventer de fichier local. La simple existence d'un skill ne constitue pas une mission.
+Pour ArtCraft, suivre `docs/ARTCRAFT_INTEGRATION.md`. Distinguer lien externe, WebAssembly auto-hébergé, application native et véritable échange de fichiers. La présence d'une démo Web, d'un CLI ou d'un MCP ne prouve ni une API Angular/NestJS stable ni un flux de sauvegarde sûr.
 
-## ArtCraft - integration demandee
+## Skills
 
-L'objectif est de rendre des outils ArtCraft accessibles dans GG-Project sans perdre l'authentification, la confidentialite ni le controle des fichiers. Suivre `docs/ARTCRAFT_INTEGRATION.md`.
+Charger seulement ce qui correspond à la mission :
 
-Avant toute implementation, verifier pour chaque application ArtCraft sa licence, la version, les capacites web ou locales, l'API d'import/export reelle, la politique CSP/iframe et la compatibilite avec l'architecture GG. Ne pas promettre une integration native a partir d'un simple lien.
+- socle : `evidence-driven-development`, `agent-token-efficiency`;
+- Git/CI : `git-worktree-pr-workflow`, `conventional-commits-pr`, `github-ci-diagnosis`;
+- TypeScript/API : `typescript-no-any`, `api-contract-testing`, `solid-code-design`;
+- données/infra : `database-migration-safety`, `docker-compose-operations`, `dependency-update-review`;
+- sécurité : `hardware-safety`, `privacy-first-local-ai` si traitement sensible;
+- suivi : `dashboard-maintenance`, `readme-todo-maintenance`, `development-reporting` lorsque leurs livrables s'appliquent.
 
-Une premiere tranche possible est un catalogue de lanceurs opt-in sans partage automatique de fichiers. L'edition directe des fichiers GG-Project n'est pas autorisee tant que l'interface technique et les controles de consentement n'ont pas ete valides.
+Les skills projet historiques sous `.agents/skills/` restent des aides locales. Le skill `.agents/skills/gg-project-coordination/` porte uniquement les invariants propres aux sous-modules; il ne recopie pas les skills globaux.
+
+## Contrôles
+
+Commencer par le test ciblé, puis exécuter les contrôles imposés par la zone. La CI racine construit/teste Shared, API et Front et valide les graphes Compose CV; elle ne remplace pas un test réel d'intégration ou de matériel. Ne jamais lancer Compose, une installation ou un test avec données réelles pour une mission documentaire.
