@@ -1,77 +1,60 @@
-# Integration ArtCraft dans GG-Project
+# Plan technique ArtCraft
 
-## Demande du proprietaire
+État vérifié le 2026-11-08. Cadrage uniquement : aucun outil installé, aucun fichier GG transmis et aucun développement ArtCraft commencé.
 
-Ajouter les outils de la suite creatrice **ArtCraft** dans l'experience GG-Project (cloud personnel), tout en conservant la methode de developpement guidee par les preuves, l'architecture existante et la confidentialite des donnees.
+## Sources et limites de preuve
 
-Etat au 2026-11-08 : **cadrage technique seulement**. Aucun outil ArtCraft n'est encore installe, integre au frontend, autorise a lire les fichiers du cloud ou deploye.
+Sources primaires : [catalogue officiel](https://getartcraft.com/apps), pages produit et dépôts GitHub `storytold/*`. Le catalogue annonce 16 outils Rust, locaux et open source; 15 annoncent une cible WebAssembly, FilmCraft restant natif. Ces annonces ne prouvent pas à elles seules la maturité, la compatibilité iframe, une API stable ou la fidélité de chaque format.
 
-## Sources de reference
+ArtCraft Studio (`app.getartcraft.com`) est un service génératif distinct : son usage peut transférer des données vers un tiers. Il est hors première tranche et interdit pour des fichiers privés sans autorisation explicite, examen contractuel et politique de rétention.
 
-- Suite officielle native (16 applications selon le catalogue actuel) : https://getartcraft.com/apps
-- Catalogue des applications web hebergees : https://artcrafttools.com/fr/tools/
-- Capacites d'automatisation annoncees (CLI/MCP) : https://getartcraft.app/fr/ai
+## Inventaire utile
 
-Les noms de domaine et produits proches ne garantissent pas une origine commune. Verifier la provenance, la licence et les sources exactes avant toute installation, automatisation ou transfert. Ne pas melanger les produits homonymes.
+| Famille | Outils | État technique annoncé | Classe d'intégration possible |
+|---|---|---|---|
+| Images | PhotoCraft, LightCraft | PhotoCraft early alpha, natif + WASM, PSD/PSB et formats raster; LightCraft en développement | natif ou Web auto-hébergé à qualifier |
+| Vectoriel/design | VectorCraft, DesignCraft, FigCraft | natif + WASM annoncés, maturité variable | idem; aucun contrat GG vérifié |
+| PDF | PdfCraft | v0.2.1 annoncé, natif + archive Web auto-hébergeable, opérations PDF | candidat pilote lecture/édition de copie |
+| Documents | WordCraft | v0.16.0 annoncé; DOCX, ODT/RTF/HTML/MD/TXT, export PDF; natif + Web | candidat pilote import/export |
+| Tableurs | GridCraft | v0.5.0 annoncé; XLSX; natif + Web | phase ultérieure |
+| Présentations | DeckCraft | v0.5.0 annoncé; PPTX, PDF/images; natif + Web | phase ultérieure |
+| Audio/vidéo | SoundCraft, FilmCraft, EffectCraft | Sound/Effect : Web annoncé; FilmCraft : natif seulement; tous en développement | téléchargement/ouverture locale d'abord |
+| 3D/CAO | TextureCraft, MaterialCraft, CADCraft | natif + Web annoncés, en développement | hors pilote |
+| Création logicielle | Craft Anything | early alpha, natif + Web annoncé | hors pilote |
 
-## Catalogue initial - a verifier avant integration
+Exemple de licence vérifié : PhotoCraft est `MIT OR Apache-2.0`; ses marques et certains assets ont des conditions séparées. La licence doit être vérifiée dépôt par dépôt et version par version avant distribution. « Open source » au niveau du catalogue ne suffit pas pour conclure sur tous les binaires et assets.
 
-| Famille | Outils candidats | Usage possible dans GG |
-|---|---|---|
-| Images | PhotoCraft, LightCraft | Ouvrir ou retoucher une copie d'une photo |
-| Vectoriel et design | VectorCraft, DesignCraft, FigCraft | Creer des SVG et maquettes |
-| Documents | WordCraft, PdfCraft | Editer des documents ou reorganiser des PDF |
-| Tableurs et presentations | GridCraft, DeckCraft | Travailler sur XLSX et PPTX |
-| Video et audio | FilmCraft, EffectCraft, SoundCraft | Montage ou creation de media |
-| CAO et 3D | CADCraft, TextureCraft, MaterialCraft | Edition et export de modeles ou textures |
-| Exploration | Craft Anything | Outil optionnel de creation logicielle |
+## Quatre modes à ne pas confondre
 
-Ce tableau est un **inventaire de candidats**, pas une liste de fonctions installees. Certaines applications n'ont pas de version web hebergee ; ne pas les traiter comme integrables en iframe. Le nombre d'outils et les interfaces evoluent.
+1. **Lien externe** : nouvel onglet, aucun fichier ni secret transmis. Simple et réversible, mais aucune édition GG intégrée.
+2. **WebAssembly auto-hébergé** : fichiers statiques servis sous origine contrôlée. Possible seulement si l'archive, sa licence, CSP, dépendances réseau, mises à jour et API de fichier sont vérifiées. Une iframe n'est pas présumée.
+3. **Application native** : téléchargement explicite puis ouverture locale par l'utilisateur. Le navigateur ne peut pas promettre un lancement portable ni une sauvegarde automatique.
+4. **Intégration fichiers GG** : export d'une version autorisée, édition, puis réimport contrôlé. Elle exige un contrat, consentement, contrôle de version/conflit, validation MIME/taille et audit. Aucun CLI/MCP ne reçoit directement les volumes GG.
 
-## Architecture cible et limites
+## Architecture proposée
 
-### Etape A - catalogue et lancement (premiere tranche, sans donnees privees)
+Le contrôle reste dans `GG-API` :
 
-- Ajouter, sur demande explicite du proprietaire, une entree `Outils creatifs` a la navigation `GG-Front`, avec catalogue configure et lanceurs.
-- Lancer les applications officielles compatibles depuis un lien explicite, dans un nouvel onglet par defaut. Ne jamais pretendre qu'elles sont integrees ou self-hosted si elles sont simplement liees.
-- Aucun jeton, cookie, contenu de fichier ou chemin interne GG-Project n'est transmis.
-- Respecter CSP, accessibilite, navigation clavier et indicateur de sortie vers un site externe.
-- Tester le catalogue et les liens, puis faire une demonstration utilisateur. Aucune bibliotheque ni service additionnel si des liens suffisent.
+`GG-Front (choix explicite) → GG-API (JWT + ACL + version) → copie de travail bornée → outil local/Web isolé → réimport GG-API → nouvelle version`
 
-### Etape B - ouvrir/editer un fichier (uniquement si reellement supporte)
+- `GG-Front` affiche le mode réel et demande confirmation avant export/import.
+- `GG-API` vérifie propriétaire/ACL, chemin relatif, taille, MIME, quota et version attendue. Il émet au besoin un objet éphémère à usage unique, jamais un chemin de volume.
+- `GG-Shared` ne reçoit un contrat `EditorSession` que lorsqu'un pilote démontre le besoin.
+- `GG-Infra` sert éventuellement un build WASM épinglé avec CSP restrictive, réseau sortant désactivé par défaut, stockage temporaire isolé et aucune montée des volumes privés.
+- La sauvegarde crée une nouvelle version; un conflit de version bloque l'écrasement silencieux.
+- Journaux sans contenu de fichier, secret ni chemin privé. Nettoyage borné des copies temporaires.
 
-- Auditer les formats et modes d'ouverture/export des applications concernees. Privilegier les formats SVG, PDF, PNG, DOCX, XLSX ou PPTX selon le produit.
-- Le backend `GG-API` conserve les autorisations, la gestion des chemins et les ACL existants ; aucune cle d'acces GG n'est communiquee a un outil tiers.
-- Pour un editeur purement local/browser : selection ou telechargement d'une copie **sur action de l'utilisateur** ; reimport du resultat via l'API GG et validation du type/taille.
-- Pour un flux integre : definir d'abord un contrat partage dans `GG-Shared`, controles de consentement, gestion des versions et des conflits, audit des formats et politique de sauvegarde.
-- Si l'application est uniquement native, proposer le telechargement + ouverture locale ; ne pas inventer un protocole web.
-- Interdire les liens directs non authentifies vers les volumes, les chemins absolus et l'exposition publique des assets prives.
+## Ordre de réalisation soumis à validation
 
-### Etape C - automatisation optionnelle
+1. **Décision propriétaire** : choisir un besoin réel et un seul format pilote. Recommandation : PdfCraft ou WordCraft, car leurs formats et builds Web sont publiquement décrits.
+2. **Spike local sans donnée privée** : vérifier licence exacte, SHA/version, archive Web, appels réseau, CSP, ouverture/export d'un fichier synthétique et comportement hors ligne. Aucun code GG si le test échoue.
+3. **Catalogue minimal** : si utile, liens officiels explicites en nouvel onglet, zéro transfert. Ce n'est pas une intégration fichiers.
+4. **Pilote auto-hébergé** : seulement après spike concluant; copie synthétique, origine isolée et import manuel via API existante.
+5. **Contrat versionné** : seulement si le pilote nécessite réellement ouvrir/sauvegarder depuis GG.
+6. **Extension outil par outil** : décision distincte selon licence, formats, maturité, sécurité et bénéfice observé.
 
-- CLI/MCP uniquement apres validation des versions, des interfaces et du modele de permissions.
-- Executer dans un contexte isole, sans secrets utilisateur accessibles par defaut.
-- Toute operation d'ecriture, partage ou transfert de donnees demande une confirmation.
-- Aucune activation en production implicite.
+## Critères de passage
 
-## Preuves et decision par tranche
+Pour chaque candidat consigner : `produit | dépôt/version/SHA | licence code/assets/marque | natif/Web/CLI/MCP | formats testés | réseau observé | auto-hébergement | API fichier | CSP | décision`.
 
-Pour chaque outil candidat, consigner :
-`Produit | URL/source | Licence | Version | Mode (web/natif/CLI) | Import/export verifie | Compatibilite | Risques | Decision`.
-
-- `CI PASS` : tests automatises du catalogue, des liens ou de l'adaptateur.
-- `INTEGRATION PASS` : navigation et contrat effectifs contre un environnement de test.
-- `HARDWARE PASS` : fonctionnement observe sur un poste/appareil autorise.
-- `NOT RUN` : ne constitue pas un echec, ni une preuve de bon fonctionnement.
-
-Ne pas creer de chantiers individuels pour 16 produits sans priorite du proprietaire. Commencer par le plus petit ensemble utile et faire evoluer sur observations reelles.
-
-## Plan de mission pour Codex (apres autorisation de developper)
-
-1. Reperer les composants de navigation et tests de `GG-Front`.
-2. Auditer 3 produits prioritaires a choisir parmi les familles ci-dessus, sans installation.
-3. Proposer une entree de menu et des liens officiels explicites, aucune transmission de donnees.
-4. Creer une seule PR dans `GG-Front` si le proprietaire valide cette tranche, avec tests cibles et CI obligatoire.
-5. Rapporter ce qui a ete effectivement verifie et ce qui reste NOT RUN.
-
-Aucune estimation de temps n'est imposee ici : le coordinateur la chiffre apres arbitrage du perimetre.
+Aucune affirmation d'intégration avant un test sur fichier synthétique et la CI du SHA GG concerné. `CI PASS` ne vaut ni `INTEGRATION PASS` ni validation avec données réelles. Aucun déploiement dans cette mission.

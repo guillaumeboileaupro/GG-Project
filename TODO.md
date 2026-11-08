@@ -1,5 +1,10 @@
 # TODO
 
+> Le suivi actuel de la méthode et d'ArtCraft est dans
+> [`docs/GG_PROJECT_REALITY.md`](docs/GG_PROJECT_REALITY.md) et
+> [`docs/ARTCRAFT_INTEGRATION.md`](docs/ARTCRAFT_INTEGRATION.md). Les listes
+> historiques ci-dessous ne constituent pas, à elles seules, des défauts actuels.
+
 ## Objectif
 
 Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif visé, sans casser l'existant et en gardant des tests lisibles, ciblés et maintenables.
