@@ -1,5 +1,7 @@
 # État réel et méthode GG-Project
 
+> Le processus d'exécution des six phases, les portes de validation et les règles de réconciliation Git sont détaillés dans [`DEVELOPMENT_EXECUTION_PLAN.md`](DEVELOPMENT_EXECUTION_PLAN.md). La PR #19 doit rester l'unique PR ouverte jusqu'à décision de fusion.
+
 Audit documentaire et statique du 2026-11-08. Aucun service démarré, aucune donnée réelle modifiée et aucun déploiement.
 
 ## Architecture constatée
