@@ -1,6 +1,33 @@
-# TODO
+# GG-Project - Préparation du passage en public
 
-## Objectif
+Priorité du 23 décembre 2026. Préparer la publication du code. Garder les cinq dépôts privés pendant les vérifications. Le choix des fonctionnalités à développer viendra après la publication. La mise en ligne du service personnel est hors périmètre.
+
+## Suivi de publication
+
+Pour chaque case, consigner le dépôt, le SHA vérifié, la date, le résultat et une preuve expurgée. Conserver les rapports sensibles hors des dépôts à publier. Une case vide indique un contrôle à faire ou à confirmer.
+
+- [x] PUB-01 - Identifier le périmètre. [Les quatre sous-modules](.gitmodules) ont chacun leur historique et leur propre visibilité.
+- [ ] PUB-02 - Reprendre le [suivi des secrets exposés](docs/security/EXPOSED_SECRETS_ROTATION_CHECKLIST.md). Vérifier la révocation ou rotation effective auprès de chaque fournisseur et sur chaque environnement concerné, en particulier pour GG-Front et GG-Infra. La désactivation locale seule ne suffit pas.
+- [ ] PUB-03 - Examiner les cinq historiques complets, branches, tags, objets LFS, versions distribuées, journaux et artefacts CI, issues et PR. Rechercher secrets, données personnelles, sauvegardes, fichiers de configuration et informations sur le réseau domestique. Traiter les résultats puis refaire le contrôle. Soumettre séparément toute réécriture d'historique à validation.
+- [ ] PUB-04 - Vérifier les droits de diffusion du code, des médias, des jeux de données et des dépendances. Confirmer les licences et mentions à conserver pour chaque dépôt.
+- [ ] PUB-05 - Vérifier les exemples de configuration, captures et instructions avec des données fictives. Documenter les limites connues, notamment les partages et les permissions, et examiner les droits des workflows pour les contributions externes.
+- [ ] PUB-06 - Tester depuis un clone propre les SHA épinglés, l'installation de GG-Shared, la construction et le démarrage Docker sans accès au NAS personnel. Identifier les dépendances privées restantes. Si un composant reste privé, préciser les limites du parcours public avant décision.
+- [ ] PUB-07 - Présenter un bilan par dépôt avec les blocages restants. Obtenir la décision du propriétaire sur la visibilité de chacun. Ne rendre public aucun dépôt présentant encore un risque de divulgation.
+- [ ] PUB-08 - Après accord, publier les seuls dépôts retenus, dépendances avant dépôt principal. Vérifier sans authentification les liens, le clonage récursif du périmètre public et les instructions du README. Actualiser le portfolio selon le périmètre publié.
+
+| Dépôt | Point particulier à vérifier | Décision de publication |
+|---|---|---|
+| GG-Project | Sous-modules, documentation, scripts et CI | En attente |
+| GG-Shared | Installation du paquet et accès Git | En attente |
+| GG-API | Configuration, données de test et authentification | En attente |
+| GG-Front | Anciens fichiers de configuration et captures | En attente |
+| GG-Infra | Environnements, volumes, DNS et accès privés | En attente |
+
+## Développement après publication
+
+Réévaluer les [écarts fonctionnels](TODO_GG_PROJECT_SETTINGS_SHARES_NOTES.md) sur les versions alors retenues. Les priorités historiques ci-dessous concernent la couverture des tests. Elles ne pilotent pas la publication.
+
+## Objectif historique de couverture
 
 Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif visé, sans casser l'existant et en gardant des tests lisibles, ciblés et maintenables.
 
@@ -700,7 +727,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Un objectif global sans périmètre clair peut mener à beaucoup de tests fragiles ou peu utiles.
 - Viser les composants UI complexes trop tôt ralentira fortement la progression.
 
-## Prochaines étapes
+## Suites optionnelles de couverture
 
 - aucun lot obligatoire restant sur `front` ou `api` pour l'objectif `95%`
 - conserver seulement des reprises optionnelles:
