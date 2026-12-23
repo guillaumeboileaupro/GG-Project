@@ -2,6 +2,13 @@
 
 Priorité du 23 décembre 2026. Préparer la publication du code. Garder les cinq dépôts privés pendant les vérifications. Le choix des fonctionnalités à développer viendra après la publication. La mise en ligne du service personnel est hors périmètre.
 
+## Vérifications du 23 décembre 2026
+
+- GG-Front : `Untitled-1.yml` absent de la branche par défaut, motif `Untitled-*` ignoré.
+- GG-Infra : `.env.local.example` contient uniquement `GITHUB_API_TOKEN=not_configured`. Cette valeur ne prouve aucune révocation.
+- PUB-02 reste ouvert. Confirmer côté GitHub la révocation de l'ancien jeton et côté Google le remplacement du secret OAuth si celui-ci était réel. Consigner uniquement la date et le statut.
+- PUB-03 reste ouvert. Depuis un poste de confiance avec Git authentifié et Gitleaks récent (commande `git`), lancer `bash scripts/security/check-publication-history.sh`. Utiliser un espace temporaire privé adapté aux cinq miroirs. Le script supprime ses copies à la sortie normale. Codes : 0 sans signal, 1 alerte, 2 contrôle incomplet. Les miroirs couvrent les références accessibles à Git. Vérifier séparément LFS, artefacts, journaux, issues et PR. Un scan sans signal ne vaut pas autorisation de publier.
+
 ## Suivi de publication
 
 Pour chaque case, consigner le dépôt, le SHA vérifié, la date, le résultat et une preuve expurgée. Conserver les rapports sensibles hors des dépôts à publier. Une case vide indique un contrôle à faire ou à confirmer.
