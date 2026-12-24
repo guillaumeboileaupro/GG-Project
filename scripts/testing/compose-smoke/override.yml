@@ -1,0 +1,22 @@
+# Compose smoke test override: no ACME (no Let's Encrypt call), Traefik on
+# loopback-only high ports, and a test copy of GG-Infra's dynamic files plus a
+# throwaway self-signed certificate (the project's TLS options keep sniStrict,
+# which refuses handshakes for names that have no certificate).
+services:
+  traefik:
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.file.directory=/etc/traefik/smoke
+      - --providers.file.watch=true
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --api.dashboard=true
+      - --api.insecure=false
+    volumes:
+      - ${SMOKE_TRAEFIK_DYNAMIC:?run through run.sh}:/etc/traefik/smoke:ro
+    ports: !override
+      - 127.0.0.1:18080:80
+      - 127.0.0.1:18443:443
