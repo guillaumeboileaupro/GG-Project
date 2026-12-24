@@ -8,3 +8,9 @@ scripts/make/logs/
 docs/security/*.log
 docs/security/runtime-secrets/
 docs/security/storage-redundancy/last-*.env
+
+# Local data exports and runtime backups: never versioned
+docs/migration/
+docs/*DataExport*/
+docs/*DataExport*.zip
+*.tar.gz
