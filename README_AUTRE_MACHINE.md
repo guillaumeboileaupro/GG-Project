@@ -52,6 +52,11 @@ Des backups existent deja dans `docs/backups/`, mais il faut en refaire un juste
 
 Le dossier de migration complet prepare sur cette machine est:
 
+> **Depuis le 2026-12-24 :** les archives de `docs/migration/` ne sont plus versionnées
+> (elles contenaient des données réelles). Les transférer hors Git, chiffrées
+> (par exemple via `make env-share-pack`), puis les placer localement dans
+> `docs/migration/<horodatage>/` avant de suivre la procédure ci-dessous.
+
 - `docs/migration/20260328T124801Z`
 
 Il doit contenir ces 10 archives:

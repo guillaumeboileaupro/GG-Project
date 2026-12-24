@@ -1,41 +1,30 @@
 name: CV Agent API CI
 
 on:
+  # Branch pushes are validated through their pull request; running on
+  # every push as well executed each workflow twice per PR commit.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   cv-agent-api:
     runs-on: ubuntu-latest
     steps:
-      - name: Require private submodule token
-        run: |
-          if [ -z "${{ secrets.SUBMODULES_PAT }}" ]; then
-            echo "::error::Missing SUBMODULES_PAT"
-            exit 1
-          fi
-
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          submodules: false
-          fetch-depth: 1
+          submodules: true
           persist-credentials: false
 
-      - name: Checkout API, shared and infrastructure submodules
-        env:
-          SUBMODULES_PAT: ${{ secrets.SUBMODULES_PAT }}
-        run: |
-          set -euo pipefail
-          TOKEN="$(printf '%s' "${SUBMODULES_PAT}" | tr -d '\r\n[:space:]')"
-          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule sync -- GG-API GG-Shared GG-Infra
-          git submodule update --init --force --depth=1 GG-API GG-Shared GG-Infra
-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
@@ -56,8 +45,7 @@ jobs:
       - name: Build API
         working-directory: GG-API
         run: |
-          set -o pipefail
-          npm run build 2>&1 | tee api-build.log
+          npm run build
 
       - name: Test CV agent API with targeted coverage gate
         working-directory: GG-API
@@ -92,13 +80,27 @@ jobs:
 
       - name: Build Node API image with AltaCV toolchain
         run: docker build -f GG-API/Dockerfile -t gg-project-cv-agent-typescript:test .
-
-      - name: Upload diagnostics
+      - name: Summarise api coverage
         if: always()
-        uses: actions/upload-artifact@v4
+        working-directory: GG-API
+        run: |
+          if [ -f api-test.log ]; then
+            {
+              echo '### API coverage'
+              echo '~~~text'
+              awk '/^[[:space:]]*(Statements|Branches|Functions|Lines)[[:space:]]*:|^[[:space:]]*All files[[:space:]]*\|/ {print substr($0,1,160)}' api-test.log
+              echo '~~~'
+              echo 'See the test step for full diagnostics.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload cv-agent-api diagnostics on failure
+        # Informative only: full logs are kept a few days and only when the job
+        # failed; the summary above covers green runs without artifact storage.
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: cv-agent-api-diagnostics
-          path: |
-            GG-API/api-build.log
-            GG-API/api-test.log
-          if-no-files-found: warn
+          name: cv-agent-api-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: GG-API/api-test.log
+          retention-days: 3
+          if-no-files-found: ignore
