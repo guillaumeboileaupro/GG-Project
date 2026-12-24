@@ -98,6 +98,18 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Upload api diagnostics on failure
+        # Informative only: full logs are kept a few days and only when the job
+        # failed; the summary above covers green runs without artifact storage.
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: api-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: GG-API/api-test.log
+          retention-days: 3
+          if-no-files-found: ignore
+
   front:
     runs-on: ubuntu-latest
     needs: shared
@@ -146,3 +158,14 @@ jobs:
               echo 'See the test step for full diagnostics.'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Upload front diagnostics on failure
+        # Informative only: full logs are kept a few days and only when the job
+        # failed; the summary above covers green runs without artifact storage.
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: front-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: GG-Front/front-test.log
+          retention-days: 3
+          if-no-files-found: ignore
