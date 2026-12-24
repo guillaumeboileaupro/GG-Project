@@ -1,10 +1,49 @@
-# TODO
+# GG-Project - TODO
 
-## Objectif
+Mise à jour : 24 décembre 2026.
+
+**Priorité immédiate : finaliser la mise en ligne du code existant. Le développement fonctionnel et les refontes sont reportés.** Le [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md) pilote les travaux jusqu'au GO de publication. Le [plan de développement](TODO_SPEC_DEV.md) conserve les travaux ultérieurs.
+
+## État de référence vérifié
+
+- Les cinq dépôts GG sont déjà publics. La visibilité publique ne constitue pas une qualification de publication.
+- La branche `main` de GG-Project est retenue comme candidat initial : `9dcb5756e19b6016324e72ee9ed46c74ec5afa4a` (PR #22 intégrée).
+- CI [Monorepo](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772748) et [CV Agent API](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772824) : succès sur ce candidat.
+- Tests observés : GG-API 506 tests et 55 suites réussis ; GG-Front 504 tests réussis. Couverture API globale : statements 44,38 %, branches 38,06 %, functions 42,85 %, lines 44,62 %. Couverture front globale non revalidée. Le seuil ciblé du CV Agent ne représente pas la couverture générale.
+- La PR #21 porte ce plan. Les autres PR ne sont pas toutes des prérequis à la mise en ligne.
+
+## Priorité P0 - Mise en ligne
+
+Les preuves et critères détaillés sont dans le [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md). Ne cocher qu'après vérification, avec date et révision.
+
+- [x] PUB-01 - Identifier les cinq dépôts, les quatre sous-modules et le candidat initial.
+- [ ] PUB-02 - Confirmer la révocation ou rotation des identifiants concernés et vérifier la confidentialité des données et exports.
+- [ ] PUB-03 - Auditer les historiques et surfaces publiques ; traiter les résultats avant qualification.
+- [ ] PUB-04 - Confirmer les droits de diffusion et licences du code, médias, données et dépendances.
+- [ ] PUB-05 - Valider la configuration publique et les instructions sans données ni infrastructure personnelles.
+- [ ] PUB-06 - Tester un clone propre récursif, les SHA des sous-modules, le build et le démarrage isolé. Trier les PR par nécessité réelle pour la livraison.
+- [ ] PUB-07 - Bilan des contrôles, puis décision GO/NO-GO du propriétaire.
+- [ ] PUB-08 - Après accord, qualifier une version, vérifier la distribution anonyme et actualiser les liens publics.
+
+## Après mise en ligne - développement reporté
+
+- [ ] Réévaluer les PR techniques ouvertes : GG-Shared #1, GG-API #5, GG-Front #6, GG-Infra #5, GG-Project #23 et #24. Ne reprendre que les lots validés.
+- [ ] Reprendre le [plan de développement](TODO_SPEC_DEV.md) avec un ordre recalé sur la version livrée.
+- [ ] Revoir les [écarts Settings, Shares et Notes](TODO_GG_PROJECT_SETTINGS_SHARES_NOTES.md) sur les révisions effectivement retenues.
+- [ ] Réexaminer la documentation complémentaire, les modules optionnels et la couverture globale.
+- [ ] Planifier les travaux suivants avec le propriétaire, sans déclencher de développement maintenant.
+
+Une correction strictement nécessaire à la confidentialité, à la sécurité ou à la reproductibilité du candidat relève de P0, après identification et validation du périmètre. Aucun nouveau module ni fusion de confort n'est requis pour terminer la publication. Le déploiement d'un service exposé constitue une décision séparée.
+
+## Backlog historique de couverture - conservé pour la reprise
+
+Les chiffres, cases cochées, lots, ordres et recommandations ci-dessous proviennent des travaux antérieurs et ne sont pas une mesure de la version actuelle. Ils ne constituent pas des conditions de publication. L'objectif à terme de 95 % est conservé sans modification des seuils CI déjà en vigueur ; les preuves seront recalculées lors de la reprise du développement.
+
+## Objectif historique de couverture
 
 Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif visé, sans casser l'existant et en gardant des tests lisibles, ciblés et maintenables.
 
-## État actuel
+## État historique (non revalidé)
 
 - `scripts/desktop/local-launcher`
   - Lines: `98.74%`
@@ -118,7 +157,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - base de tests runtime créée
   - lot 3 démarré
 
-## Avancement réel
+## Avancement historique (non revalidé)
 
 - terminé:
   - doc de lancement des tests ajoutée au root, au front et à l'API
@@ -554,7 +593,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
   - seuil bloquant du lanceur local activé en CI via `make test-local-launcher`
   - seuils CI globaux Front/API/Shared restant à confirmer ou à ajouter dans leurs dépôts respectifs
 
-## Prochain lot recommandé
+## Prochain lot historique (reporté)
 
 - priorité immédiate:
   - continuer côté front en maintenant `95%` statements/functions/lines
@@ -673,7 +712,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Shared:
   - définir une vraie commande de test avant de parler de couverture
 
-## Ordre recommandé
+## Ordre recommandé pour la reprise du développement
 
 1. Lot 0 - Base de référence
 2. Lot 1 - Front `core`
@@ -700,7 +739,7 @@ Atteindre un minimum de `95%` de couverture sur tout le périmètre applicatif v
 - Un objectif global sans périmètre clair peut mener à beaucoup de tests fragiles ou peu utiles.
 - Viser les composants UI complexes trop tôt ralentira fortement la progression.
 
-## Prochaines étapes
+## Suites optionnelles de couverture
 
 - aucun lot obligatoire restant sur `front` ou `api` pour l'objectif `95%`
 - conserver seulement des reprises optionnelles:

@@ -1,6 +1,8 @@
-# TODO — GG-Project : Settings, Shares et Notes
+# GG-Project - Settings, Shares et Notes
 
-État vérifié sur `GG-Project/main` et sur les révisions de sous-modules actuellement référencées :
+> Développement reporté. La priorité actuelle est le [passage en public](TODO.md). Après publication, revérifier ces écarts sur les sous-modules retenus avant de choisir les travaux. Les niveaux P0 à P2 indiquent les anciennes priorités fonctionnelles. Signaler dès maintenant dans le bilan de publication tout risque de divulgation identifié.
+
+État historique vérifié sur `GG-Project/main` et sur les révisions de sous-modules actuellement référencées :
 
 - `GG-API` : `a3cf84e70c1df5afaa249c9071443abb9b195860`
 - `GG-Front` : `4e27dffed2e8ff49a46a74078de1baead3510c6c`
@@ -175,7 +177,7 @@ Le document d'origine n'est plus un plan d'implémentation à exécuter intégra
 - [x] CRUD de base des partages, expiration, révocation et résolution publique pour plusieurs types historiques.
 - [x] MongoDB, Redis, API, frontend et health endpoint déjà présents dans l'infrastructure Docker.
 
-## Ordre de livraison recommandé
+## Ordre de livraison à réexaminer après publication
 
 1. Corriger le contrat `GET /shares` et unifier les routes publiques.
 2. Ajouter `ownerUserId` et revoir les index du modèle Share.
