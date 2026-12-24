@@ -60,6 +60,8 @@ jobs:
           npm run build 2>&1 | tee api-build.log
 
       - name: Test CV agent API with targeted coverage gate
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         working-directory: GG-API
         run: |
           set -o pipefail
