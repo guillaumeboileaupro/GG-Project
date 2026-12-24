@@ -4,10 +4,10 @@
 #        checks.sh login <creds-file>  log in again with that user (persistence)
 set -u
 MODE="$1"; CREDS="$2"
-H=https://demo.localhost:18443; A=https://api.demo.localhost:18443
-ORIGIN="Origin: https://demo.localhost"
-CURL=(curl -sk -m 20 --resolve demo.localhost:18443:127.0.0.1
-  --resolve api.demo.localhost:18443:127.0.0.1 --resolve demo.localhost:18080:127.0.0.1)
+H=https://demo.gg-project.test:18443; A=https://api.demo.gg-project.test:18443
+ORIGIN="Origin: https://demo.gg-project.test"
+CURL=(curl -sk -m 20 --resolve demo.gg-project.test:18443:127.0.0.1
+  --resolve api.demo.gg-project.test:18443:127.0.0.1 --resolve demo.gg-project.test:18080:127.0.0.1)
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 pass=0; fail=0
 check() { # name, expected regex, actual
@@ -24,7 +24,7 @@ if [[ "$MODE" == login ]]; then
   echo "RESULT pass=$pass fail=$fail"; [[ $fail -eq 0 ]]; exit
 fi
 
-check "http redirects to https" "30[18]" "$(status http://demo.localhost:18080/)"
+check "http redirects to https" "30[18]" "$(status http://demo.gg-project.test:18080/)"
 check "front index" 200 "$(status "$H/")"
 check "front serves the Angular shell" yes "$(has '<app-root')"
 check "front deep link falls back to SPA" 200 "$(status "$H/login")"

@@ -1,7 +1,8 @@
 """Write a synthetic .env for the compose smoke test from GG-Infra/.env.demo.example.
 
 Every CHANGE_ME value gets a fresh random secret; public URLs point to
-demo.localhost. Nothing here is a real credential, and the file is created
+demo.gg-project.test (reserved .test TLD, RFC 6761: the API refuses localhost
+origins in production, and the checks resolve the names to 127.0.0.1). Nothing here is a real credential, and the file is created
 with owner-only permissions.
 """
 import os
@@ -9,13 +10,13 @@ import secrets
 import sys
 
 OVERRIDES = {
-    "DOMAIN_BASE": "demo.localhost",
+    "DOMAIN_BASE": "demo.gg-project.test",
     "ACME_EMAIL": "smoke@gg-project.invalid",
-    "FRONTEND_BASE_URL": "https://demo.localhost",
-    "API_BASE_URL": "https://api.demo.localhost",
-    "APP_ORIGIN": "https://demo.localhost",
-    "CORS_ORIGIN": "https://demo.localhost",
-    "CORS_ALLOWED_ORIGINS": "https://demo.localhost,https://api.demo.localhost",
+    "FRONTEND_BASE_URL": "https://demo.gg-project.test",
+    "API_BASE_URL": "https://api.demo.gg-project.test",
+    "APP_ORIGIN": "https://demo.gg-project.test",
+    "CORS_ORIGIN": "https://demo.gg-project.test",
+    "CORS_ALLOWED_ORIGINS": "https://demo.gg-project.test,https://api.demo.gg-project.test",
 }
 
 

@@ -33,7 +33,7 @@ wait_ready() {
   "${COMPOSE[@]}" up -d --wait --wait-timeout 300
   for _ in $(seq 1 60); do
     code=$(curl -sk -m 5 -o /dev/null -w '%{http_code}' \
-      --resolve api.demo.localhost:18443:127.0.0.1 https://api.demo.localhost:18443/health || true)
+      --resolve api.demo.gg-project.test:18443:127.0.0.1 https://api.demo.gg-project.test:18443/health || true)
     [[ "$code" == 200 ]] && return 0; sleep 2
   done
   echo "api not reachable through Traefik" >&2; return 1; }
