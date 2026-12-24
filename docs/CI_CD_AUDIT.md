@@ -62,3 +62,18 @@ Règles :
 - Supprimer le secret de dépôt `SUBMODULES_PAT`, devenu inutile.
 - Désactiver *Allow GitHub Actions to create and approve pull requests* (actuellement activé sur GG-Project).
 - Reconstruire la PR #19 sur `main` (T07) pour qu'elle cesse de produire des artefacts avec l'ancien workflow.
+
+## Compatibilité avec un clone public (T05, 2026-12-24)
+
+| Contrôle | Résultat |
+|---|---|
+| `secrets.*` dans les workflows | Aucune référence ; aucun `pull_request_target` ni `workflow_run` |
+| Clone HTTPS récursif sans identifiant | OK (4 sous-modules et sous-module imbriqué de GG-Front) |
+| Dépendances npm | Registre public `registry.npmjs.org` uniquement dans les 3 lockfiles ; aucun `.npmrc` ; GG-Shared consommé par `file:../GG-Shared` |
+| Sous-module imbriqué `GG-Front/stubs/personal-cloud-shared` | Pointe vers l'ancien nom de GG-Shared, servi par la redirection GitHub. Fonctionne, mais dépend de cette redirection : retiré par GG-Front#6 |
+| Dockerfiles (`GG-API`, `GG-AI`) | Images de base publiques (`node:20-slim`, `python:3.11-slim`) ; aucun jeton, aucun `git clone` |
+| Images Compose | Toutes publiques (Docker Hub, `ghcr.io`) ; `amir20/dozzle:latest` n'est pas épinglée (reproductibilité, hors CI) |
+| Permissions du `GITHUB_TOKEN` | `read` par défaut sur les 5 dépôts ; approbation de PR par Actions désactivée sur GG-Project le 2026-12-24 |
+| PR venant d'un fork | Même CI, sans secret ; l'approbation des premiers contributeurs reste celle de GitHub par défaut |
+
+La CI de #22, #25 et #27 tourne avec le seul `GITHUB_TOKEN` en lecture : cela prouve qu'aucun identifiant personnel n'est nécessaire.
