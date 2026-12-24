@@ -1,5 +1,17 @@
 # Plan de finalisation de la mise en ligne de GG-Project
 
+## Charge et périmètre immédiat - 24 décembre 2026
+
+Estimation de **2 à 3 h de travail actif** pour terminer la mise en ligne de l'application personnelle sur la cible déjà convenue, sous réserve d'accès et de prérequis disponibles. Le propriétaire retient les cinq dépôts publics comme vitrine technique : aucun objectif d'installation grand public ni de nouvelle fonctionnalité. Les contrôles de confidentialité, de droits et de sécurité ne sont pas déclarés terminés par ce choix.
+
+- Vérifier la configuration et la cible d'hébergement, le candidat existant et ses CI.
+- Effectuer la qualification isolée puis préparer le démarrage, les vérifications de fonctionnement et le retour arrière.
+- Actualiser les preuves de livraison et les liens du portfolio sans divulguer d'informations privées.
+
+Les deux CI du candidat `39efdea6717bc216dcc8abd4a3f659c751a42a7b` ont réussi : [Monorepo](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51553688089) et [CV Agent API](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51553688141).
+
+Aucune exposition réseau, suppression de données ou réécriture d'historique n'est autorisée par cette mise à jour documentaire. Le développement futur et les attentes liées aux validations ou à l'hébergement ne sont pas comptabilisés.
+
 Date de référence : 24 décembre 2026. Priorité P0.
 
 ## Objectif et périmètre

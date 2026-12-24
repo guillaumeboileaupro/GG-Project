@@ -1,5 +1,9 @@
 # GG-Project - TODO
 
+## Charge immédiate - 24 décembre 2026
+
+**2 à 3 h de travail actif estimées pour la mise en ligne personnelle**, selon le périmètre du [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md). Les cinq dépôts restent publics comme vitrine technique ; aucune évolution fonctionnelle, aucune privatisation et aucune réécriture d'historique ne sont lancées. La qualification des conditions réelles d'hébergement reste nécessaire. Le développement ultérieur n'est pas compris dans cette estimation.
+
 Mise à jour : 24 décembre 2026.
 
 **Priorité immédiate : finaliser la mise en ligne du code existant. Le développement fonctionnel et les refontes sont reportés.** Le [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md) pilote les travaux jusqu'au GO de publication. Le [plan de développement](TODO_SPEC_DEV.md) conserve les travaux ultérieurs.
