@@ -17,6 +17,9 @@ La publication du code ne vaut pas autorisation d'exposer le service personnel, 
 | CI CV Agent API | [Succès](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772824) |
 | Tests | API : 506 réussis (55 suites) ; Front : 504 réussis |
 | CI / couverture | Seuil ciblé CV Agent vérifié ; couverture API globale en lignes 44,62 % ; couverture Front globale non revalidée |
+| Documentation de publication | PR #21 fusionnée dans `main` (`e7e9e737a6fe76883dd626e890728140f0c47d2a`) |
+| Licence du code propre | Apache-2.0 choisie par le propriétaire ; LICENSE et NOTICE sur les branches par défaut des cinq dépôts ; vérification des droits tiers restante |
+| Sous-modules | Les quatre SHA épinglés sont accessibles via le connecteur authentifié ; clone anonyme non validé, pointeurs inchangés |
 | Qualification de publication | Non terminée : contrôles PUB-02 à PUB-08 ouverts |
 
 Les résultats CI ne prouvent pas à eux seuls la sécurité, l'absence de données personnelles, les droits de diffusion ou le démarrage depuis un clone anonyme. Refaire les vérifications sur tout nouveau candidat retenu.
@@ -45,7 +48,7 @@ flowchart TD
 | PUB-01 | Fixer périmètre, dépôt racine, sous-modules et candidat | Révisions et visibilité inventoriées, candidat initial identifié | Fait |
 | PUB-02 | Contrôler les identifiants et les données personnelles | Révocations/rotations confirmées auprès des fournisseurs si nécessaires ; données et exports autorisés ou traités ; preuves conservées en privé | À faire |
 | PUB-03 | Auditer l'ensemble des surfaces de diffusion | Historiques, refs, LFS, versions, CI, journaux, artefacts, issues et PR examinés ; résultats traités et recontrôlés | À faire |
-| PUB-04 | Vérifier les droits | Licence, provenance et droits de diffusion confirmés pour chaque dépôt et ses contenus ; exclusions nécessaires traitées | À faire |
+| PUB-04 | Vérifier les droits | Licence, provenance et droits de diffusion confirmés pour chaque dépôt et ses contenus ; exclusions nécessaires traitées | Partiel : Apache-2.0 retenue et ajoutée ; audit des droits restant |
 | PUB-05 | Qualifier les exemples et la documentation | Configuration factice, quick start reproductible, modules optionnels explicités, permissions CI vérifiées, limites documentées | À faire |
 | PUB-06 | Qualifier le candidat sur un clone propre | Clone récursif anonyme ; SHA accessibles ; dépendances installables ; build, tests et démarrage isolé réussis ; tests critiques de sécurité applicables validés | À faire |
 | PUB-07 | Présenter le bilan final | Aucune alerte bloquante non traitée ; preuves et limites par dépôt ; décision explicite GO/NO-GO | À faire |
@@ -68,7 +71,7 @@ Le clone de qualification doit être sans compte privilégié, sans dépendance 
 
 | PR | Traitement |
 | --- | --- |
-| GG-Project #21 | Documentation de publication, à valider en priorité |
+| GG-Project #21 | Documentation de publication fusionnée |
 | GG-Project #23 | Intégration de restauration, reportée par défaut ; réévaluer les revues et la base avant toute reprise |
 | GG-Project #24 | Ajustement CI, reporté si le candidat reste vert et reproductible |
 | GG-Shared #1, GG-API #5, GG-Front #6, GG-Infra #5 | Travaux techniques reportés par défaut ; ne sélectionner que les éventuels correctifs indispensables à la qualification |

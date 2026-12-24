@@ -10,7 +10,9 @@ Mise à jour : 24 décembre 2026.
 - La branche `main` de GG-Project est retenue comme candidat initial : `9dcb5756e19b6016324e72ee9ed46c74ec5afa4a` (PR #22 intégrée).
 - CI [Monorepo](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772748) et [CV Agent API](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772824) : succès sur ce candidat.
 - Tests observés : GG-API 506 tests et 55 suites réussis ; GG-Front 504 tests réussis. Couverture API globale : statements 44,38 %, branches 38,06 %, functions 42,85 %, lines 44,62 %. Couverture front globale non revalidée. Le seuil ciblé du CV Agent ne représente pas la couverture générale.
-- La PR #21 porte ce plan. Les autres PR ne sont pas toutes des prérequis à la mise en ligne.
+- La PR #21 est fusionnée dans `main` (`e7e9e737a6fe76883dd626e890728140f0c47d2a`). Les autres PR ne sont pas toutes des prérequis à la mise en ligne.
+- Licence Apache-2.0 choisie par le propriétaire le 24 décembre 2026 ; fichiers LICENSE et NOTICE ajoutés aux branches par défaut des cinq dépôts dans le cadre de la qualification. Les droits des contenus tiers restent à vérifier.
+- Les quatre SHA de sous-modules du candidat sont accessibles via le connecteur GitHub authentifié ; le clone anonyme et le démarrage isolé ne sont pas encore validés. Les révisions applicatives restent inchangées.
 
 ## Priorité P0 - Mise en ligne
 
@@ -19,7 +21,7 @@ Les preuves et critères détaillés sont dans le [plan de mise en ligne](PLAN_M
 - [x] PUB-01 - Identifier les cinq dépôts, les quatre sous-modules et le candidat initial.
 - [ ] PUB-02 - Confirmer la révocation ou rotation des identifiants concernés et vérifier la confidentialité des données et exports.
 - [ ] PUB-03 - Auditer les historiques et surfaces publiques ; traiter les résultats avant qualification.
-- [ ] PUB-04 - Confirmer les droits de diffusion et licences du code, médias, données et dépendances.
+- [ ] PUB-04 - Apache-2.0 retenue et ajoutée aux cinq branches par défaut ; confirmer la provenance et les droits des médias, données et dépendances ainsi que la cohérence de la distribution aux SHA retenus.
 - [ ] PUB-05 - Valider la configuration publique et les instructions sans données ni infrastructure personnelles.
 - [ ] PUB-06 - Tester un clone propre récursif, les SHA des sous-modules, le build et le démarrage isolé. Trier les PR par nécessité réelle pour la livraison.
 - [ ] PUB-07 - Bilan des contrôles, puis décision GO/NO-GO du propriétaire.
