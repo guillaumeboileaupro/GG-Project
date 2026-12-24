@@ -18,11 +18,16 @@ project=$("${COMPOSE[@]}" config --format json | python3 -I -c 'import json,sys;
 if docker volume ls -q | grep -q '^gg-project-demo_'; then
   echo "refusing to run: gg-project-demo volumes already exist" >&2; exit 1
 fi
+RESOURCES="$INFRA/scripts/demo-resources.sh"
 cleanup() { "${COMPOSE[@]}" logs --no-color --tail 200 > "$WORK/compose.log" 2>&1 || true
-  "${COMPOSE[@]}" down -v --remove-orphans > /dev/null 2>&1 || true; }
+  "${COMPOSE[@]}" down -v --remove-orphans > /dev/null 2>&1 || true
+  # The stack's networks and data volumes are external: remove them explicitly.
+  bash "$RESOURCES" remove-volumes || true
+  bash "$RESOURCES" remove-networks || true; }
 trap cleanup EXIT
 
 bash "$INFRA/scripts/demo-validate.sh"
+bash "$RESOURCES" create
 "${COMPOSE[@]}" build
 wait_ready() {
   "${COMPOSE[@]}" up -d --wait --wait-timeout 300
