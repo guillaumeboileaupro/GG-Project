@@ -33,6 +33,7 @@ Ce constat signifie `IMPLEMENTED`, pas une validation exhaustive en exécution. 
 - CI racine `Monorepo CI` : hygiène des types, launcher, build/lint/test Shared, API et Front, avec artefacts de diagnostic.
 - `CV Agent API CI` : build/tests ciblés, validation des graphes Compose local/prod et image API.
 - La CI dépend d'un `SUBMODULES_PAT` en lecture sur les quatre dépôts privés.
+  *Mise à jour 2026-12-24 : obsolète. Les cinq dépôts sont publics ; depuis la PR #22, la CI récupère les sous-modules sans jeton personnel, et le secret `SUBMODULES_PAT` a été supprimé.*
 - Dernière preuve distante observée pour la branche de mission : deux workflows verts au SHA `d9073103622dd653bb542eecee8672221ccc5a65`. Les changements ajoutés après ce SHA exigent une nouvelle CI.
 
 ## Instructions et skills
