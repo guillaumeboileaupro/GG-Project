@@ -7,6 +7,15 @@ Il sert de base de travail pour le développement, les revues de code et les int
 
 Le but n'est pas d'ajouter des fonctionnalités en vrac, mais de stabiliser un socle clair, modulaire, vérifiable et sécurisé.
 
+## Priorité et ordre d'exécution - 24 décembre 2026
+
+**Développement reporté jusqu'à la finalisation de la mise en ligne.** Les travaux de publication sont pilotés exclusivement par le [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md) et le [TODO principal](TODO.md). Ce document reste le backlog technique ; ses versions v0.1 à v1.0, tâches et critères sont des objectifs à réévaluer, pas des versions déclarées prêtes.
+
+- Phase immédiate : qualification du socle existant (confidentialité, sécurité, licences, reproductibilité, CI, documentation de distribution).
+- Phase ultérieure : reprise des PR techniques, correctifs fonctionnels, nouvelles fonctionnalités, modularisation, dette et couverture globale.
+- Ne pas engager d'implémentation avant la décision de reprise du propriétaire. Une correction réellement bloquante pour la mise en ligne doit être justifiée par une preuve et validée séparément.
+- Ne pas imposer la fusion systématique des PR ouvertes ni l'atteinte de la couverture globale de 95 % comme condition de publication ; conserver les garde-fous CI actifs.
+
 ## Vision technique
 
 `GG-Project` doit devenir une plateforme personnelle auto-hébergée permettant de centraliser des services privés dans une interface unique.
@@ -86,7 +95,7 @@ Les comportements de production doivent rester plus stricts que les comportement
 Un usage local simple ne doit pas lancer inutilement des services lourds ou sensibles.
 Les profils Docker et les cibles Make doivent rendre cette séparation explicite.
 
-## Roadmap technique
+## Roadmap technique - après mise en ligne
 
 ## v0.1 - Socle local stable
 
@@ -226,7 +235,7 @@ Objectif: atteindre une base propre, documentée et maintenable.
 - [ ] Les modules optionnels sont identifiés clairement.
 - [ ] Les risques connus sont documentés.
 
-## Backlog technique détaillé
+## Backlog technique détaillé - reporté
 
 ## Infra / Docker
 
@@ -328,6 +337,8 @@ make git-sync
 
 Avant de modifier:
 
+Vérifier que la reprise du développement a été autorisée, ou que la correction strictement bloquante a reçu une validation spécifique.
+
 1. Lire `AGENT.md`.
 2. Lire ce fichier.
 3. Identifier le sous-repo concerné.
@@ -342,7 +353,7 @@ Après modification:
 4. Indiquer les risques restants.
 5. Ne pas masquer les hypothèses.
 
-## Ordre de priorité recommandé
+## Ordre de priorité recommandé après publication
 
 1. Stabiliser `make init` / `make up` / `make doctor`.
 2. Stabiliser les submodules.
