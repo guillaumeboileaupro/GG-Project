@@ -1,12 +1,19 @@
 name: Monorepo CI
 
 on:
+  # Branch pushes are validated through their pull request; running on
+  # every push as well executed each workflow twice per PR commit.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   shared:
@@ -75,7 +82,7 @@ jobs:
       - name: Test API with coverage
         run: |
           set -o pipefail
-          npm run test:cov -- --runInBand 2>&1 | tee api-test.log
+          npm run test:cov -- --maxWorkers=2 2>&1 | tee api-test.log
         working-directory: GG-API
       - name: Summarise api coverage
         if: always()
