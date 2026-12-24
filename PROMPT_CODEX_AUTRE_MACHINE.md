@@ -22,6 +22,11 @@ Ce que tu dois faire:
 
 3. Lire `README_AUTRE_MACHINE.md` puis executer la restauration de migration documentee dedans.
 
+   > **Depuis le 2026-12-24 :** les archives de `docs/migration/` ne sont plus versionnées
+   > (elles contenaient des données réelles). Les transférer hors Git, chiffrées
+   > (par exemple via `make env-share-pack`), puis les placer localement dans
+   > `docs/migration/<horodatage>/` avant de suivre la procédure ci-dessous.
+
 4. Verifier que le dossier de migration complet existe et contient bien les 10 archives requises:
    - `docs/migration/20260328T124801Z/gg-project_mongo_data.tar.gz`
    - `docs/migration/20260328T124801Z/gg-project_storage_data.tar.gz`
