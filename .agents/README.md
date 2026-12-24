@@ -25,3 +25,4 @@ Ne pas appliquer un skill hors contexte. Une règle spécialisée ne doit jamais
 - `documentation`: README, commentaires utiles, documentation de workflow
 - `code-review`: revue de changements avant livraison
 - `release`: préparation de changements livrables
+- `gg-project-coordination`: invariants des sous-modules, pointeurs Git et preuves transversales
