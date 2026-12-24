@@ -24,6 +24,9 @@ Les preuves et critères détaillés sont dans le [plan de mise en ligne](PLAN_M
 
 - [x] PUB-01 - Identifier les cinq dépôts, les quatre sous-modules et le candidat initial.
 - [ ] PUB-02 - Confirmer la révocation ou rotation des identifiants concernés et vérifier la confidentialité des données et exports.
+  - [x] 2026-12-24 : jetons d'accès personnels GitHub concernés révoqués (refus HTTP 401 vérifié) ; secret Actions `SUBMODULES_PAT` supprimé ; identifiants retirés de la configuration Git locale.
+  - [x] 2026-12-24 : secrets applicatifs locaux tournés (JWT, refresh, Redis, MongoDB, Traefik, Mailu) ; mot de passe MongoDB synchronisé et vérifié.
+  - [ ] **Plus tard — Google** : générer un nouveau *client secret* OAuth dans Google Cloud Console, révoquer l'ancien, mettre à jour `GOOGLE_CLIENT_SECRET` dans les `.env`, puis revalider la connexion Google et la synchronisation des contacts et de Gmail (voir `docs/GOOGLE_OAUTH.md`). Prévoir aussi la rotation de `GOOGLE_TOKEN_ENCRYPTION_SALT` et de `SESSION_SECRET`, avec un rechiffrement des données concernées.
 - [ ] PUB-03 - Auditer les historiques et surfaces publiques ; traiter les résultats avant qualification.
 - [ ] PUB-04 - Apache-2.0 retenue et ajoutée aux cinq branches par défaut ; confirmer la provenance et les droits des médias, données et dépendances ainsi que la cohérence de la distribution aux SHA retenus.
 - [ ] PUB-05 - Valider la configuration publique et les instructions sans données ni infrastructure personnelles.
