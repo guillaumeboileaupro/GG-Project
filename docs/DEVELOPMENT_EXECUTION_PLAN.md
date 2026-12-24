@@ -105,6 +105,7 @@ Comparer aux refs déjà disponibles ; un `git fetch` peut être proposé sépar
 - Évaluer et ajouter progressivement les contrôles manquants : scan de secrets, dépendances, formatage, analyse statique, seuils de couverture et régressions.
 - Déclencher les workflows adaptés lors de modifications de pointeurs de sous-modules.
 - Vérifier les conditions d'accès aux dépôts privés et les droits des tokens sans afficher de secrets.
+  *Mise à jour 2026-12-24 : les dépôts sont publics ; il reste à vérifier les permissions minimales du `GITHUB_TOKEN` (voir `docs/CI_CD_AUDIT.md`).*
 - Examiner séparément les exports LinkedIn et leurs implications dans l'historique. Ne pas réécrire l'historique sans décision explicite.
 - **Porte G5** : CI verte sur les SHA retenus, contrôles nouveaux documentés, limitations `NOT RUN` explicites et validation de sécurité.
 
