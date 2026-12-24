@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Compose smoke test: build the demo stack from this checkout, start it with
+# synthetic secrets under the dedicated gg-project-demo project, run HTTP
+# checks, restart the API and the whole stack to verify persistence, then
+# remove the containers and the test volumes. Never touches other projects.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INFRA="$(cd "$HERE/../../../GG-Infra" && pwd)"
+WORK="${SMOKE_WORK_DIR:-$(mktemp -d)}"; mkdir -p "$WORK"
+ENV_FILE="$WORK/demo.env"; CREDS="$WORK/creds"
+python3 -I "$HERE/make-env.py" "$INFRA/.env.demo.example" "$ENV_FILE"
+export ENV_FILE
+COMPOSE=(docker compose --env-file "$ENV_FILE" -f "$INFRA/docker-compose.yml"
+  -f "$INFRA/docker-compose.prod.yml" -f "$INFRA/docker-compose.demo.yml" -f "$HERE/override.yml")
+
+project=$("${COMPOSE[@]}" config --format json | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["name"])')
+[[ "$project" == gg-project-demo ]] || { echo "refusing to run: project is $project" >&2; exit 1; }
+if docker volume ls -q | grep -q '^gg-project-demo_'; then
+  echo "refusing to run: gg-project-demo volumes already exist" >&2; exit 1
+fi
+cleanup() { "${COMPOSE[@]}" logs --no-color --tail 200 > "$WORK/compose.log" 2>&1 || true
+  "${COMPOSE[@]}" down -v --remove-orphans > /dev/null 2>&1 || true; }
+trap cleanup EXIT
+
+bash "$INFRA/scripts/demo-validate.sh"
+"${COMPOSE[@]}" build
+wait_ready() {
+  "${COMPOSE[@]}" up -d --wait --wait-timeout 300
+  for _ in $(seq 1 60); do
+    code=$(curl -sk -m 5 -o /dev/null -w '%{http_code}' \
+      --resolve api.demo.localhost:18443:127.0.0.1 https://api.demo.localhost:18443/health || true)
+    [[ "$code" == 200 ]] && return 0; sleep 2
+  done
+  echo "api not reachable through Traefik" >&2; return 1; }
+
+echo "== start"; wait_ready; "${COMPOSE[@]}" ps
+bash "$HERE/checks.sh" full "$CREDS"
+echo "== restart api"; "${COMPOSE[@]}" restart api; wait_ready
+bash "$HERE/checks.sh" login "$CREDS"
+echo "== stop and start the whole stack (volumes kept)"; "${COMPOSE[@]}" down; wait_ready
+bash "$HERE/checks.sh" login "$CREDS"
+echo "compose smoke test passed"

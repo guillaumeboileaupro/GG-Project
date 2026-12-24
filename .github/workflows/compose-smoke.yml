@@ -1,0 +1,56 @@
+name: Compose smoke test
+
+# Builds the demo stack from the checked-out submodules, starts it with
+# synthetic secrets on loopback-only ports, and runs HTTP checks (front, API,
+# auth, origin policy, restart persistence). Runs only when the stack changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - GG-API
+      - GG-Front
+      - GG-Shared
+      - GG-Infra
+      - scripts/testing/compose-smoke/**
+      - .github/workflows/compose-smoke.yml
+  pull_request:
+    paths:
+      - GG-API
+      - GG-Front
+      - GG-Shared
+      - GG-Infra
+      - scripts/testing/compose-smoke/**
+      - .github/workflows/compose-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Build, start and check the demo stack
+        env:
+          SMOKE_WORK_DIR: ${{ runner.temp }}/compose-smoke
+        run: bash scripts/testing/compose-smoke/run.sh
+
+      - name: Upload compose logs on failure
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: compose-smoke-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/compose-smoke/compose.log
+          retention-days: 3
+          if-no-files-found: ignore
