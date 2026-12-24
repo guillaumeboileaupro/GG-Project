@@ -2,6 +2,8 @@
 # HTTP checks against the running smoke stack (Traefik on 127.0.0.1:18080/18443).
 # Usage: checks.sh full <creds-file>   register a synthetic user and run every check
 #        checks.sh login <creds-file>  log in again with that user (persistence)
+# New accounts are created pending admin approval (isActive: false); the test
+# approves its own synthetic user directly in the test database.
 set -u
 MODE="$1"; CREDS="$2"
 H=https://demo.gg-project.test:18443; A=https://api.demo.gg-project.test:18443
@@ -18,9 +20,18 @@ has() { grep -q "$1" "$WORK/body" && echo yes || echo no; }
 login() { status -H "$ORIGIN" -H 'Content-Type: application/json' \
   -d "{\"email\":\"$1\",\"password\":\"$2\"}" "$A/auth/login"; }
 
+register() { status -H "$ORIGIN" -H 'Content-Type: application/json' \
+  -d "{\"email\":\"$1\",\"password\":\"$2\",\"displayName\":\"Smoke Test\"}" "$A/auth/register"; }
+approve() { # stands in for the admin approval of the synthetic test user only
+  docker exec -e SMOKE_EMAIL="$1" gg-project-demo_mongo sh -c \
+    'mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" \
+      --authenticationDatabase admin "$MONGO_INITDB_DATABASE" --eval \
+      "print(db.users.updateOne({email: process.env.SMOKE_EMAIL}, {\$set: {isActive: true}}).modifiedCount)"'; }
+
 if [[ "$MODE" == login ]]; then
   { read -r EMAIL; read -r PASSWORD; } < "$CREDS"
   check "login after restart" "200|201" "$(login "$EMAIL" "$PASSWORD")"
+  check "user still registered after restart" 409 "$(register "$EMAIL" "$PASSWORD")"
   echo "RESULT pass=$pass fail=$fail"; [[ $fail -eq 0 ]]; exit
 fi
 
@@ -34,8 +45,12 @@ check "protected route without token" 401 "$(status "$A/welcome/summary")"
 EMAIL="smoke-$(date +%s)@gg-project.invalid"
 PASSWORD="Smoke-$(openssl rand -hex 8)aA1!"
 umask 077; printf '%s\n%s\n' "$EMAIL" "$PASSWORD" > "$CREDS"
-check "register synthetic user" 201 "$(status -H "$ORIGIN" -H 'Content-Type: application/json' \
-  -d "{\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\",\"displayName\":\"Smoke Test\"}" "$A/auth/register")"
+check "register creates a pending account" 401 "$(register "$EMAIL" "$PASSWORD")"
+check "register says approval is pending" yes "$(has 'pending admin approval')"
+check "login refused before approval" 401 "$(login "$EMAIL" "$PASSWORD")"
+check "duplicate registration refused" 409 "$(register "$EMAIL" "$PASSWORD")"
+check "test user approved in the test database" 1 "$(approve "$EMAIL" | tail -n 1)"
+check "login after approval" "200|201" "$(login "$EMAIL" "$PASSWORD")"
 TOKEN=$(python3 -I -c 'import json,sys
 d=json.load(open(sys.argv[1])); t=d.get("token") or {}
 print(t.get("accessToken") or d.get("accessToken") or "")' "$WORK/body" 2>/dev/null)
@@ -44,7 +59,6 @@ check "refresh token kept out of the body" no "$(has refreshToken)"
 check "auth/me with token" 200 "$(status -H "Authorization: Bearer $TOKEN" "$A/auth/me")"
 check "auth/me returns the user" yes "$(has "$EMAIL")"
 check "auth/me with invalid token" 401 "$(status -H 'Authorization: Bearer invalid' "$A/auth/me")"
-check "login" "200|201" "$(login "$EMAIL" "$PASSWORD")"
 check "login with wrong password" 401 "$(login "$EMAIL" 'Wrong-pass1!x')"
 check "foreign origin rejected" 403 "$(status -X POST -H 'Origin: https://evil.invalid' \
   -H "Authorization: Bearer $TOKEN" "$A/auth/logout")"
