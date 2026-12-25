@@ -4,16 +4,9 @@ This repository includes an additive HTTPS-based personal file manager (NAS Web 
 
 ## Run the stack
 
-1. Ensure environment files exist:
-   - `GG-Infra/.env` (required)
-   - optional local override: `GG-Infra/.env.local`
-   - `GG-API/.env` (optional for local API-only runs)
-2. Start infrastructure:
-   - `cd GG-Infra`
-   - `docker compose --env-file .env -f docker-compose.yml up -d --build`
-3. Open app and API:
-   - Front: `http://app.localhost`
-   - API: `http://api.localhost`
+See [`docs/INSTALLATION.md`](docs/INSTALLATION.md) for the verified procedures (clone, build and tests, Compose smoke test, demo, local stack) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the diagrams.
+
+Starting `GG-Infra/docker-compose.yml` on its own does not work on a fresh machine: its networks and data volumes are declared external, and the Traefik routes live in `docker-compose.prod.yml`. Use `scripts/docker/prod_up.sh`, `GG-Infra/scripts/demo-up.sh` or `make up`, which create those resources.
 
 Local orchestration (`make up`) uses:
 - `GG-Infra/.env.local` when present
