@@ -76,6 +76,9 @@ jobs:
       - name: Build API
         run: npm run build
         working-directory: GG-API
+        env:
+          # nest build peaks around 2.2 GB RSS, at Node's default heap limit.
+          NODE_OPTIONS: --max-old-space-size=4096
       - name: Lint API
         run: npm run lint
         working-directory: GG-API
