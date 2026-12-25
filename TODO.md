@@ -30,7 +30,7 @@ Aucune tâche n'avait d'estimation préalable : la colonne Estimation l'indique.
 | T12 | P1 | T10, T11 | Claude | Fait | non estimée | non mesuré | #34 | Vert | [Architecture](docs/ARCHITECTURE.md), Mermaid rendu |
 | T13 | P1 | T10, T11 | Claude | Fait | non estimée | non mesuré | #35 | Vert sur la PR | [Matrice fonctionnelle](docs/FUNCTIONAL_MATRIX.md) |
 | T14 | P1 | T12, T13 | Claude | Fait | non estimée | ≈ 8 min | #36 | Vert | AGENTS.md, CLAUDE.md, skills docker et testing |
-| T15 | P1 | T14 | Claude | PR ouverte | non estimée | ≈ 40 min | #37 (CI), PR de ce bilan | voir la PR | Ce tableau et les documents liés |
+| T15 | P1 | T14 | Claude | PR ouverte | non estimée | ≈ 15 min | #37 (CI), PR de ce bilan | voir la PR | Ce tableau et les documents liés |
 
 ## État de référence vérifié
 
