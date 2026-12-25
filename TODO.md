@@ -8,15 +8,39 @@ Mise à jour : 24 décembre 2026.
 
 **Priorité immédiate : finaliser la mise en ligne du code existant. Le développement fonctionnel et les refontes sont reportés.** Le [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md) pilote les travaux jusqu'au GO de publication. Le [plan de développement](TODO_SPEC_DEV.md) conserve les travaux ultérieurs.
 
+## Mission de qualification T01 à T15 (23 au 25 décembre 2026)
+
+Point d'entrée du suivi. Bilan : [état du projet](docs/PROJECT_STATUS.md). Tests : [rapport](docs/TEST_REPORT.md). Suite : [plan](DEV_PLAN.md) et [backlog](docs/DEVELOPMENT_BACKLOG.md).
+
+Aucune tâche n'avait d'estimation préalable : la colonne Estimation l'indique. Les temps réels sont mesurés sur le journal de session, en heures UTC pour les fenêtres. Faute d'horodatage complet, T12 et T13 sont non mesurées.
+
+| ID | Priorité | Dépendances | Agent | Statut | Estimation | Temps réel | PR | CI | Preuves |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | P0 | — | Claude | Fait | non estimée | ≈ 7 min | — | — | Sauvegarde hors dépôt (branches, stashes, fichiers non suivis) |
+| T02 | P0 | T01 | Claude | Fait | non estimée | ≈ 15 min | #23, GG-API#5, GG-Front#6, GG-Shared#1, GG-Infra#5 | Vert | Clone neuf ; travaux non publiés restaurés |
+| T03 | P0 | T02 | Claude | Fait, actions du propriétaire ouvertes | non estimée | ≈ 1 h 05 | #26, #28, GG-Infra#6 | Vert | [Audit public](docs/SECURITY_PUBLICATION_AUDIT.md) ; jetons révoqués (HTTP 401) |
+| T04 | P1 | T03 | Claude | Fait | non estimée | ≈ 25 min | #27 | Vert | Artefacts seulement en cas d'échec, conservés 3 jours |
+| T05 | P0 | T03, T04 | Claude | Fait | non estimée | ≈ 10 min | #22, #25, GG-API#6 | Vert | Sous-modules anonymes, sans PAT ([audit CI](docs/CI_CD_AUDIT.md)) |
+| T06 | P1 | T02 | Claude | Fait | non estimée | ≈ 20 min | — | — | Pointeurs de sous-modules vérifiés |
+| T07 | P1 | T05, T06 | Claude | Fait | non estimée | ≈ 50 min | #20, #21, #29, #30 fusionnées ; #19, #24 fermées | Vert | Fusions et fermetures autorisées par le propriétaire |
+| T08 | P0 | T07 | Claude | Fait | non estimée | ≈ 1 h 45 écoulées (12:45–14:28), temps actif non isolé | GG-Infra#7, #31 | Vert | Clone anonyme récursif |
+| T09 | P0 | T08 | Claude | Fait | non estimée | ≈ 25 min | #32 | Vert | API 513/513, front 504/504, Shared 5/5 |
+| T10 | P0 | T09 | Claude | Fait | non estimée | ≈ 2 h 10 avec T11 (14:54–17:03) | #33, GG-Infra#8 à #12 | Vert (test de pile 26/26) | [Installation](docs/INSTALLATION.md) |
+| T11 | P1 | T09 | Claude | Mesuré ; objectif de 95 % non atteint | non estimée | inclus dans T10 | — | — | API 44,55 % ; front 98,8 % sur les fichiers instrumentés seulement |
+| T12 | P1 | T10, T11 | Claude | Fait | non estimée | non mesuré | #34 | Vert | [Architecture](docs/ARCHITECTURE.md), Mermaid rendu |
+| T13 | P1 | T10, T11 | Claude | Fait | non estimée | non mesuré | #35 | Vert sur la PR | [Matrice fonctionnelle](docs/FUNCTIONAL_MATRIX.md) |
+| T14 | P1 | T12, T13 | Claude | Fait | non estimée | ≈ 8 min | #36 | Vert | AGENTS.md, CLAUDE.md, skills docker et testing |
+| T15 | P1 | T14 | Claude | PR ouverte | non estimée | ≈ 40 min | #37 (CI), PR de ce bilan | voir la PR | Ce tableau et les documents liés |
+
 ## État de référence vérifié
 
 - Les cinq dépôts GG sont déjà publics. La visibilité publique ne constitue pas une qualification de publication.
 - La branche `main` de GG-Project est retenue comme candidat initial : `9dcb5756e19b6016324e72ee9ed46c74ec5afa4a` (PR #22 intégrée).
 - CI [Monorepo](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772748) et [CV Agent API](https://github.com/guillaumeboileaupro/GG-Project/actions/runs/51474772824) : succès sur ce candidat.
-- Tests observés : GG-API 506 tests et 55 suites réussis ; GG-Front 504 tests réussis. Couverture API globale : statements 44,38 %, branches 38,06 %, functions 42,85 %, lines 44,62 %. Couverture front globale non revalidée. Le seuil ciblé du CV Agent ne représente pas la couverture générale.
+- Tests observés le 24 décembre 2026 sur un clone neuf : GG-API 513 tests et 56 suites ; GG-Front 504 ; GG-Shared 5 ; test de pile Compose 26/26. Couverture API : statements 44,55 %, branches 38,08 %. Couverture front : 98,8 % sur les seuls fichiers instrumentés ; 61 fichiers sur 129 ne sont pas mesurés. Le seuil ciblé du CV Agent ne représente pas la couverture générale ([rapport](docs/TEST_REPORT.md)).
 - La PR #21 est fusionnée dans `main` (`e7e9e737a6fe76883dd626e890728140f0c47d2a`). Les autres PR ne sont pas toutes des prérequis à la mise en ligne.
 - Licence Apache-2.0 choisie par le propriétaire le 24 décembre 2026 ; fichiers LICENSE et NOTICE ajoutés aux branches par défaut des cinq dépôts dans le cadre de la qualification. Les droits des contenus tiers restent à vérifier.
-- Les quatre SHA de sous-modules du candidat sont accessibles via le connecteur GitHub authentifié ; le clone anonyme et le démarrage isolé ne sont pas encore validés. Les révisions applicatives restent inchangées.
+- Le clone anonyme récursif et le démarrage isolé de la pile sont validés (T08, T10). Les pointeurs de sous-modules de `main` sont GG-API `1ce3aa3`, GG-Front `552bc45`, GG-Shared `10e44f5` et GG-Infra `fc45269`.
 
 ## Priorité P0 - Mise en ligne
 
@@ -28,15 +52,19 @@ Les preuves et critères détaillés sont dans le [plan de mise en ligne](PLAN_M
   - [x] 2026-12-24 : secrets applicatifs locaux tournés (JWT, refresh, Redis, MongoDB, Traefik, Mailu) ; mot de passe MongoDB synchronisé et vérifié.
   - [ ] **Plus tard — Google** : générer un nouveau *client secret* OAuth dans Google Cloud Console, révoquer l'ancien, mettre à jour `GOOGLE_CLIENT_SECRET` dans les `.env`, puis revalider la connexion Google et la synchronisation des contacts et de Gmail (voir `docs/GOOGLE_OAUTH.md`). Prévoir aussi la rotation de `GOOGLE_TOKEN_ENCRYPTION_SALT` et de `SESSION_SECRET`, avec un rechiffrement des données concernées.
 - [ ] PUB-03 - Auditer les historiques et surfaces publiques ; traiter les résultats avant qualification.
+  - [x] 2026-12-24 : audit fait ([version publique](docs/SECURITY_PUBLICATION_AUDIT.md)) ; données retirées du suivi (#26, GG-Infra#6).
+  - [ ] Propriétaire : décision sur la purge de l'historique de GG-Project, purge des anciennes références de PR par GitHub Support, activation du secret scanning (encore désactivé le 2026-12-25).
 - [ ] PUB-04 - Apache-2.0 retenue et ajoutée aux cinq branches par défaut ; confirmer la provenance et les droits des médias, données et dépendances ainsi que la cohérence de la distribution aux SHA retenus.
 - [ ] PUB-05 - Valider la configuration publique et les instructions sans données ni infrastructure personnelles.
-- [ ] PUB-06 - Tester un clone propre récursif, les SHA des sous-modules, le build et le démarrage isolé. Trier les PR par nécessité réelle pour la livraison.
+- [x] PUB-06 - Tester un clone propre récursif, les SHA des sous-modules, le build et le démarrage isolé. Trier les PR par nécessité réelle pour la livraison.
+  - [x] 2026-12-24 : clone anonyme, build et tests (T08, T09), test de pile Compose 26/26 (GG-Project#33, GG-Infra#7 à #12) ; PR triées (T07).
 - [ ] PUB-07 - Bilan des contrôles, puis décision GO/NO-GO du propriétaire.
 - [ ] PUB-08 - Après accord, qualifier une version, vérifier la distribution anonyme et actualiser les liens publics.
 
 ## Après mise en ligne - développement reporté
 
-- [ ] Réévaluer les PR techniques ouvertes : GG-Shared #1, GG-API #5, GG-Front #6, GG-Infra #5, GG-Project #23 et #24. Ne reprendre que les lots validés.
+- [x] Réévaluer les PR techniques ouvertes : GG-Shared #1, GG-API #5, GG-Front #6, GG-Infra #5 et GG-Project #23 fusionnées ; GG-Project #24 fermée (2026-12-24).
+- [ ] Suivre le [backlog priorisé](docs/DEVELOPMENT_BACKLOG.md).
 - [ ] Reprendre le [plan de développement](TODO_SPEC_DEV.md) avec un ordre recalé sur la version livrée.
 - [ ] Revoir les [écarts Settings, Shares et Notes](TODO_GG_PROJECT_SETTINGS_SHARES_NOTES.md) sur les révisions effectivement retenues.
 - [ ] Réexaminer la documentation complémentaire, les modules optionnels et la couverture globale.
