@@ -19,6 +19,13 @@ Choisir selon la zone:
 - sécurité: `make security-audit` si disponible
 - environnement: `make env-audit` si des variables changent
 - frontend/backend: test pertinent ou vérification manuelle documentée
+- intégration Compose: `bash scripts/testing/compose-smoke/run.sh`
+- lanceur local: `scripts/testing/check-local-launcher-coverage.mjs` (le chemin du rapport de couverture diffère entre Node 20 et Node 22)
+
+## Couverture
+
+- Ne jamais abaisser un seuil ni exclure un fichier pour améliorer une statistique.
+- Une couverture Karma ne porte que sur les fichiers chargés par les specs : signaler la part de `src` non instrumentée.
 
 ## Compte rendu
 

@@ -21,6 +21,12 @@ Utiliser ce skill pour toute tâche liée à Docker, Docker Compose, au démarra
 - Ne jamais supprimer, vider ou recréer un volume de base de données comme étape normale de debug.
 - Diagnostiquer en lecture seule d'abord.
 - Proposer sauvegarde/restauration non destructive avant toute action risquée.
+- Les tests et démos utilisent uniquement le projet dédié `gg-project-demo` (volumes créés par `GG-Infra/scripts/demo-resources.sh`) et des données synthétiques; ne jamais réutiliser les volumes `gg-project_*` du propriétaire.
+
+## Build
+
+- Plafonner la mémoire de tout build lourd (Angular ≈ 3 Go) : builder buildx `docker-container` avec `--driver-opt memory=…`, ou `systemd-run --user --scope -p MemoryMax=…` hors Docker. Un build non plafonné a déjà fait redémarrer l'hôte.
+- Traefik doit rester ≥ v3.8 avec Docker Engine 29; option TLS référencée `default`, pas `default@file`.
 
 ## Validation
 
@@ -30,3 +36,4 @@ Selon le changement:
 - `make doctor`
 - syntaxe des scripts touchés avec `bash -n`
 - démarrage du service ciblé uniquement si nécessaire
+- intégration : `bash scripts/testing/compose-smoke/run.sh` (isolé, nettoie ses propres ressources)

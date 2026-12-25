@@ -46,6 +46,19 @@ Run these from inside the relevant submodule directory (`cd GG-Front`, `cd GG-AP
 - `make up` — `docker compose` local stack (uses `GG-Infra/.env.local` if present, else `GG-Infra/.env`)
 - `make print-api-env` — print effective API env vars as resolved by the compose stack
 - See `README.md` for the full env var reference, Traefik/OAuth routing behavior, and the encrypted env-sharing (`make env-share-pack`/`env-share-unpack`) workflow.
+- Integration smoke test: `bash scripts/testing/compose-smoke/run.sh` (also the `Compose smoke test` workflow). It runs the prod Compose graph as project `gg-project-demo` with a generated throwaway env, a self-signed cert and ports bound to `127.0.0.1:18080/18443`, then tears down its own volumes. It refuses to start if `gg-project-demo_*` volumes already exist. Never point it, or any test, at the owner's `gg-project_*` volumes or real data. See `docs/INSTALLATION.md`.
+
+### Integration facts (verified in T10, Docker Engine 29)
+- `docker-compose.yml` alone does not start: networks and volumes are `external` and routes live in `docker-compose.prod.yml`. Create resources with `GG-Infra/scripts/demo-resources.sh create` (demo) or `scripts/docker/local_up.sh` (local).
+- Traefik must stay ≥ v3.8 (v3.0 speaks Docker API 1.24, which Docker 29 rejects). Reference the TLS option as `tls.options=default`, not `default@file`; `sniStrict` is on, so a handshake without a matching cert fails.
+- In production mode the API refuses origins containing `localhost`, and `FORCE_HTTPS` answers 308 unless `x-forwarded-proto: https` is set — which is why the API healthcheck sends that header and expects 401 on `/welcome/summary`.
+- `POST /auth/register` creates an inactive user and answers 401 "pending admin approval"; login works only after an admin activates the account.
+- The Angular production build needs about 3 GB of RAM. Cap Docker builds (for example a `docker-container` buildx builder with `--driver-opt memory=3g`) and non-Docker builds (`systemd-run --user --scope -p MemoryMax=5G`): an uncapped build has already crashed the host. On hosts where IPv6 resolves but does not route, Node 20 builds time out on npm/fonts; `NODE_OPTIONS=--no-network-family-autoselection` works around it locally — do not commit it.
+
+### Repository and CI facts
+- All five repositories are public; histories of GG-API, GG-Front and GG-Infra were rewritten to remove secrets. Never reintroduce old history (no plain `git pull` from an old clone, no force push). Submodules are cloned anonymously over HTTPS; there is no `SUBMODULES_PAT`.
+- Workflows pin actions by SHA, use `contents: read` and `persist-credentials: false`, and upload artifacts only on failure (3-day retention). Keep those properties when editing a workflow.
+- Coverage: GG-Shared 100 %, GG-API ~45 % statements, GG-Front ~99 % over instrumented files only (about half of `src` is not loaded by any spec), GG-AI untested. The historical 95 % target is not met; never lower a threshold or exclude files to reach it.
 
 ## Architecture
 

@@ -46,4 +46,4 @@ Les skills projet historiques sous `.agents/skills/` restent des aides locales. 
 
 ## Contrôles
 
-Commencer par le test ciblé, puis exécuter les contrôles imposés par la zone. La CI racine construit/teste Shared, API et Front et valide les graphes Compose CV; elle ne remplace pas un test réel d'intégration ou de matériel. Ne jamais lancer Compose, une installation ou un test avec données réelles pour une mission documentaire.
+Commencer par le test ciblé, puis exécuter les contrôles imposés par la zone. La CI racine construit/teste Shared, API et Front, valide les graphes Compose CV et exécute un smoke test Compose isolé (`compose-smoke.yml`, projet `gg-project-demo`, données synthétiques, 26 contrôles HTTP); elle ne remplace ni un test fonctionnel complet, ni un test de matériel, ni une validation avec données réelles. Voir `docs/FUNCTIONAL_MATRIX.md` pour le niveau de preuve par fonction. Ne jamais lancer Compose, une installation ou un test avec données réelles pour une mission documentaire.
