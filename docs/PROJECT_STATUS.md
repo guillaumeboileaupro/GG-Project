@@ -8,7 +8,7 @@ Bilan au 25 décembre 2026, à la fin de la mission « Stabilisation et qualific
 | --- | --- | --- |
 | Cinq dépôts synchronisés sans perte de travail | Atteint | Sauvegarde T01 hors dépôt ; travaux non publiés restaurés (GG-Project#23, GG-API#5, GG-Front#6, GG-Shared#1, GG-Infra#5) |
 | Historiques sensibles non réintroduits | Atteint | Travail dans un clone neuf, sans `git pull` depuis l'ancien clone ni force push |
-| Workflows GitHub Actions verts | **Partiel** | Monorepo CI, CV Agent API et Compose smoke test verts sur `main` (`91a0f3c`, `48a71ec`). Échecs intermittents de `nest build` par manque de mémoire : correctif GG-Project#37 en attente de fusion |
+| Workflows GitHub Actions verts | Atteint | Monorepo CI et CV Agent API verts sur `main` à `abd1192`, Compose smoke test vert à `48a71ec`. Les échecs intermittents de `nest build` par manque de mémoire sont corrigés par GG-Project#37 (tas de 4 Go), fusionnée en `30a229a` |
 | Tests obligatoires | Atteint | API 513/513, front 504/504, Shared 5/5, test de pile 26/26 (`docs/TEST_REPORT.md`) |
 | Diagnostics optionnels non bloquants | Atteint | Artefacts produits seulement en cas d'échec, conservés 3 jours (GG-Project#27) |
 | Installable depuis un environnement vierge | Atteint pour la pile de démonstration | Clone anonyme récursif, build, test de pile (`docs/INSTALLATION.md`) |

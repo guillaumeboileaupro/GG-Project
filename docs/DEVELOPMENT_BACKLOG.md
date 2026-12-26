@@ -36,7 +36,7 @@ Aucune fonctionnalité ni aucune suite de tests unitaires n'a été écrite pend
 
 | ID | Travail | Dépendances | Estimation |
 | --- | --- | --- | --- |
-| B-CI-01 | Fusionner GG-Project#37 : tas de 4 Go pour `nest build`, contre des échecs intermittents sur `main` | — | fait, en attente de fusion |
+| B-CI-01 | Tas de 4 Go pour `nest build`, contre des échecs intermittents sur `main` (GG-Project#37) | — | fait, fusionné en `30a229a` |
 | B-SEC-01 | Rotation de `SESSION_SECRET` et `GOOGLE_TOKEN_ENCRYPTION_SALT` avec une migration de rechiffrement (coffre, MFA, identifiants de courriel, jetons Google) | B-OWN-02 | non calibrée |
 | B-SEC-02 | Migrer vers Angular 20 ou plus (vulnérabilités directes signalées par `npm audit`) | — | non calibrée |
 | B-SEC-03 | Faire passer Traefik par `docker-socket-proxy` au lieu du socket Docker monté directement | — | 20 à 40 min, plus le rejeu du test de pile |

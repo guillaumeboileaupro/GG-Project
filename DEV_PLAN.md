@@ -38,7 +38,7 @@ L'ordre est imposé par les dépendances, pas par les estimations : celles-ci re
 ```mermaid
 flowchart LR
   P0["P0 Propriétaire : rotations, secret scanning, purge, RGPD"] --> P1S["P1 Sécurité : rechiffrement, Angular 20+"]
-  CI["B-CI-01 Fusion GG-Project#37"] --> P1I["P1 Infra : socket proxy, nginx 404, PWA, README GG-Infra"]
+  CI["B-CI-01 Mémoire du build API : fait, GG-Project#37"] --> P1I["P1 Infra : socket proxy, nginx 404, PWA, README GG-Infra"]
   P1I --> P2["P2 Couverture : mesure réelle du front, modules API, GG-AI"]
   P1S --> P3["P3 Fonctionnel : TODO_SPEC_DEV et Settings, Shares, Notes"]
   P2 --> P3
