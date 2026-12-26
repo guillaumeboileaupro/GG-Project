@@ -8,6 +8,32 @@ Mise à jour : 24 décembre 2026.
 
 **Priorité immédiate : finaliser la mise en ligne du code existant. Le développement fonctionnel et les refontes sont reportés.** Le [plan de mise en ligne](PLAN_MISE_EN_LIGNE.md) pilote les travaux jusqu'au GO de publication. Le [plan de développement](TODO_SPEC_DEV.md) conserve les travaux ultérieurs.
 
+## Clôture de la mission (26 décembre 2026)
+
+Les 15 tâches de la mission (T01 à T15) et les demandes suivantes sont faites. Le 26 décembre 2026, aucune PR n'était ouverte dans les cinq dépôts et la CI de `main` était verte à `a2e4620`.
+
+Demandes traitées après T15 :
+
+- [x] correctif de mémoire de la CI pour `nest build` (#37) ;
+- [x] mise à jour de l'état du projet (#39) ;
+- [x] fusion d'`AGENT.md` avec son doublon, puis suppression du doublon (#40) ;
+- [x] suppression du code ACL inutilisé de GG-API (GG-API#7, #41) ;
+- [x] suppression des branches fusionnées, locales et distantes, dans les cinq dépôts. Les branches non fusionnées sont conservées.
+
+Bilan : [état du projet](docs/PROJECT_STATUS.md). Suite : [backlog](docs/DEVELOPMENT_BACKLOG.md).
+
+Limites restantes, déjà documentées :
+
+- couverture de tests : l'objectif historique de 95 % n'est pas atteint ; l'API est à 44,7 % en statements ;
+- fonctionnalités : 6 sont bloquées par des identifiants externes et 10 n'ont aucun test ([matrice](docs/FUNCTIONAL_MATRIX.md)).
+
+Actions restantes, hors code, qui relèvent du propriétaire :
+
+- [ ] Faire tourner le secret Google et les autres identifiants encore en service.
+- [ ] Activer la détection de secrets sur les cinq dépôts.
+- [ ] Décider d'une purge de l'historique de GG-Project, puis demander à GitHub Support de purger les anciennes références de PR.
+- [ ] Mener l'évaluation RGPD.
+
 ## Mission de qualification T01 à T15 (23 au 25 décembre 2026)
 
 Point d'entrée du suivi. Bilan : [état du projet](docs/PROJECT_STATUS.md). Tests : [rapport](docs/TEST_REPORT.md). Suite : [plan](DEV_PLAN.md) et [backlog](docs/DEVELOPMENT_BACKLOG.md).
