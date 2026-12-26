@@ -30,7 +30,7 @@ Limites restantes, déjà documentées :
 Actions restantes, hors code, qui relèvent du propriétaire :
 
 - [ ] Faire tourner le secret Google et les autres identifiants encore en service.
-- [ ] Activer la détection de secrets sur les cinq dépôts.
+- [x] Activer la détection de secrets sur les cinq dépôts : secret scanning et push protection activés le 2026-12-26 (confirmé par l'API GitHub ; 0 alerte ouverte à l'activation).
 - [ ] Décider d'une purge de l'historique de GG-Project, puis demander à GitHub Support de purger les anciennes références de PR.
 - [ ] Mener l'évaluation RGPD.
 
