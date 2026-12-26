@@ -79,7 +79,7 @@ Aucune ligne **FAIL** : les six défauts d'infrastructure constatés pendant la 
 ## Constats
 
 - Seuls l'authentification, les protections transverses et le service du front sont prouvés de bout en bout. Les fonctions métier (drive, photos, notes, partages) reposent sur des tests unitaires d'un seul côté.
-- Modules API sans aucun test : `calendar`, `contacts`, `cv`, `settings`, `welcome`, `weather`, `albums`, `groups`, `memberships`, `acl`. Écrans sans test, notamment : calendrier, contacts, CV, mail, médias, tableau de bord, partages, pages publiques, fichiers, stockage, météo, mots de passe, compte, supervision.
+- Modules API sans aucun test : `calendar`, `contacts`, `cv`, `settings`, `welcome`, `weather`, `albums`, `groups`, `memberships`. Écrans sans test, notamment : calendrier, contacts, CV, mail, médias, tableau de bord, partages, pages publiques, fichiers, stockage, météo, mots de passe, compte, supervision.
 - Six fonctions dépendent d'identifiants externes ; quatre d'entre elles attendent la rotation du secret Google par le propriétaire.
-- `GG-API/src/acl/` (route `/acl`) n'est utilisé par aucun écran ni service (voir `CLAUDE.md`) : code historique à décider, non classé comme fonction.
+- L'ancien module `GG-API/src/acl/` (route `/acl`), inutilisé, a été supprimé le 2026-12-26 à la demande du propriétaire ; le système d'ACL en service reste `AclRulesService` (`/admin/acl`).
 - Piste pour relever les statuts sans développer de fonctionnalité : étendre le test de pile aux parcours drive, notes et partages avec des données synthétiques.

@@ -30,7 +30,7 @@ Aucune fonctionnalité ni aucune suite de tests unitaires n'a été écrite pend
 | B-OWN-05 | Évaluation RGPD | B-OWN-04 | non calibrée |
 | B-OWN-06 | Séparer les secrets de production et du poste local | B-OWN-02 | non calibrée |
 | B-OWN-07 | Choisir entre `AGENT.md` et `AGENT_GG_PROJECT_UPDATED.md` | — | fait le 2026-12-26 : `AGENT.md` conservé et complété du contenu propre au doublon, qui est supprimé |
-| B-OWN-08 | Décider du sort de `GG-API/src/acl/` : code mort ou à relancer | — | non calibrée |
+| B-OWN-08 | Décider du sort de `GG-API/src/acl/` | — | fait le 2026-12-26 : module et `AuthorizationService` supprimés |
 
 ## P1 : fiabilité et sécurité techniques
 

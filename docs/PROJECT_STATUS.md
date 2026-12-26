@@ -41,5 +41,4 @@ Les blocages sont listés en P0 dans `docs/DEVELOPMENT_BACKLOG.md` et `docs/SECU
 - rotation des identifiants restants ;
 - activation du secret scanning ;
 - décision sur la purge de l'historique de GG-Project ;
-- évaluation RGPD ;
-- sort de `GG-API/src/acl/`.
+- évaluation RGPD.
