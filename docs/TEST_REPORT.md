@@ -60,7 +60,7 @@ Plus gros écarts côté API, en statements non couverts :
 
 | Workflow | Jobs | Dernier état connu |
 | --- | --- | --- |
-| Monorepo CI | shared, api, front | Vert sur `48a71ec`, `971881d` et sur les PR #34 à #36. Rouge sur `98bd986` et `e641f76` : dépassement mémoire intermittent de `nest build`, pic mesuré à 2,2 Go de RSS pour une limite par défaut d'environ 2 Go. Correctif proposé : GG-Project#37 |
+| Monorepo CI | shared, api, front | Vert sur `48a71ec`, `971881d` et sur les PR #34 à #36. Rouge sur `98bd986` et `e641f76` : dépassement mémoire intermittent de `nest build`, pic mesuré à 2,2 Go de RSS pour une limite par défaut d'environ 2 Go. Corrigé par GG-Project#37 ; vert sur `30a229a` et `abd1192` |
 | CV Agent API CI | cv-agent-api | Vert |
 | Compose smoke test | smoke | Vert sur `48a71ec` ; déclenché seulement quand l'un des chemins concernés change |
 
